@@ -1,0 +1,13 @@
+﻿test_id,rule_id,description,outcome,db_message
+NT-01,BR-01,Start repair on PENDING quotation (direct INSERT),PASS,"The INSERT statement conflicted with the FOREIGN KEY constraint ""fk_repair_accepted_quotation"". The conflict occurred in database ""TechnicalServiceDB"", table ""dbo.quotation""."
+NT-02,BR-01,Start repair on REJECTED quotation (procedure),PASS,"The INSERT statement conflicted with the FOREIGN KEY constraint ""fk_repair_accepted_quotation"". The conflict occurred in database ""TechnicalServiceDB"", table ""dbo.quotation""."
+NT-03,BR-01,Insert repair with quotation_decision = PENDING,PASS,"The INSERT statement conflicted with the CHECK constraint ""ck_repair_only_accepted"". The conflict occurred in database ""TechnicalServiceDB"", table ""dbo.repair"", column 'quotation_decision'."
+NT-04,BR-07,Skip customer decision: QUOTED -> IN_REPAIR,PASS,BR-07: Invalid service request status transition.
+NT-05,BR-03,Second quotation for the same request,PASS,Violation of UNIQUE KEY constraint 'uq_quotation_request'. Cannot insert duplicate key in object 'dbo.quotation'. The duplicate key value is (4).
+NT-06,BR-05,Change a REJECTED quotation to ACCEPTED,PASS,BR-05: Quotation not found or already decided.
+NT-07,BR-05,Revert ACCEPTED quotation to PENDING,PASS,BR-05: A decided quotation cannot be changed.
+NT-08,FR-04,Quotation with negative labour cost,PASS,"The INSERT statement conflicted with the CHECK constraint ""ck_quotation_costs"". The conflict occurred in database ""TechnicalServiceDB"", table ""dbo.quotation""."
+NT-09,BR-06,Deliver device of request IN_REPAIR,PASS,BR-06: A device can only be delivered when the request is REPAIRED.
+NT-10,BR-04,Assign request to a non-technician,PASS,BR-04: A request can only be assigned to an active technician.
+NT-11,BR-04,Quotation by non-assigned technician,PASS,BR-04: Only the assigned technician can prepare the quotation.
+NT-12,FR-01,Create request directly in status APPROVED,PASS,"The INSERT statement conflicted with the CHECK constraint ""ck_request_assignment"". The conflict occurred in database ""TechnicalServiceDB"", table ""dbo.service_request""."

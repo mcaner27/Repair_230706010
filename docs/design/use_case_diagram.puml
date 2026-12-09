@@ -1,0 +1,59 @@
+@startuml use_case_diagram
+' Technical Service and Repair Tracking System - Use Case Diagram
+' Traceability: every use case is tagged with the FR it realises.
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #F5F9FF
+  BorderColor #2F5597
+}
+skinparam actorStyle awesome
+
+actor "Customer" as Customer
+actor "Service Employee" as Employee
+actor "Technician" as Technician
+
+rectangle "Technical Service and Repair Tracking System" {
+  usecase "Submit Service Request\n(FR-01)" as UC1
+  usecase "Review and Assign Request\nto Technician (FR-02)" as UC2
+  usecase "Record Examination\nFindings (FR-03)" as UC3
+  usecase "Prepare Repair\nQuotation (FR-04)" as UC4
+  usecase "View Quotation\n(FR-05)" as UC5V
+  usecase "Decide on Quotation\n(FR-05)" as UC5
+  usecase "Accept Quotation" as UC5A
+  usecase "Reject Quotation" as UC5R
+  usecase "Close Service Request\n(no repair)" as UC5C
+  usecase "Perform Repair\n(FR-06)" as UC6
+  usecase "Verify Quotation\nIs Accepted (BR-01)" as UC6V
+  usecase "Deliver Device\n(FR-07)" as UC7
+  usecase "List Open Requests\nof a Technician (FR-08a)" as UC8
+  usecase "List Quotations Awaiting\nCustomer Decision (FR-08b)" as UC9
+}
+
+Customer --> UC1
+Customer --> UC5
+
+Employee --> UC2
+Employee --> UC7
+Employee --> UC8
+Employee --> UC9
+
+Technician --> UC3
+Technician --> UC4
+Technician --> UC6
+Technician --> UC8
+
+UC5A --|> UC5
+UC5R --|> UC5
+UC5R ..> UC5C : <<include>>
+UC5 ..> UC5V : <<include>>
+UC6 ..> UC6V : <<include>>
+
+note right of UC6
+  BR-01: A repair can start only
+  for a quotation whose decision
+  is ACCEPTED. Enforced in the
+  database (composite FK + trigger).
+end note
+@enduml

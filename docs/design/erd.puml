@@ -1,0 +1,105 @@
+@startuml erd
+' Technical Service and Repair Tracking System - ERD (crow's foot)
+' Mirrors database/schema.sql one-to-one.
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam class {
+  BackgroundColor #F5F9FF
+  BorderColor #2F5597
+}
+
+entity "customer" as customer {
+  * customer_id : INT <<PK>>
+  --
+  * full_name : NVARCHAR(100)
+  * phone : VARCHAR(20) <<UQ>>
+    email : NVARCHAR(150) <<UQ when not null>>
+  * created_at : DATETIME2
+}
+
+entity "employee" as employee {
+  * employee_id : INT <<PK>>
+  --
+  * full_name : NVARCHAR(100)
+  * email : NVARCHAR(150) <<UQ>>
+  * role : VARCHAR(20) <<CHECK SERVICE_EMPLOYEE | TECHNICIAN>>
+  * is_active : BIT
+}
+
+entity "device" as device {
+  * device_id : INT <<PK>>
+  --
+  * customer_id : INT <<FK>>
+  * device_type : VARCHAR(20) <<CHECK>>
+  * brand : NVARCHAR(50)
+  * model : NVARCHAR(80)
+  * serial_number : VARCHAR(50) <<UQ>>
+}
+
+entity "service_request" as service_request {
+  * request_id : INT <<PK>>
+  --
+  * request_no : computed 'SR-00001' <<UQ>>
+  * device_id : INT <<FK>>
+  * fault_description : NVARCHAR(1000)
+  * status : VARCHAR(20) <<CHECK 9 statuses>>
+  * created_at : DATETIME2
+    assigned_technician_id : INT <<FK employee>>
+    assigned_by_id : INT <<FK employee>>
+    assigned_at : DATETIME2
+    diagnosis : NVARCHAR(1000)
+    examined_at : DATETIME2
+}
+
+entity "quotation" as quotation {
+  * quotation_id : INT <<PK>>
+  --
+  * request_id : INT <<FK>> <<UQ>>
+  * technician_id : INT <<FK employee>>
+  * labour_cost : DECIMAL(10,2) <<CHECK >= 0>>
+  * parts_cost : DECIMAL(10,2) <<CHECK >= 0>>
+  * total_amount : computed <<CHECK > 0>>
+  * estimated_days : INT <<CHECK >= 1>>
+  * valid_until : DATE
+  * decision : VARCHAR(10) <<CHECK PENDING | ACCEPTED | REJECTED>>
+  * created_at : DATETIME2
+    decided_at : DATETIME2
+  --
+  <<UQ (quotation_id, decision)>>
+}
+
+entity "repair" as repair {
+  * repair_id : INT <<PK>>
+  --
+  * quotation_id : INT <<FK>> <<UQ>>
+  * quotation_decision : VARCHAR(10) <<CHECK = 'ACCEPTED'>>
+  * technician_id : INT <<FK employee>>
+  * started_at : DATETIME2
+    completed_at : DATETIME2
+    work_performed : NVARCHAR(1000)
+  --
+  <<FK (quotation_id, quotation_decision)
+     -> quotation(quotation_id, decision)>>
+}
+
+entity "delivery" as delivery {
+  * delivery_id : INT <<PK>>
+  --
+  * request_id : INT <<FK>> <<UQ>>
+  * delivered_by_id : INT <<FK employee>>
+  * delivered_at : DATETIME2
+  * received_by_name : NVARCHAR(100)
+}
+
+customer ||--o{ device : owns
+device ||--o{ service_request : "is subject of"
+employee |o--o{ service_request : "assigned technician"
+employee |o--o{ service_request : "assigned by"
+service_request ||--o| quotation : "has (BR-03)"
+employee ||--o{ quotation : prepares
+quotation ||--o| repair : "authorises (only ACCEPTED, BR-01)"
+employee ||--o{ repair : performs
+service_request ||--o| delivery : "ends with"
+employee ||--o{ delivery : delivers
+@enduml

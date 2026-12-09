@@ -1,0 +1,12 @@
+# Tasarım Kararları
+
+| Kimlik | Karar | Değerlendirilen alternatifler | Gerekçe |
+|---|---|---|---|
+| DD-01 | **BR-01 bildirimsel (declarative) olarak zorlanır**: `repair` tablosunda `(quotation_id, quotation_decision)` → `quotation(quotation_id, decision)` bileşik FK'sı ve `quotation_decision = 'ACCEPTED'` CHECK kısıtı vardır. | Yalnızca trigger; yalnızca uygulama mantığı. | Veritabanı, doğrudan INSERT ile bile PENDING veya REJECTED bir teklif için onarım kaydı saklayamaz. Onarımı olan ACCEPTED bir teklif geri alınamaz (FK'da ON UPDATE CASCADE yok). FK'nın ifade edemediği durum ve teknisyen kontrollerini `trg_repair_guard` trigger'ı ekler. |
+| DD-02 | İş akışı durumu, 9 değerlik CHECK'e ve geçiş trigger'ına (BR-07) sahip `service_request.status` sütununda tutulur. | Ayrı durum tablosu; durumu alt tablolardan türetmek. | Tek ve açık bir sütun Sorgu 1'i basit ve indekslenebilir kılar; trigger adım atlamayı (ör. QUOTED → IN_REPAIR) engeller. |
+| DD-03 | Her FR için bir saklı yordam (`usp_submit_service_request` … `usp_deliver_device`), her biri bir transaction. | Düz INSERT/UPDATE betikleri. | Çok satırlı değişiklikleri atomik tutar (ör. teklif kararı + talep durumu), her FR'yi tek bir DB nesnesiyle eşleyerek izlenebilirlik sağlar ve `seed.sql`'in gelecekteki uygulamayla aynı kuralları sınamasını sağlar. |
+| DD-04 | Teklif kararı ayrı bir karar tablosu yerine `quotation` satırında (`decision`, `decided_at`) tutulur. | `quotation_decision` tablosu. | Teklif için yalnızca bir kez karar verilir (BR-05); ayrı bir 1:1 tablo bilgi eklemeden yalnızca join ekler. |
+| DD-05 | Ret, talebi kapatır (CLOSED); yeniden teklif yoktur (A-04). | Talep başına birden fazla teklife izin vermek. | Senaryoyla uyumludur ("talep kapanır"), teklif ilişkisini 1:0..1 tutar ve Sorgu 2'yi belirsizlikten kurtarır. |
+| DD-06 | Açık durumlar = DELIVERED ve CLOSED dışındaki tüm durumlar. | REPAIRED'ı kapalı saymak. | Onarılmış ama teslim edilmemiş cihaz hâlâ servisin elindedir ve teknisyenin açık işi sayılır. |
+| DD-07 | Microsoft SQL Server (T-SQL). | PostgreSQL. | Öğrencinin bilgisayarında kurulu ve önceki ders projesinde kullanıldı (A-07); burada gereken CHECK, filtreli indeks, hesaplanan sütun ve trigger özelliklerini destekler. |
+| DD-08 | Durum geçmişi tablosu yok. | `request_status_history`. | Yalnızca iki kişilik ekipler için zorunludur; bu proje bireyseldir (kapsam dışı olarak belgelendi). |

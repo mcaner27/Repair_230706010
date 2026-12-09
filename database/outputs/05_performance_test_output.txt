@@ -1,0 +1,26 @@
+﻿Changed database context to 'TechnicalServiceDB'.
+total_requests_in_test
+----------------------
+10012
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 16 ms, elapsed time = 38 ms.
+query_1_rows
+------------
+2505
+
+ SQL Server Execution Times:
+   CPU time = 15 ms,  elapsed time = 0 ms.
+SQL Server parse and compile time: 
+   CPU time = 0 ms, elapsed time = 28 ms.
+query_2_rows
+------------
+2
+
+ SQL Server Execution Times:
+   CPU time = 0 ms,  elapsed time = 0 ms.
+requests_after_rollback
+-----------------------
+12

@@ -1,0 +1,119 @@
+@startuml sequence_diagram
+' Technical Service and Repair Tracking System
+' Flow: service request creation -> customer quotation decision (accept / reject)
+' Traceability: FR-01..FR-06, BR-01, BR-02, BR-05
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "Customer" as C
+actor "Service Employee" as E
+actor "Technician" as T
+participant "TSRTS\n(Application)" as S
+database "Database\n(SQL Server)" as DB
+
+== FR-01 Submit service request ==
+C -> S : submitServiceRequest(device, faultDescription)
+activate S
+S -> DB : INSERT service_request (status = NEW)
+activate DB
+DB --> S : requestId, requestNo
+deactivate DB
+S --> C : requestNo, status NEW
+deactivate S
+
+== FR-02 Review and assign ==
+E -> S : listNewRequests()
+activate S
+S -> DB : SELECT ... WHERE status = NEW
+activate DB
+DB --> S : new requests
+deactivate DB
+S --> E : request list
+deactivate S
+
+E -> S : assignTechnician(requestId, technicianId)
+activate S
+S -> DB : UPDATE service_request\nSET technician, status = ASSIGNED
+activate DB
+DB --> S : OK (role = TECHNICIAN verified)
+deactivate DB
+S --> E : status ASSIGNED
+deactivate S
+
+== FR-03 Examine device ==
+T -> S : recordExamination(requestId, diagnosis)
+activate S
+S -> DB : UPDATE service_request\nSET diagnosis, status = UNDER_INSPECTION
+activate DB
+DB --> S : OK
+deactivate DB
+S --> T : status UNDER_INSPECTION
+deactivate S
+
+== FR-04 Prepare quotation ==
+T -> S : createQuotation(requestId, labourCost, partsCost, estimatedDays, validUntil)
+activate S
+S -> DB : INSERT quotation (decision = PENDING)\nUPDATE service_request SET status = QUOTED
+activate DB
+DB --> S : quotationId
+deactivate DB
+S --> T : quotation created
+deactivate S
+
+== FR-05 Customer decision ==
+C -> S : viewQuotation(requestNo)
+activate S
+S -> DB : SELECT quotation WHERE decision = PENDING
+activate DB
+DB --> S : quotation details
+deactivate DB
+S --> C : amount, estimated days, valid until
+deactivate S
+
+C -> S : decideQuotation(quotationId, decision)
+activate S
+
+alt decision = ACCEPTED
+  S -> DB : UPDATE quotation SET decision = ACCEPTED, decided_at\nUPDATE service_request SET status = APPROVED
+  activate DB
+  DB --> S : OK
+  deactivate DB
+  S --> C : quotation accepted, repair can begin
+  deactivate S
+
+  T -> S : startRepair(quotationId)
+  activate S
+  S -> DB : INSERT repair (quotation must be ACCEPTED)\nUPDATE service_request SET status = IN_REPAIR
+  activate DB
+  DB --> S : repairId
+  deactivate DB
+  S --> T : status IN_REPAIR
+  deactivate S
+
+else decision = REJECTED
+  activate S
+  S -> DB : UPDATE quotation SET decision = REJECTED, decided_at\nUPDATE service_request SET status = CLOSED
+  activate DB
+  DB --> S : OK
+  deactivate DB
+  S --> C : request closed, no repair performed
+  deactivate S
+
+  opt technician tries to start repair anyway
+    T -> S : startRepair(quotationId)
+    activate S
+    S -> DB : INSERT repair
+    activate DB
+    DB --> S : ERROR: quotation not ACCEPTED (BR-01)
+    deactivate DB
+    S --> T : rejected - repair not allowed
+    deactivate S
+  end
+end
+
+note over T, DB
+  BR-01: A repair never begins before the customer accepts the quotation.
+  The database rejects any repair row whose quotation decision is not ACCEPTED.
+end note
+@enduml

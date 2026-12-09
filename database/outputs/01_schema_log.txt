@@ -1,0 +1,2 @@
+﻿Changed database context to 'TechnicalServiceDB'.
+schema.sql completed: 7 tables, 5 triggers, 8 stored procedures.

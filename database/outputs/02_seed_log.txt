@@ -1,0 +1,13 @@
+﻿Changed database context to 'TechnicalServiceDB'.
+status|request_count
+------|-------------
+NEW|2
+ASSIGNED|1
+UNDER_INSPECTION|1
+QUOTED|2
+APPROVED|1
+IN_REPAIR|1
+CLOSED|1
+REPAIRED|1
+DELIVERED|2
+seed.sql completed.

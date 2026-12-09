@@ -1,0 +1,12 @@
+﻿Changed database context to 'TechnicalServiceDB'.
+request_no|technician|status|customer|customer_phone|device_type|device|fault_description|created_at|assigned_at|days_open
+----------|----------|------|--------|--------------|-----------|------|-----------------|----------|-----------|---------
+SR-00009|Emre Yılmaz|REPAIRED|Ali Kara|05321110001|LAPTOP|Asus VivoBook 15|Laptop overheats and shuts down.|2026-11-24 10:00:00|2026-11-24 10:20:00|15
+SR-00006|Emre Yılmaz|APPROVED|Murat Güneş|05321110006|TV|Vestel 55U9500 4K|TV has sound but no picture.|2026-11-28 10:00:00|2026-11-28 10:30:00|11
+SR-00004|Emre Yılmaz|QUOTED|Deniz Arslan|05321110004|LAPTOP|HP Pavilion 15|Keyboard keys not working after liquid spill.|2026-12-01 13:20:00|2026-12-01 14:00:00|8
+SR-00003|Emre Yılmaz|UNDER_INSPECTION|Can Öztürk|05321110003|TABLET|Apple iPad Air 5|Tablet battery drains within two hours.|2026-12-03 09:30:00|2026-12-03 10:15:00|6
+SR-00002|Emre Yılmaz|ASSIGNED|Elif Çelik|05321110002|LAPTOP|Lenovo ThinkPad E14|Laptop does not power on; charging LED stays off.|2026-12-05 10:00:00|2026-12-05 11:00:00|4
+request_no|quotation_id|customer|customer_phone|device|technician|labour_cost|parts_cost|total_amount|estimated_days|quoted_at|valid_until|days_waiting
+----------|------------|--------|--------------|------|----------|-----------|----------|------------|--------------|---------|-----------|------------
+SR-00004|1|Deniz Arslan|05321110004|HP Pavilion 15|Emre Yılmaz|650.00|1450.00|2100.00|3|2026-12-02 16:00:00|2026-12-16|7
+SR-00005|2|Selin Koç|05321110005|Xiaomi Redmi Note 12|Zeynep Kaya|400.00|1100.00|1500.00|2|2026-12-05 15:10:00|2026-12-19|4

@@ -63,3 +63,9 @@ Yeni modülün statik incelemesindeki bulgular (SR-F03, SR-F04, SR-F05) için ya
 | TC-25 | FR-09 | Geçersiz girdi | – | `deviceType` iki kez; `deviceType=PHONE,LAPTOP` | S filtreler | 400 `VALIDATION`, `fields.deviceType` dolu |
 | TC-26 | FR-09 | Sınır değer | En az bir talep | Dört parametre de boş: `from=&to=&status=&deviceType=` | S filtreler | 200; filtresiz raporla aynı `count` |
 | TC-27 | NFR-01, FR-09 | Performans | 10.000 talep | Filtresiz; `QUOTED` + telefon + bitiş tarihi | Her istek 5 kez ölçülür | En yavaş yanıt 2 saniyeyi aşmaz |
+
+## E. Uçtan uca test (Playwright)
+
+| Test ID | Gereksinim | Tür | Ön koşul | Test verisi | Adımlar | Beklenen sonuç |
+|---|---|---|---|---|---|---|
+| TC-28 | FR-01..FR-07, BR-01 | Uçtan uca | Backend ve arayüz çalışıyor, sahte veri kapalı | Yeni telefon, benzersiz seri no; teklif 500,50 + 1000 TL | Tarayıcıda: talep → atama → teşhis → teklif → kabul → onarım → teslim → takip sayfası | Her adımdan sonra API'deki durum doğru; özet onaylanmadan talep gönderilmez; kabulden önce "Onarımı Başlat" düğmesi yok; takipte "Teslim Edildi" |

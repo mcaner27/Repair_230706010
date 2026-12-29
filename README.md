@@ -85,6 +85,15 @@ cd backend
 
 Entegrasyon testleri çalışan SQL Server'ı ve iki ortam değişkenini kullanır, kendi verisini siler. Arayüz testleri: `frontend` klasöründe `npm test`. Sonuçlar: [test_results.md](docs/testing/test_results.md).
 
+Uçtan uca test, backend ve arayüz yukarıdaki gibi çalışırken başlatılır. Kendi verisini `sqlcmd` ve Windows kimlik doğrulamasıyla siler.
+
+```powershell
+cd e2e
+npm install
+npx playwright install chromium
+npm test
+```
+
 ## Ekip ve katkılar
 
 | Üye | Öğrenci no | Katkı |
@@ -172,6 +181,7 @@ Repair_230706010/
 ├── README.md
 ├── backend/           Spring Boot API ve JUnit testleri
 ├── frontend/          React arayüzü ve Vitest testleri
+├── e2e/               Playwright ana akış testi
 ├── docs/
 │   ├── api_contract.md
 │   ├── requirements/  requirements_specification.md, traceability_matrix.md

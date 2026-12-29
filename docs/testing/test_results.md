@@ -135,7 +135,15 @@ Arayüz gerçek API ile ilk kez denendiğinde bulundu. Yeni talep formunda üç�
 
 jsdom bu davranışı taklit etmediğinden TC-24, düğmenin yeniden kullanılmadığını kontrol eder. Davranışın kendisi tarayıcıda (Chromium) denendi.
 
-## 5. Kapsam sınırları
+## 5. Uçtan uca test
+
+| Test ID | Gerçek sonuç | Sonuç | Sürüm | Kanıt (test) |
+|---|---|---|---|---|
+| TC-28 | Talep `NEW` durumundan `DELIVERED` durumuna geldi; özet onayından önce istek gönderilmedi; takip sayfası teslimi gösterdi (19,2 sn) | PASS | Arayüzün ilk sürümü (`d2916ce`), Chromium | `e2e/tests/main-flow.spec.js` |
+
+Test kendi talebini ve cihazını sonunda siler; örnek veri 12 talep olarak kaldı.
+
+## 6. Kapsam sınırları
 
 - Entegrasyon testleri HTTP katmanını MockMvc ile çağırır; ağ gecikmesi ve tarayıcı bu ölçümde yoktur.
 - BR-02 ve BR-07'nin doğrudan durum değişikliği testleri SQL ile yapılır, çünkü API durum seçmeye izin vermez.

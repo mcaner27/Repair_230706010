@@ -63,8 +63,9 @@ Geçişler: `NEW → ASSIGNED → UNDER_INSPECTION → QUOTED → APPROVED → I
 | `TABLET` | Tablet |
 | `DESKTOP` | Masaüstü Bilgisayar |
 | `TV` | Televizyon |
-| `APPLIANCE` | Beyaz Eşya |
-| `OTHER` | Diğer |
+| `OTHER` | Diğer Elektronik |
+
+Yalnızca elektronik cihazlar kabul edilir. Veritabanı kısıtı vizeden kalan `APPLIANCE` değerine de izin verir; API bu değeri 400 ile reddeder.
 
 ### 1.5 Hata biçimi
 
@@ -126,7 +127,7 @@ Listelerde kullanılır. Atanmamış talepte `technician`, teklifsiz talepte `qu
   "status": "QUOTED",
   "statusLabel": "Teklif Verildi",
   "createdAt": "2026-12-01T13:20:00",
-  "faultDescription": "Keyboard keys not working after liquid spill.",
+  "faultDescription": "Sıvı döküldükten sonra klavye tuşları çalışmıyor.",
   "customer": { "id": 4, "fullName": "Deniz Arslan" },
   "device": { "id": 4, "deviceType": "LAPTOP", "brand": "HP", "model": "Pavilion 15", "serialNumber": "SN-HP-PAV-0004" },
   "technician": { "id": 3, "fullName": "Emre Yılmaz" },
@@ -146,13 +147,13 @@ Detay ekranında kullanılır. Bütün yazma işlemleri de güncel `RequestDetai
   "status": "QUOTED",
   "statusLabel": "Teklif Verildi",
   "createdAt": "2026-12-01T13:20:00",
-  "faultDescription": "Keyboard keys not working after liquid spill.",
+  "faultDescription": "Sıvı döküldükten sonra klavye tuşları çalışmıyor.",
   "customer": { "id": 4, "fullName": "Deniz Arslan", "phone": "05321110004", "email": "deniz.arslan@example.com" },
   "device": { "id": 4, "deviceType": "LAPTOP", "brand": "HP", "model": "Pavilion 15", "serialNumber": "SN-HP-PAV-0004" },
   "technician": { "id": 3, "fullName": "Emre Yılmaz" },
   "assignedBy": { "id": 1, "fullName": "Ayşe Demir" },
   "assignedAt": "2026-12-01T14:00:00",
-  "diagnosis": "Liquid damage on keyboard membrane; mainboard clean.",
+  "diagnosis": "Klavye membranı sıvıdan zarar görmüş, anakart temiz.",
   "examinedAt": "2026-12-02T10:30:00",
   "quotation": {
     "id": 1,
@@ -184,7 +185,7 @@ Detay ekranında kullanılır. Bütün yazma işlemleri de güncel `RequestDetai
 
 ```json
 {
-  "repair": { "id": 3, "startedAt": "2026-11-24T09:00:00", "completedAt": "2026-11-25T12:00:00", "workPerformed": "Drain pump replaced, filter cleaned." },
+  "repair": { "id": 3, "startedAt": "2026-11-24T09:00:00", "completedAt": "2026-11-25T12:00:00", "workPerformed": "HDMI girişi değiştirildi, görüntü testi yapıldı." },
   "delivery": { "id": 1, "deliveredAt": "2026-11-26T17:00:00", "receivedByName": "Elif Çelik", "deliveredBy": { "id": 1, "fullName": "Ayşe Demir" } }
 }
 ```
@@ -552,7 +553,7 @@ Talepleri birlikte uygulanan ölçütlerle filtreler. Bütün parametreler iste�
       "status": "NEW",
       "statusLabel": "Yeni",
       "createdAt": "2026-12-08T09:15:00",
-      "faultDescription": "Screen flickers and touch does not respond in the lower half.",
+      "faultDescription": "Ekran titriyor, alt yarısı dokunmaya tepki vermiyor.",
       "customer": { "id": 1, "fullName": "Ali Kara" },
       "device": { "id": 1, "deviceType": "PHONE", "brand": "Samsung", "model": "Galaxy S23", "serialNumber": "SN-SAM-S23-0001" },
       "technician": null,
@@ -565,7 +566,7 @@ Talepleri birlikte uygulanan ölçütlerle filtreler. Bütün parametreler iste�
       "status": "QUOTED",
       "statusLabel": "Teklif Verildi",
       "createdAt": "2026-12-04T11:00:00",
-      "faultDescription": "Phone camera shows black screen.",
+      "faultDescription": "Telefonun kamerası siyah ekran gösteriyor.",
       "customer": { "id": 5, "fullName": "Selin Koç" },
       "device": { "id": 5, "deviceType": "PHONE", "brand": "Xiaomi", "model": "Redmi Note 12", "serialNumber": "SN-XIA-RN12-0005" },
       "technician": { "id": 4, "fullName": "Zeynep Kaya" },

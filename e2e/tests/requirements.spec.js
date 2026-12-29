@@ -143,7 +143,7 @@ test('TC-33 FR-09, FR-10: the report page combines the filters and counts the ro
   await page.fill('#report-from', '2026-11-20');
   await page.fill('#report-to', '2026-11-30');
   await page.locator('label', { hasText: 'Teslim Edildi' }).click(); // the checkbox itself is visually hidden
-  await page.locator('#report-device-type').selectOption('APPLIANCE');
+  await page.locator('#report-device-type').selectOption('OTHER');
   await expectRows(1);
   await expect(rows.first()).toContainText('SR-00010');
 

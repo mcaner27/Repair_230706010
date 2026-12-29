@@ -154,7 +154,7 @@ Test kendi talebini ve cihazını sonunda siler; örnek veri 12 talep olarak kal
 | TC-33 | 1 kayıt (SR-00010), 0 kayıt, bitiş alanında hata | PASS | aynı dosya |
 | TC-34 | Hata ekranı ve ardından liste göründü | PASS | aynı dosya |
 
-TC-31 ve TC-33 ilk çalıştırmada testteki yanlış öğe seçimi yüzünden başarısız oldu. Uygulama değil, test düzeltildi. Son durum: arayüz 22/22, tarayıcı 6/6, backend 79/79 PASS.
+TC-31 ve TC-33 ilk çalıştırmada testteki yanlış öğe seçimi yüzünden başarısız oldu. Uygulama değil, test düzeltildi. Son durum: arayüz 22/22, tarayıcı 6/6, backend 80/80 PASS (son eklenen kontrol: `APPLIANCE` cihaz türü 400 ile reddedilir).
 
 ### Bulunan iki kusur
 

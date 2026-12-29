@@ -65,7 +65,7 @@ class FilteredReportIntegrationTest extends IntegrationTestBase {
 
     @ParameterizedTest(name = "TC20_FR09 {0} -> {1}")
     @CsvSource({"from=2026-12-02&to=2026-12-01,to", "from=2026-02-30,from", "status=DONE,status",
-            "deviceType=CAR,deviceType", "to=%2B10000-01-01,to"})
+            "deviceType=CAR,deviceType", "deviceType=APPLIANCE,deviceType", "to=%2B10000-01-01,to"})
     void TC20_FR09_invalidFilterIsRejected(String query, String field) throws Exception {
         fetch(SERVICE_EMPLOYEE, serviceEmployee, "/reports/requests?" + query)
                 .andExpect(status().isBadRequest())

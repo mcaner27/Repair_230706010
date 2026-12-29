@@ -49,13 +49,13 @@ Komut: `backend` klasöründe `./mvnw test`. Ortam: Java 21, Spring Boot 3.5.16,
 | Test | FR/BR/NFR | Jira | Sonuç |
 |---|---|---|---|
 | **FilteredReportIntegrationTest** | | | |
-| `TC17_FR09_FR10_allCriteriaAreAppliedTogether` | FR-09, FR-10 | – | PASS |
-| `TC18_FR09_dateRangeBoundaries` | FR-09 | – | PASS |
-| `TC19_FR10_noMatchReturnsEmptyListAndZero` | FR-10 | – | PASS |
-| `TC20_FR09_invalidFilterIsRejected` (5 veri) | FR-09 | – | PASS |
-| `TC20_FR09_lastSupportedDateIsAccepted` | FR-09 | – | PASS |
-| `TC21_FR10_reportFollowsStatusChange` | FR-10 | – | PASS |
-| `TC22_FR09_reportIsForStaffOnly` | FR-09 | – | PASS |
+| `TC17_FR09_FR10_allCriteriaAreAppliedTogether` | FR-09, FR-10 | REPAIR-74, REPAIR-75 | PASS |
+| `TC18_FR09_dateRangeBoundaries` | FR-09 | REPAIR-74 | PASS |
+| `TC19_FR10_noMatchReturnsEmptyListAndZero` | FR-10 | REPAIR-75 | PASS |
+| `TC20_FR09_invalidFilterIsRejected` (5 veri) | FR-09 | REPAIR-74 | PASS |
+| `TC20_FR09_lastSupportedDateIsAccepted` | FR-09 | REPAIR-74 | PASS |
+| `TC21_FR10_reportFollowsStatusChange` | FR-10 | REPAIR-75 | PASS |
+| `TC22_FR09_reportIsForStaffOnly` | FR-09 | REPAIR-74 | PASS |
 | **WorkflowIntegrationTest** | | | |
 | `FR01_duplicateSerialNumberIsRejected` | FR-01 | REPAIR-64 | PASS |
 | `FR02_assignedRequestCannotBeReassigned` | FR-02 | REPAIR-65 | PASS |

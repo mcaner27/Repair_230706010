@@ -17,8 +17,8 @@ UC = `docs/design/use_case_diagram.drawio` içindeki use case; SD = `docs/design
 | FR-06 Kabulden sonra onarım | REPAIR-69; REPAIR-13, REPAIR-15 | UC "Perform Repair" `<<include>>` "Verify Quotation Is Accepted"; SD ACCEPTED dalı + reddedilen `opt` girişimi | `repair` tablosu: `fk_repair_accepted_quotation` (quotation_id, 'ACCEPTED'), `ck_repair_only_accepted`, `ck_repair_completion`; `trg_repair_guard`; `usp_start_repair`, `usp_complete_repair` | seed.sql SR-00007, SR-00009; NT-01, NT-02, NT-03, NT-04 | TC-06, TC-12; `FR06_*` |
 | FR-07 Cihaz teslimi | REPAIR-70; REPAIR-15 | UC "Deliver Device" | `delivery` (`uq_delivery_request`); `trg_delivery_guard`; `usp_deliver_device` | seed.sql SR-00010/00011; NT-09 | TC-10, TC-12 |
 | FR-08 Listelemeler | REPAIR-71; REPAIR-17 | UC "List Open Requests of a Technician", UC "List Quotations Awaiting Decision" | `queries.sql` Sorgu 1, Sorgu 2; `ix_request_technician_status`, `ix_quotation_pending` | Sorgu çalıştırma; `database/outputs/query_1_output.csv`, `query_2_output.csv` | TC-13, TC-16 |
-| FR-09 Filtreli rapor (yeni modül) | Jira kaydı açılacak | UC "View Filtered Request Report" | `service_request`, `device`, `customer`, `quotation` (okuma; şema değişmedi) | Otomatik test | TC-17, TC-18, TC-20, TC-22 |
-| FR-10 Rapor sonucu ve kayıt sayısı (yeni modül) | Jira kaydı açılacak | UC "View Filtered Request Report" | FR-09 ile aynı | Otomatik test | TC-17, TC-19, TC-21 |
+| FR-09 Filtreli rapor (yeni modül) | REPAIR-74 | UC "View Filtered Request Report" | `service_request`, `device`, `customer`, `quotation` (okuma; şema değişmedi) | Otomatik test | TC-17, TC-18, TC-20, TC-22 |
+| FR-10 Rapor sonucu ve kayıt sayısı (yeni modül) | REPAIR-75 | UC "View Filtered Request Report" | FR-09 ile aynı | Otomatik test | TC-17, TC-19, TC-21 |
 
 ## İşlevsel olmayan gereksinimler
 

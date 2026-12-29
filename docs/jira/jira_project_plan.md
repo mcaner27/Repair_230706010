@@ -90,6 +90,25 @@ Her hikayenin açıklamasında gereksinim ifadesi, onu gerçekleştiren UML / DB
 
 8 FR ve 3 NFR'nin tamamı temsil ediliyor (JQL kontrolü: `project = REPAIR AND labels = "FR-05"` vb.).
 
+## Final aşaması kayıtları (29 Aralık 2026)
+
+Yukarıdaki tablolar vize teslimini (REPAIR-1..REPAIR-72) gösterir. Final için 1 epik, 2 hikaye ve 9 görev eklendi. Durumlar kayıtların açıldığı andaki durumdur; güncel durum Jira'dadır.
+
+| Kayıt | Özet | Tür | Durum |
+|---|---|---|---|
+| REPAIR-73 | EP-7 Final: Uygulama, Filtreli Raporlama ve Dinamik Test | Epik | Devam ediyor |
+| REPAIR-74 | FR-09 Talepleri tarih, durum ve cihaz türüne göre birlikte filtreleme | Hikaye | Devam ediyor |
+| REPAIR-75 | FR-10 Rapor sonucu ve kayıt sayısı | Hikaye | Devam ediyor |
+| REPAIR-76 | T-19 REST API (FR-01..FR-08) | Görev | Tamamlandı |
+| REPAIR-77 | T-20 Web arayüzü (FR-01..FR-08) | Görev | Devam ediyor |
+| REPAIR-78 | T-21 Filtreli rapor endpoint'i | Görev | Tamamlandı |
+| REPAIR-79 | T-22 Raporlar sayfası | Görev | Yapılacak |
+| REPAIR-80 | T-23 Mevcut işlevlerin testleri, modülden önce | Görev | Tamamlandı |
+| REPAIR-81 | T-24 Modül testleri ve regresyon | Görev | Tamamlandı |
+| REPAIR-82 | T-25 Yeni modülün statik incelemesi | Görev | Yapılacak |
+| REPAIR-83 | T-26 Arayüz ve API entegrasyonu | Görev | Yapılacak |
+| REPAIR-84 | T-27 README, rapor, video ve teslim | Görev | Yapılacak |
+
 ## Projenin Jira'da kurulumu (tekrarlanabilir adımlar)
 
 1. **Proje oluşturma:** Projects → Create project → Software development → **Scrum** → Team-managed → ad ve anahtar `REPAIR`.

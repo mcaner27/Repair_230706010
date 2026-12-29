@@ -1,5 +1,6 @@
 package com.tsrts.repair.repository;
 
+import com.tsrts.repair.domain.DeviceType;
 import com.tsrts.repair.domain.Quotation;
 import com.tsrts.repair.domain.RequestStatus;
 import com.tsrts.repair.domain.ServiceRequest;
@@ -39,9 +40,33 @@ public interface ServiceRequestRepository extends JpaRepository<ServiceRequest, 
 
     default List<WithQuotation> search(Collection<RequestStatus> statuses, Integer customerId, Integer technicianId,
                                        Sort sort) {
-        return findRows(statuses, customerId, technicianId, sort).stream()
+        return withQuotations(findRows(statuses, customerId, technicianId, sort));
+    }
+
+    private static List<WithQuotation> withQuotations(List<Object[]> rows) {
+        return rows.stream()
                 .map(row -> new WithQuotation((ServiceRequest) row[0], (Quotation) row[1]))
                 .toList();
+    }
+
+    /** FR-09: every condition must hold; both ends of the date range are included. */
+    @Query("""
+            select sr, q from ServiceRequest sr
+            join fetch sr.device d
+            join fetch d.customer c
+            left join fetch sr.technician t
+            left join Quotation q on q.request = sr
+            where sr.createdAt between :from and :to
+              and sr.status in :statuses
+              and d.deviceType in :deviceTypes
+            order by sr.createdAt desc, sr.id desc
+            """)
+    List<Object[]> findReportRows(LocalDateTime from, LocalDateTime to, Collection<RequestStatus> statuses,
+                                  Collection<DeviceType> deviceTypes);
+
+    default List<WithQuotation> report(LocalDateTime from, LocalDateTime to, Collection<RequestStatus> statuses,
+                                       Collection<DeviceType> deviceTypes) {
+        return withQuotations(findReportRows(from, to, statuses, deviceTypes));
     }
 
     @Query("""

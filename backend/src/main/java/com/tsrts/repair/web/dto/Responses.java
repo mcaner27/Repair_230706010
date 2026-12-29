@@ -80,6 +80,9 @@ public final class Responses {
                                       LocalDate validUntil, LocalDateTime quotationDate) {
     }
 
+    public record RequestReport(int count, List<RequestSummary> items) {
+    }
+
     public record Totals(long totalRequests, long openRequests, long awaitingAssignment, long pendingQuotations,
                          long awaitingDelivery) {
     }

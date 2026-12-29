@@ -3,6 +3,7 @@ package com.tsrts.repair.integration;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.context.transaction.AfterTransaction;
 import org.springframework.transaction.annotation.Transactional;
 
 import static com.tsrts.repair.service.UserRole.CUSTOMER;
@@ -22,6 +23,16 @@ class PerformanceIntegrationTest extends IntegrationTestBase {
     @Override
     void deleteOwnData() {
         // the rollback removes everything
+    }
+
+    /**
+     * A rollback does not give identity values back. request_no keeps only five digits of the id, so
+     * without this the numbers would run out after a few runs and new requests would be refused.
+     */
+    @AfterTransaction
+    void giveRequestNumbersBack() {
+        int last = jdbc.queryForObject("SELECT ISNULL(MAX(request_id), 0) FROM service_request", Integer.class);
+        jdbc.execute("DBCC CHECKIDENT ('dbo.service_request', RESEED, " + last + ") WITH NO_INFOMSGS");
     }
 
     @Test

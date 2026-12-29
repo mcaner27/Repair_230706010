@@ -34,4 +34,14 @@ Beklenen sonuçlar testler çalıştırılmadan önce yazıldı. Gerçek sonuçl
 
 ## B. Yeni modül
 
-Modülün test case'leri, bölüm A'nın ilk çalıştırması kaydedildikten sonra ve modülün kodu çalıştırılmadan önce eklenir.
+Bölüm A'nın ilk çalıştırması (`f90a5be`) kaydedildikten sonra, modülün kodu yazılmadan önce tasarlandı. Endpoint: `GET /api/reports/requests`.
+
+| Test ID | Gereksinim | Tür | Ön koşul | Test verisi | Adımlar | Beklenen sonuç |
+|---|---|---|---|---|---|---|
+| TC-17 | FR-09, FR-10 | Normal | Aynı gün açılmış 4 talep: `NEW` telefon, `NEW` dizüstü, `ASSIGNED` telefon, başka gün `NEW` telefon | Tarih + `NEW` + `PHONE` | S üç ölçütü birlikte uygular | Yalnızca ilk talep döner; `count` = 1 |
+| TC-18 | FR-09 | Sınır değer | 4 talep: 9 Mart 23:59:59, 10 Mart 00:00:00, 12 Mart 23:59:59, 13 Mart 00:00:00 (2001) | `from` = 10 Mart, `to` = 12 Mart 2001 | S tarih aralığıyla filtreler | 10 Mart 00:00:00 ve 12 Mart 23:59:59 döner (en yeni önce), diğer ikisi dönmez; `count` = 2 |
+| TC-19 | FR-10 | Negatif, sınır değer | O gün açılmış talep yok | `from` = `to` = 1 Ocak 1990 | S filtreler | 200; `count` = 0; `items` = boş liste |
+| TC-20 | FR-09 | Geçersiz girdi | – | `to` < `from`; tarih `2026-02-30`; durum `DONE`; cihaz türü `CAR`; tarih `9999-12-31` | S her değerle filtreler | İlk dördü 400 `VALIDATION` ve hatalı alanın adı. `to=9999-12-31` geçerli bir tarihtir: 200 |
+| TC-21 | FR-10 | Entegrasyon | Talep `NEW` | Tarih + `NEW`, sonra tarih + `ASSIGNED` | Rapor alınır, talep teknisyene atanır, aynı raporlar yeniden alınır | Önce `NEW` = 1, `ASSIGNED` = 0; atamadan sonra `NEW` = 0, `ASSIGNED` = 1 |
+| TC-22 | FR-09 | Negatif, yetki | – | Müşteri rolü; başlıksız istek | Rapor istenir | 403; 401 |
+| TC-23 | FR-01..FR-08 | Regresyon | Bölüm A'nın aynı ön koşulları ve verileri | TC-01..TC-16 | Modül eklendikten sonra bölüm A yeniden çalıştırılır | Modülden önceki sonuçların aynısı |

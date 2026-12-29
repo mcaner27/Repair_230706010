@@ -5,8 +5,8 @@
 |---|---|
 | Ders | SE 342 – Yazılım Testi ve Doğrulama (Vize Projesi) |
 | Ekip | Bireysel – Mehmet Caner Kahraman |
-| Doküman sürümü | 1.1 (statik inceleme sonrası; v1.0 → v1.1 değişiklikleri: FR-02, FR-05) |
-| Tarih | 2026-12-09 |
+| Doküman sürümü | 1.2 (final aşaması; v1.0 → v1.1: FR-02, FR-05; v1.1 → v1.2: FR-09, FR-10 eklendi, web uygulaması kapsama alındı) |
+| Tarih | 2026-12-29 (v1.1: 2026-12-09) |
 | Jira projesi | REPAIR (URL için README'ye bakınız) |
 
 ---
@@ -26,9 +26,11 @@ Teknik Servis ve Tamir Takip Sistemi, müşterinin teknik servise getirdiği ar�
 - Onarımın başlatılması ve tamamlanması (yalnızca teklif kabul edildikten sonra).
 - Onarılan cihazın müşteriye teslimi.
 - İki operasyonel listeleme: teknisyene göre açık talepler, müşteri kararı bekleyen teklifler.
+- *(v1.2 – final)* Yukarıdaki işlevlerin web uygulaması (REST API ve arayüz).
+- *(v1.2 – final, yeni modül)* Filtreli raporlama: taleplerin tarih aralığı, durum ve cihaz türüne göre birlikte filtrelenmesi.
 
 ### 2.2 Kapsam dışında
-- Kullanıcı arayüzü, kimlik doğrulama, bildirimler (SMS / e-posta), ödeme ve faturalama.
+- Şifreli kimlik doğrulama (arayüzde rol ve kullanıcı seçilir), bildirimler (SMS / e-posta), ödeme ve faturalama.
 - Yedek parça stok yönetimi, garanti işlemleri, çok şubeli yapı.
 - Ret sonrasında yeniden teklif verilmesi (reddedilen talep kapanır; müşteri yeni bir talep açabilir).
 - Durum değişikliği geçmişi tablosu (yalnızca iki kişilik ekipler için zorunludur; bu proje bireyseldir).
@@ -70,6 +72,13 @@ Teknik Servis ve Tamir Takip Sistemi, müşterinin teknik servise getirdiği ar�
 | **FR-06** | Sistem, atanan teknisyenin yalnızca teklifi `ACCEPTED` olan (durumu `APPROVED`) bir talep için onarımı başlatmasına izin vermelidir; başlama zamanı kaydedilir ve durum `IN_REPAIR` olur; ardından teknisyen tamamlanmayı (tamamlanma zamanı, yapılan iş) kaydeder ve durum `REPAIRED` olur. | AC1: `PENDING` veya `REJECTED` bir teklif için onarım başlatma girişimi veritabanı tarafından reddedilir. AC2: Bir talebin en fazla bir onarım kaydı vardır. AC3: Tamamlanma zamanı başlama zamanından önce olamaz. |
 | **FR-07** | Sistem, servis görevlisinin `REPAIRED` durumundaki bir talebin cihaz teslimini kaydetmesine izin vermelidir; teslim zamanı, teslim eden görevli ve cihazı teslim alan kişinin adı kaydedilir ve durum `DELIVERED` olur. | AC1: Talep `REPAIRED` değilse teslim reddedilir. AC2: Teslim zamanı, görevli ve teslim alan kişi boş değildir. |
 | **FR-08** | Sistem iki listeleme sunmalıdır: (a) seçilen teknisyene atanmış açık servis talepleri (durumlar `NEW`…`REPAIRED`, bkz. §4) ve (b) müşteri kararı bekleyen `PENDING` teklifler; her biri müşteri, cihaz, tutar ve teklif tarihiyle. | AC1: (a) listesi yalnızca seçilen teknisyenin açık durumdaki taleplerini döndürür. AC2: (b) listesi yalnızca `PENDING` teklifleri döndürür. AC3: Her iki liste de örnek veriyle boş olmayan, doğru sonuçlar döndürür. |
+
+### 5.1 Yeni modül: Filtreli raporlama (v1.2)
+
+| Kimlik | Gereksinim | Kabul kriterleri |
+|---|---|---|
+| **FR-09** | Sistem, servis görevlisi ve teknisyenin servis taleplerini açılış tarihi aralığı (başlangıç, bitiş), durum (bir veya daha fazla) ve cihaz türüne göre **birlikte** filtrelemesine izin vermelidir. Her ölçüt isteğe bağlıdır. | AC1: Birden fazla ölçüt verildiğinde yalnızca hepsini sağlayan talepler döner. AC2: Başlangıç ve bitiş günleri aralığa dahildir. AC3: Bitiş tarihi başlangıçtan önceyse veya bir değer geçersizse istek reddedilir ve hangi alanın hatalı olduğu bildirilir. AC4: Müşteri rolü rapora erişemez. |
+| **FR-10** | Sistem, filtre sonucunda eşleşen taleplerin listesini (en yeni önce) ve kayıt sayısını göstermelidir. Eşleşme yoksa boş liste ve **0** gösterilir. Sonuç her istekte güncel veriden hesaplanır. | AC1: Gösterilen sayı listedeki kayıt sayısına eşittir. AC2: Eşleşme yoksa hata değil, boş liste ve 0 döner. AC3: Talebin durumu değiştikten sonra aynı filtre güncel sonucu verir. |
 
 ## 6. İşlevsel olmayan gereksinimler
 

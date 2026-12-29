@@ -1,6 +1,6 @@
 # API Kontratı – Teknik Servis ve Tamir Takip Sistemi
 
-Sürüm 1.0 · 2026-12-29 · Backend ve frontend için tek kaynak bu dosyadır.
+Sürüm 1.1 · 2026-12-29 (1.1: 7.4 filtreli rapor eklendi, diğer endpoint'ler değişmedi) · Backend ve frontend için tek kaynak bu dosyadır.
 
 - Temel adres: `http://localhost:8080/api`
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
@@ -220,6 +220,7 @@ M = Müşteri, S = Servis Görevlisi, T = Teknisyen
 | 16 | `GET /reports/open-requests` | S, T | FR-08 (a) |
 | 17 | `GET /reports/pending-quotations` | S, T | FR-08 (b) |
 | 18 | `GET /dashboard` | S, T | Dashboard |
+| 19 | `GET /reports/requests` | S, T | FR-09, FR-10 |
 
 `{id}` sayısal `id` alanıdır, `requestNo` değildir.
 
@@ -527,3 +528,54 @@ Müşteri kararı bekleyen teklifler, en eski teklif önce.
 ```
 
 Örnek verideki talepler 20 Kasım – 8 Aralık tarihlidir, bu yüzden `last7Days` yeni talep açılana kadar sıfırdır. Frontend bu durum için boş görünüm hazırlamalıdır.
+
+### 7.4 `GET /reports/requests` (FR-09, FR-10) – yeni modül
+
+Talepleri birlikte uygulanan ölçütlerle filtreler. Bütün parametreler isteğe bağlıdır; verilenlerin **hepsini** sağlayan talepler döner. Parametre yoksa bütün talepler döner.
+
+| Parametre | Açıklama |
+|---|---|
+| `from` | Açılış tarihi başlangıcı, `YYYY-MM-DD`, gün dahil |
+| `to` | Açılış tarihi bitişi, `YYYY-MM-DD`, gün dahil |
+| `status` | Durum kodu, tekrarlanabilir: `status=NEW&status=QUOTED` |
+| `deviceType` | Cihaz türü kodu (1.4), tek değer |
+
+Örnek: `GET /reports/requests?from=2026-12-01&to=2026-12-08&status=NEW&status=QUOTED&deviceType=PHONE` → `200`
+
+```json
+{
+  "count": 2,
+  "items": [
+    {
+      "id": 1,
+      "requestNo": "SR-00001",
+      "status": "NEW",
+      "statusLabel": "Yeni",
+      "createdAt": "2026-12-08T09:15:00",
+      "faultDescription": "Screen flickers and touch does not respond in the lower half.",
+      "customer": { "id": 1, "fullName": "Ali Kara" },
+      "device": { "id": 1, "deviceType": "PHONE", "brand": "Samsung", "model": "Galaxy S23", "serialNumber": "SN-SAM-S23-0001" },
+      "technician": null,
+      "quotationTotal": null,
+      "quotationDecision": null
+    },
+    {
+      "id": 5,
+      "requestNo": "SR-00005",
+      "status": "QUOTED",
+      "statusLabel": "Teklif Verildi",
+      "createdAt": "2026-12-04T11:00:00",
+      "faultDescription": "Phone camera shows black screen.",
+      "customer": { "id": 5, "fullName": "Selin Koç" },
+      "device": { "id": 5, "deviceType": "PHONE", "brand": "Xiaomi", "model": "Redmi Note 12", "serialNumber": "SN-XIA-RN12-0005" },
+      "technician": { "id": 4, "fullName": "Zeynep Kaya" },
+      "quotationTotal": 1500.00,
+      "quotationDecision": "PENDING"
+    }
+  ]
+}
+```
+
+- `items` öğeleri `RequestSummary` nesnesidir (2.1), en yeni önce sıralıdır. `count` her zaman `items` uzunluğudur.
+- Eşleşme yoksa `200` ve `{ "count": 0, "items": [] }` döner. Frontend "0 kayıt" ve boş görünüm gösterir.
+- Hatalar `400 VALIDATION`: `to` tarihi `from` tarihinden önceyse `fields.to`; tarih, durum veya cihaz türü okunamıyorsa ilgili alan dolu gelir. Müşteri rolü `403` alır.

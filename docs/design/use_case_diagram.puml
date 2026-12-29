@@ -29,6 +29,7 @@ rectangle "Technical Service and Repair Tracking System" {
   usecase "Deliver Device\n(FR-07)" as UC7
   usecase "List Open Requests\nof a Technician (FR-08a)" as UC8
   usecase "List Quotations Awaiting\nCustomer Decision (FR-08b)" as UC9
+  usecase "View Filtered Request\nReport (FR-09, FR-10)" as UC10
 }
 
 Customer --> UC1
@@ -38,11 +39,13 @@ Employee --> UC2
 Employee --> UC7
 Employee --> UC8
 Employee --> UC9
+Employee --> UC10
 
 Technician --> UC3
 Technician --> UC4
 Technician --> UC6
 Technician --> UC8
+Technician --> UC10
 
 UC5A --|> UC5
 UC5R --|> UC5

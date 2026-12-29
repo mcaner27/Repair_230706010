@@ -1,6 +1,6 @@
 const { defineConfig, devices } = require('@playwright/test');
 
-// The backend (8080) and the frontend (5173, VITE_USE_MOCK=false) must already be running.
+// The backend (8080) and the frontend (5173) must already be running.
 module.exports = defineConfig({
   testDir: './tests',
   timeout: 60_000,

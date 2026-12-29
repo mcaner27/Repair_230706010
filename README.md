@@ -39,12 +39,11 @@ cd backend
 - Durum: http://localhost:8080/api/health
 - Swagger UI: http://localhost:8080/swagger-ui.html
 
-**4. Arayüz.** İkinci bir PowerShell penceresinde. `VITE_USE_MOCK=false` olmazsa arayüz backend yerine sahte veriyle açılır.
+**4. Arayüz.** İkinci bir PowerShell penceresinde. Backend (8080) önceden çalışıyor olmalı.
 
 ```powershell
 cd frontend
 npm install
-$env:VITE_USE_MOCK = "false"
 npm run dev
 ```
 

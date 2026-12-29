@@ -45,3 +45,11 @@ Bölüm A'nın ilk çalıştırması (`f90a5be`) kaydedildikten sonra, modülün
 | TC-21 | FR-10 | Entegrasyon | Talep `NEW` | Tarih + `NEW`, sonra tarih + `ASSIGNED` | Rapor alınır, talep teknisyene atanır, aynı raporlar yeniden alınır | Önce `NEW` = 1, `ASSIGNED` = 0; atamadan sonra `NEW` = 0, `ASSIGNED` = 1 |
 | TC-22 | FR-09 | Negatif, yetki | – | Müşteri rolü; başlıksız istek | Rapor istenir | 403; 401 |
 | TC-23 | FR-01..FR-08 | Regresyon | Bölüm A'nın aynı ön koşulları ve verileri | TC-01..TC-16 | Modül eklendikten sonra bölüm A yeniden çalıştırılır | Modülden önceki sonuçların aynısı |
+
+## C. Entegrasyonda eklenen test
+
+TC-24, arayüz ve API ilk kez birlikte denenirken bulunan hatadan (REPAIR-85) sonra eklendi. Düzeltmeden önce çalıştırıldı ve başarısız olduğu görüldü.
+
+| Test ID | Gereksinim | Tür | Ön koşul | Test verisi | Adımlar | Beklenen sonuç |
+|---|---|---|---|---|---|---|
+| TC-24 | FR-01 | Entegrasyon (arayüz) | Müşteri (Ali Kara) giriş yapmış | Telefon, Samsung S24, arıza "Ekran kırık" | Yeni talep formunun üç adımı doldurulur, her adımda "İleri"ye basılır; sonra "Talebi Oluştur"a basılır | Üçüncü "İleri"den sonra özet ekranı açılır ve talep gönderilmez. Talep yalnızca "Talebi Oluştur"dan sonra, bir kez gönderilir |

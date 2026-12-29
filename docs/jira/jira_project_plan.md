@@ -92,7 +92,7 @@ Her hikayenin açıklamasında gereksinim ifadesi, onu gerçekleştiren UML / DB
 
 ## Final aşaması kayıtları (29 Aralık 2026)
 
-Yukarıdaki tablolar vize teslimini (REPAIR-1..REPAIR-72) gösterir. Final için 1 epik, 2 hikaye ve 9 görev eklendi. Durumlar kayıtların açıldığı andaki durumdur; güncel durum Jira'dadır.
+Yukarıdaki tablolar vize teslimini (REPAIR-1..REPAIR-72) gösterir. Final için 1 epik, 2 hikaye ve 9 görev eklendi; entegrasyonda bulunan bir hata da kaydedildi. Kayıtlar (REPAIR-74..85) "Sprint 5 - Final" sprintindedir. Durumlar kayıtların açıldığı andaki durumdur; güncel durum Jira'dadır.
 
 | Kayıt | Özet | Tür | Durum |
 |---|---|---|---|
@@ -108,6 +108,7 @@ Yukarıdaki tablolar vize teslimini (REPAIR-1..REPAIR-72) gösterir. Final için
 | REPAIR-82 | T-25 Yeni modülün statik incelemesi | Görev | Yapılacak |
 | REPAIR-83 | T-26 Arayüz ve API entegrasyonu | Görev | Yapılacak |
 | REPAIR-84 | T-27 README, rapor, video ve teslim | Görev | Yapılacak |
+| REPAIR-85 | HATA-01 Yeni talep formu özet ekranını atlıyor (FR-01) | Hata (Görev türünde) | Tamamlandı |
 
 ## Projenin Jira'da kurulumu (tekrarlanabilir adımlar)
 

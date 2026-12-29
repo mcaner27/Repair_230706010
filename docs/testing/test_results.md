@@ -107,7 +107,23 @@ Komut: `backend` klasöründe `./mvnw test`. Ortam: Java 21, Spring Boot 3.5.16,
 | `BR_triggerErrorsKeepTheirRule` (9 veri) | BR-01..BR-07 | – | PASS |
 | `SQL_unknownErrorsAreNotTranslated` | Hata yönetimi | – | PASS |
 
-## 4. Kapsam sınırları
+## 4. Bulunan hata: REPAIR-85
+
+Arayüz gerçek API ile ilk kez denendiğinde bulundu. Yeni talep formunda üçüncü "İleri" tıklaması, özet ekranı onaylanmadan talebi oluşturuyordu.
+
+| | Düzeltmeden önce | Düzeltmeden sonra |
+|---|---|---|
+| Tarayıcıda onaydan önce gönderilen istek | 1 | 0 |
+| "Talebi Oluştur"dan sonra gönderilen istek | – | 1 |
+| TC-24 (`frontend/src/test/NewRequestSummary.test.tsx`) | FAIL | PASS |
+| Bütün arayüz testleri | – | 17/17 PASS |
+| Görüntü | [önce](results/REPAIR-85_before_fix.png) | [sonra](results/REPAIR-85_after_fix.png) |
+
+**Neden:** React iki düğme için aynı öğeyi kullanıyordu; "İleri" tıklaması sırasında öğe gönder düğmesine dönüştüğü için tarayıcı formu gönderiyordu. **Düzeltme:** `NewRequestPage.tsx` içindeki iki düğmeye ayrı `key` verildi.
+
+jsdom bu davranışı taklit etmediğinden TC-24, düğmenin yeniden kullanılmadığını kontrol eder. Davranışın kendisi tarayıcıda (Chromium) denendi.
+
+## 5. Kapsam sınırları
 
 - Entegrasyon testleri HTTP katmanını MockMvc ile çağırır; ağ gecikmesi ve tarayıcı bu ölçümde yoktur.
 - BR-02 ve BR-07'nin doğrudan durum değişikliği testleri SQL ile yapılır, çünkü API durum seçmeye izin vermez.

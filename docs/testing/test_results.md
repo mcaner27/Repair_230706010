@@ -1,0 +1,99 @@
+# Test Sonuçları (Dinamik Test)
+
+SE 342 Final · Mehmet Caner Kahraman · 230706010
+
+Test tasarımı ve beklenen sonuçlar: [test_cases.md](test_cases.md)
+
+## 1. Çalıştırmalar
+
+| # | Ne zaman | Commit | Test | PASS | FAIL | BLOCKED | Çıktı |
+|---|---|---|---|---|---|---|---|
+| 1 | Yeni modülden önce | `f90a5be` | 64 | 64 | 0 | 0 | [01_baseline_before_module.txt](results/01_baseline_before_module.txt) |
+
+Komut: `backend` klasöründe `./mvnw test`. Ortam: Java 21, Spring Boot 3.5.16, SQL Server 2025 (`localhost`).
+Çalıştırmadan önce ve sonra örnek veri sayıldı: 8 müşteri, 12 cihaz, 12 talep; değişmedi.
+
+## 2. Test case sonuçları
+
+| Test ID | Gerçek sonuç | Modülden önce | Modülden sonra | Kanıt (test) | Jira hata |
+|---|---|---|---|---|---|
+| TC-01 | 201; durum `NEW`; numara `SR-` ile başladı; "ığüşöç" aynen saklandı | PASS | – | `WorkflowIntegrationTest.TC01` | – |
+| TC-02 | 400 `VALIDATION`, `faultDescription` hatalı; kayıt sayısı 0 | PASS | – | `WorkflowIntegrationTest.TC02` | – |
+| TC-03 | 1000 karakter 201; 1001 karakter 400; toplam 1 kayıt | PASS | – | `WorkflowIntegrationTest.TC03` | – |
+| TC-04 | 422 `BR-04`; durum `NEW` | PASS | – | `BusinessRuleIntegrationTest.TC04` | – |
+| TC-05 | Dört geçersiz değer 422 `FR-04`; 0,01 TL + 1 gün + bugün 200 `QUOTED` | PASS | – | `WorkflowIntegrationTest.TC05` | – |
+| TC-06 | 409 `BR-01`; durum `QUOTED`; onarım kaydı 0 | PASS | – | `BusinessRuleIntegrationTest.TC06` | – |
+| TC-07 | `CLOSED`, 5 adım; onarım 409 `BR-01`; onarım kaydı 0 | PASS | – | `BusinessRuleIntegrationTest.TC07` | – |
+| TC-08 | 409 `BR-03`; teklif toplamı 2100,00 kaldı | PASS | – | `BusinessRuleIntegrationTest.TC08` | – |
+| TC-09 | 409 `BR-05`; karar `ACCEPTED`, durum `APPROVED` | PASS | – | `BusinessRuleIntegrationTest.TC09` | – |
+| TC-10 | 409 `BR-06`; durum `IN_REPAIR` | PASS | – | `BusinessRuleIntegrationTest.TC10` | – |
+| TC-11 | Veritabanı reddetti, `BR-07`; durum `UNDER_INSPECTION` | PASS | – | `BusinessRuleIntegrationTest.TC11` | – |
+| TC-12 | `DELIVERED`; toplam 2100,00; 8 adımın hepsinde zaman dolu | PASS | – | `WorkflowIntegrationTest.TC12` | – |
+| TC-13 | (a) 1 satır, yalnızca açık talep; (b) bekleyen teklif var, reddedilen yok | PASS | – | `QueryIntegrationTest.TC13` | – |
+| TC-14 | Üç doğru biçim 200; yanlış telefon ve olmayan numara aynı 404 mesajı | PASS | – | `QueryIntegrationTest.TC14` | – |
+| TC-15 | 401 / 403 / 403; durum `NEW` kaldı | PASS | – | `QueryIntegrationTest.TC15` | – |
+| TC-16 | 5 ölçümün en yavaşı: açık talepler 357 ms, bekleyen teklifler 150 ms | PASS | – | `PerformanceIntegrationTest.TC16` | – |
+
+## 3. Bütün otomatik testler
+
+"n veri" yazan testler aynı kontrolü n farklı girdiyle çalıştırır; toplam sayıya her girdi ayrı test olarak girer.
+
+| Test | FR/BR/NFR | Jira | Sonuç |
+|---|---|---|---|
+| **WorkflowIntegrationTest** | | | |
+| `FR01_duplicateSerialNumberIsRejected` | FR-01 | REPAIR-64 | PASS |
+| `FR02_assignedRequestCannotBeReassigned` | FR-02 | REPAIR-65 | PASS |
+| `FR02_reviewListShowsOnlyNewRequestsOldestFirst` | FR-02 | REPAIR-65 | PASS |
+| `FR03_otherTechnicianCannotRecordExamination` | FR-03 | REPAIR-66 | PASS |
+| `FR05_otherCustomerCannotDecide` | FR-05 | REPAIR-68 | PASS |
+| `FR06_otherTechnicianCannotCompleteRepair` | FR-06 | REPAIR-69 | PASS |
+| `TC01_FR01_newRequestIsStoredAsNew` | FR-01 | REPAIR-64 | PASS |
+| `TC02_FR01_blankFaultDescriptionIsRejected` | FR-01 | REPAIR-64 | PASS |
+| `TC03_FR01_faultDescriptionLengthBoundary` | FR-01 | REPAIR-64 | PASS |
+| `TC05_FR04_quotationBoundaries` | FR-04 | REPAIR-67 | PASS |
+| `TC12_FR01toFR07_completeWorkflowEndsDelivered` | FR-01..FR-07 | REPAIR-64..70 | PASS |
+| **BusinessRuleIntegrationTest** | | | |
+| `BR02_requestCannotBeClosedWithoutRejection` | BR-02 | REPAIR-68 | PASS |
+| `BR03_secondRepairIsRejected` | BR-03 | REPAIR-67, REPAIR-69 | PASS |
+| `BR04_otherTechnicianCannotQuoteOrRepair` | BR-04 | REPAIR-65, REPAIR-67, REPAIR-69 | PASS |
+| `TC04_BR04_serviceEmployeeCannotBeAssignedAsTechnician` | BR-04 | REPAIR-65, REPAIR-67, REPAIR-69 | PASS |
+| `TC06_BR01_repairCannotStartWithoutAcceptedQuotation` | BR-01 | REPAIR-69 | PASS |
+| `TC07_BR02_rejectedQuotationClosesRequestWithoutRepair` | BR-02 | REPAIR-68 | PASS |
+| `TC08_BR03_secondQuotationIsRejected` | BR-03 | REPAIR-67, REPAIR-69 | PASS |
+| `TC09_BR05_secondDecisionIsRejected` | BR-05 | REPAIR-68 | PASS |
+| `TC10_BR06_deviceCannotBeDeliveredBeforeRepairIsCompleted` | BR-06 | REPAIR-70 | PASS |
+| `TC11_BR07_statusCannotBeSkipped` | BR-07 | REPAIR-9 | PASS |
+| **QueryIntegrationTest** | | | |
+| `DASH_newRequestIsCounted` | Dashboard | – | PASS |
+| `LIST_scopeDependsOnRole` | FR-02, FR-08 | REPAIR-65, REPAIR-71 | PASS |
+| `TC13_FR08_listsShowOnlyOpenRequestsAndPendingQuotations` | FR-08 | REPAIR-71 | PASS |
+| `TC14_TRACK_requestIsShownOnlyWithMatchingContact` | Takip | – | PASS |
+| `TC15_AUTH_accessIsCheckedByIdentityOwnerAndRole` | Yetki | – | PASS |
+| **PerformanceIntegrationTest** | | | |
+| `TC16_NFR01_FR08_listsAnswerWithinTwoSeconds` | NFR-01, FR-08 | REPAIR-8, REPAIR-71 | PASS |
+| **WorkflowServiceTest** | | | |
+| `BR01_repairWithoutQuotationIsRejected` | BR-01 | REPAIR-69 | PASS |
+| `BR04_FR06_otherTechnicianCannotComplete` | BR-04, FR-06 | REPAIR-65, REPAIR-67, REPAIR-69 | PASS |
+| `FR01_deviceIsRequiredExactlyOnce` | FR-01 | REPAIR-64 | PASS |
+| `FR01_foreignDeviceIsForbidden` | FR-01 | REPAIR-64 | PASS |
+| `FR02_assignmentCallsProcedureThenReloads` | FR-02 | REPAIR-65 | PASS |
+| `FR02_unknownRequestOrTechnicianIsNotFound` | FR-02 | REPAIR-65 | PASS |
+| `FR05_onlyOwnerCanDecide` | FR-05 | REPAIR-68 | PASS |
+| `FR06_repairMustBeStartedBeforeCompletion` | FR-06 | REPAIR-69 | PASS |
+| **TimelineTest** | | | |
+| `BR02_rejectedRequestEndsWithClosed` | BR-02 | REPAIR-68 | PASS |
+| `BR07_newRequestShowsUpcomingSteps` | BR-07 | REPAIR-9 | PASS |
+| **ContactMatcherTest** | | | |
+| `TRACK_contactFormats` (9 veri) | Takip | – | PASS |
+| `TRACK_customerWithoutEmail` (3 veri) | Takip | – | PASS |
+| **SqlErrorTranslatorTest** | | | |
+| `BR_constraintErrorsAreRecognisedByName` (5 veri) | BR-01..BR-07 | – | PASS |
+| `BR_triggerErrorsKeepTheirRule` (9 veri) | BR-01..BR-07 | – | PASS |
+| `SQL_unknownErrorsAreNotTranslated` | Hata yönetimi | – | PASS |
+
+## 4. Kapsam sınırları
+
+- Entegrasyon testleri HTTP katmanını MockMvc ile çağırır; ağ gecikmesi ve tarayıcı bu ölçümde yoktur.
+- BR-02 ve BR-07'nin doğrudan durum değişikliği testleri SQL ile yapılır, çünkü API durum seçmeye izin vermez.
+- Aynı anda çok kullanıcı ile yük testi yapılmadı.
+- Giriş şifresizdir (kapsam kararı). Başlıkları elle değiştiren biri başka kullanıcı gibi davranabilir.

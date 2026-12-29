@@ -1,38 +1,77 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import {
+  BarChart3,
+  ClipboardList,
+  FilePlus2,
+  Home,
+  Inbox,
+  LayoutDashboard,
+  Menu,
+  PackageCheck,
+  Wrench,
+  X,
+  type LucideIcon,
+} from 'lucide-react';
+import { useRequests } from '@/api/queries';
+import { Initials } from '@/components/common/Initials';
+import { CircuitTrace } from '@/components/track/CircuitTrace';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/AuthContext';
 import { tr } from '@/i18n/tr';
 import { cn } from '@/lib/utils';
-import type { UserRole } from '@/types/api';
+import type { RequestStatus, UserRole } from '@/types/api';
 
 interface NavItem {
   to: string;
   label: string;
   end?: boolean;
+  icon: LucideIcon;
+  /** Shows how many requests with this status wait in the list. */
+  countOf?: RequestStatus;
 }
 
 const ROLE_NAV_ITEMS: Record<UserRole, NavItem[]> = {
   CUSTOMER: [
-    { to: '/customer', label: tr.nav.customerHome, end: true },
-    { to: '/customer/new', label: tr.nav.newRequest },
-    { to: '/customer/requests', label: tr.nav.myRequests },
+    { to: '/customer', label: tr.nav.customerHome, icon: Home, end: true },
+    { to: '/customer/new', label: tr.nav.newRequest, icon: FilePlus2 },
+    { to: '/customer/requests', label: tr.nav.myRequests, icon: ClipboardList },
   ],
   SERVICE_EMPLOYEE: [
-    { to: '/dashboard', label: tr.nav.dashboard },
-    { to: '/service/new-requests', label: tr.nav.newRequestsQueue },
-    { to: '/service/deliveries', label: tr.nav.deliveries },
-    { to: '/service/requests', label: tr.nav.allRequests },
-    { to: '/reports', label: tr.nav.reports },
+    { to: '/dashboard', label: tr.nav.dashboard, icon: LayoutDashboard },
+    { to: '/service/new-requests', label: tr.nav.newRequestsQueue, icon: Inbox, countOf: 'NEW' },
+    { to: '/service/deliveries', label: tr.nav.deliveries, icon: PackageCheck, countOf: 'REPAIRED' },
+    { to: '/service/requests', label: tr.nav.allRequests, icon: ClipboardList },
+    { to: '/reports', label: tr.nav.reports, icon: BarChart3 },
   ],
   TECHNICIAN: [
-    { to: '/technician/requests', label: tr.nav.technicianJobs },
-    { to: '/dashboard', label: tr.nav.dashboard },
-    { to: '/reports', label: tr.nav.reports },
+    { to: '/technician/requests', label: tr.nav.technicianJobs, icon: Wrench },
+    { to: '/dashboard', label: tr.nav.dashboard, icon: LayoutDashboard },
+    { to: '/reports', label: tr.nav.reports, icon: BarChart3 },
   ],
 };
+
+function WaitingCount({ status }: { status: RequestStatus }) {
+  const count = useRequests({ status: [status], sort: 'oldest' }).data?.length ?? 0;
+  if (count === 0) return null;
+  return (
+    <span
+      aria-hidden="true"
+      className="ml-auto min-w-5 rounded-full bg-[#39a5ea] px-1.5 py-0.5 text-center text-[11px] font-bold leading-none tabular-nums text-[#04202e]"
+    >
+      {count}
+    </span>
+  );
+}
+
+function BrandMark() {
+  return (
+    <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-[6px] bg-[#0b6cac] text-white">
+      <Wrench className="h-4 w-4" />
+    </span>
+  );
+}
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth();
@@ -76,18 +115,21 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Desktop Left Sidebar */}
       <aside
         aria-label={tr.common.sidebarNavAria}
-        className="dark fixed inset-y-0 left-0 z-30 hidden w-56 flex-col text-foreground border-r border-sidebar-border bg-sidebar lg:flex"
+        className="dark fixed inset-y-0 left-0 z-30 hidden w-60 flex-col overflow-hidden text-foreground border-r border-sidebar-border bg-sidebar lg:flex"
       >
-        <div className="flex h-12 flex-col justify-center border-b border-sidebar-border px-4">
+        <div className="flex h-16 flex-col justify-center border-b border-sidebar-border px-4">
           <Link
             to="/"
-            className="text-sm font-bold tracking-tight text-sidebar-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[2px]"
+            className="flex items-center gap-2.5 text-base font-extrabold tracking-tight text-sidebar-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-[2px]"
           >
+            <BrandMark />
             {tr.brand.name}
           </Link>
         </div>
 
-        <nav className="flex-1 space-y-0.5 overflow-y-auto px-2.5 py-3">
+        <CircuitTrace animated={false} className="absolute -right-10 bottom-32 w-64 text-[#39a5ea]/15" />
+
+        <nav className="relative flex-1 space-y-1 overflow-y-auto px-3 py-4">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
@@ -95,14 +137,16 @@ export function AppShell({ children }: { children: ReactNode }) {
               end={item.end}
               className={({ isActive }) =>
                 cn(
-                  'block rounded-[4px] px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'flex items-center gap-3 rounded-[5px] px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   isActive
-                    ? 'bg-muted font-semibold text-foreground shadow-[inset_3px_0_0_0_var(--primary)]'
+                    ? 'bg-[#0b6cac] font-bold text-white'
                     : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
                 )
               }
             >
+              <item.icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
               {item.label}
+              {item.countOf && <WaitingCount status={item.countOf} />}
             </NavLink>
           ))}
 
@@ -116,10 +160,13 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </nav>
 
-        <div className="border-t border-sidebar-border p-3 space-y-2.5">
-          <div className="px-1">
-            <p className="truncate text-sm font-semibold text-foreground">{user.fullName}</p>
-            <p className="truncate text-xs text-muted-foreground">{tr.roles[user.role]}</p>
+        <div className="relative border-t border-sidebar-border bg-sidebar p-3 space-y-3">
+          <div className="flex items-center gap-3 px-1">
+            <Initials name={user.fullName} className="h-9 w-9 bg-[#0b6cac] text-xs text-white" />
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-foreground">{user.fullName}</p>
+              <p className="truncate text-xs text-muted-foreground">{tr.roles[user.role]}</p>
+            </div>
           </div>
           <div className="grid grid-cols-2 gap-1.5">
             <Button
@@ -145,8 +192,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       {/* Main Workspace */}
-      <div className="flex min-h-screen flex-col lg:pl-56">
-        <header className="sticky top-0 z-20 flex h-12 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6">
+      <div className="flex min-h-screen flex-col lg:pl-60">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6">
           <div className="flex items-center gap-2.5">
             <Button
               type="button"
@@ -158,14 +205,14 @@ export function AppShell({ children }: { children: ReactNode }) {
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
             </Button>
-            <span className="text-sm font-semibold text-foreground">
+            <span className="text-base font-bold text-foreground">
               {activeNav?.label ?? tr.brand.fullName}
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden text-xs text-muted-foreground sm:inline">
-              {user.fullName} ({tr.roles[user.role]})
+            <span className="hidden text-sm text-muted-foreground sm:inline">
+              {new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' })}
             </span>
             <ThemeToggle />
           </div>
@@ -245,13 +292,14 @@ export function AppShell({ children }: { children: ReactNode }) {
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
                     cn(
-                      'block rounded-[4px] px-3 py-2 text-sm',
+                      'flex items-center gap-3 rounded-[5px] px-3 py-2.5 text-sm',
                       isActive
-                        ? 'bg-muted font-semibold text-foreground shadow-[inset_3px_0_0_0_var(--primary)]'
+                        ? 'bg-[#0b6cac] font-bold text-white'
                         : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
                     )
                   }
                 >
+                  <item.icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
                   {item.label}
                 </NavLink>
               ))}

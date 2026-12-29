@@ -1,3 +1,6 @@
+import { ClipboardList, FileText, PackageCheck, UserPlus, Wrench } from 'lucide-react';
+import { StatStrip, type StatItem } from '@/components/common/StatStrip';
+import { Initials } from '@/components/common/Initials';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -18,6 +21,7 @@ import {
   usePendingQuotationsReport,
   useTechnicians,
 } from '@/api/queries';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { PageTransition } from '@/components/common/PageTransition';
 import { EmptyState, ErrorState } from '@/components/common/StateBlocks';
 import { StatusBadge } from '@/components/common/StatusBadge';
@@ -67,26 +71,49 @@ export function DashboardPage() {
     ...(dashboard?.technicianWorkload ?? []).map((t) => t.openRequestCount)
   );
 
-  const kpiItems = dashboard
+  const isService = user?.role === 'SERVICE_EMPLOYEE';
+  const kpiItems: StatItem[] = dashboard
     ? [
-        { label: tr.dashboard.kpiTotal, value: dashboard.totals.totalRequests },
-        { label: tr.dashboard.kpiOpen, value: dashboard.totals.openRequests },
-        { label: tr.dashboard.kpiAwaitingAssignment, value: dashboard.totals.awaitingAssignment },
-        { label: tr.dashboard.kpiPendingQuotations, value: dashboard.totals.pendingQuotations },
-        { label: tr.dashboard.kpiAwaitingDelivery, value: dashboard.totals.awaitingDelivery },
+        {
+          label: tr.dashboard.kpiTotal,
+          value: dashboard.totals.totalRequests,
+          icon: ClipboardList,
+          color: '#0b6cac',
+          to: isService ? '/service/requests' : undefined,
+        },
+        {
+          label: tr.dashboard.kpiOpen,
+          value: dashboard.totals.openRequests,
+          icon: Wrench,
+          color: '#0d9488',
+        },
+        {
+          label: tr.dashboard.kpiAwaitingAssignment,
+          value: dashboard.totals.awaitingAssignment,
+          icon: UserPlus,
+          color: '#4f46e5',
+          to: isService ? '/service/new-requests' : undefined,
+        },
+        {
+          label: tr.dashboard.kpiPendingQuotations,
+          value: dashboard.totals.pendingQuotations,
+          icon: FileText,
+          color: '#ea580c',
+        },
+        {
+          label: tr.dashboard.kpiAwaitingDelivery,
+          value: dashboard.totals.awaitingDelivery,
+          icon: PackageCheck,
+          color: '#16a34a',
+          to: isService ? '/service/deliveries' : undefined,
+        },
       ]
     : [];
 
   return (
     <PageTransition className="space-y-6">
-      <div>
-        <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-          {tr.dashboard.pageTitle}
-        </h1>
-        <p className="mt-0.5 text-sm text-muted-foreground">{tr.dashboard.pageSubtitle}</p>
-      </div>
+      <PageHeader title={tr.dashboard.pageTitle} subtitle={tr.dashboard.pageSubtitle} />
 
-      {/* Single 5-column ruled summary bar (no decorative icon boxes) */}
       {dashboardQuery.isLoading ? (
         <Skeleton className="h-20 w-full rounded-[5px]" />
       ) : dashboardQuery.isError ? (
@@ -95,25 +122,16 @@ export function DashboardPage() {
           onRetry={() => void dashboardQuery.refetch()}
         />
       ) : (
-        <div className="grid divide-y divide-border rounded-[5px] border border-border bg-card sm:grid-cols-2 lg:grid-cols-5 lg:divide-x lg:divide-y-0">
-          {kpiItems.map((item) => (
-            <div key={item.label} className="px-4 py-3.5">
-              <p className="text-xs text-muted-foreground">{item.label}</p>
-              <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-foreground">
-                {item.value}
-              </p>
-            </div>
-          ))}
-        </div>
+        <StatStrip items={kpiItems} />
       )}
 
       {/* Charts + Workload Table */}
       {dashboard && (
         <div className="grid gap-5 lg:grid-cols-12">
           {/* Status Distribution */}
-          <section className="rounded-[5px] border border-border bg-card p-5 lg:col-span-5">
+          <section className="rounded-[5px] border border-border bg-card shadow-[0_1px_3px_rgba(4,32,46,0.08)] p-5 lg:col-span-5">
             <div className="mb-4">
-              <h2 className="text-sm font-semibold text-foreground">
+              <h2 className="text-base font-bold text-foreground">
                 {tr.dashboard.statusChartTitle}
               </h2>
               <p className="text-xs text-muted-foreground">
@@ -196,9 +214,9 @@ export function DashboardPage() {
           </section>
 
           {/* Last 7 Days */}
-          <section className="rounded-[5px] border border-border bg-card p-5 lg:col-span-4">
+          <section className="rounded-[5px] border border-border bg-card shadow-[0_1px_3px_rgba(4,32,46,0.08)] p-5 lg:col-span-4">
             <div className="mb-4">
-              <h2 className="text-sm font-semibold text-foreground">
+              <h2 className="text-base font-bold text-foreground">
                 {tr.dashboard.last7DaysTitle}
               </h2>
               <p className="text-xs text-muted-foreground">
@@ -275,9 +293,9 @@ export function DashboardPage() {
           </section>
 
           {/* Compact Technician Workload Ledger */}
-          <section className="rounded-[5px] border border-border bg-card p-5 lg:col-span-3">
+          <section className="rounded-[5px] border border-border bg-card shadow-[0_1px_3px_rgba(4,32,46,0.08)] p-5 lg:col-span-3">
             <div className="mb-4">
-              <h2 className="text-sm font-semibold text-foreground">
+              <h2 className="text-base font-bold text-foreground">
                 {tr.dashboard.workloadTitle}
               </h2>
               <p className="text-xs text-muted-foreground">
@@ -291,7 +309,10 @@ export function DashboardPage() {
                 return (
                   <div key={tech.technicianId} className="py-3 space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-foreground">{tech.fullName}</span>
+                      <span className="flex items-center gap-2 font-medium text-foreground">
+                        <Initials name={tech.fullName} />
+                        {tech.fullName}
+                      </span>
                       <span className="font-mono font-semibold tabular-nums text-foreground">
                         {tr.common.openJobsCount(tech.openRequestCount)}
                       </span>
@@ -299,7 +320,7 @@ export function DashboardPage() {
                     <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-muted">
                       <div
                         style={{ width: `${tech.openRequestCount === 0 ? 0 : pct}%` }}
-                        className="h-full bg-primary"
+                        className="h-full bg-gradient-to-r from-[#0b6cac] to-[#39a5ea]"
                       />
                     </div>
                   </div>
@@ -311,10 +332,10 @@ export function DashboardPage() {
       )}
 
       {/* Table 1: Selected Technician's Open Requests */}
-      <section className="rounded-[5px] border border-border bg-card">
+      <section className="rounded-[5px] border border-border bg-card shadow-[0_1px_3px_rgba(4,32,46,0.08)]">
         <div className="flex flex-col gap-3 border-b border-border px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-sm font-semibold text-foreground">
+            <h2 className="text-base font-bold text-foreground">
               {tr.dashboard.reportOpenTitle}
             </h2>
             <p className="text-xs text-muted-foreground">
@@ -356,7 +377,7 @@ export function DashboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-border bg-muted/50 text-xs font-semibold text-muted-foreground">
+                  <tr className="border-b border-border bg-primary/[0.07] text-xs font-bold text-foreground/80">
                     <th className="whitespace-nowrap px-4 py-2.5">{tr.dashboard.colRequestNo}</th>
                     <th className="whitespace-nowrap px-4 py-2.5">{tr.dashboard.colCustomer}</th>
                     <th className="whitespace-nowrap px-4 py-2.5">{tr.dashboard.colDevice}</th>
@@ -367,7 +388,7 @@ export function DashboardPage() {
                 </thead>
                 <tbody className="divide-y divide-border">
                   {openRequests.map((row) => (
-                    <tr key={row.requestId} className="hover:bg-muted/35">
+                    <tr key={row.requestId} className="hover:bg-primary/[0.04]">
                       <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs font-semibold tabular-nums">
                         <Link
                           to={`/requests/${row.requestId}`}
@@ -408,10 +429,10 @@ export function DashboardPage() {
       </section>
 
       {/* Table 2: Quotations Awaiting Customer Decision */}
-      <section className="rounded-[5px] border border-border bg-card">
+      <section className="rounded-[5px] border border-border bg-card shadow-[0_1px_3px_rgba(4,32,46,0.08)]">
         <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3.5">
           <div>
-            <h2 className="text-sm font-semibold text-foreground">
+            <h2 className="text-base font-bold text-foreground">
               {tr.dashboard.reportPendingTitle}
             </h2>
             <p className="text-xs text-muted-foreground">
@@ -444,7 +465,7 @@ export function DashboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-border bg-muted/50 text-xs font-semibold text-muted-foreground">
+                  <tr className="border-b border-border bg-primary/[0.07] text-xs font-bold text-foreground/80">
                     <th className="whitespace-nowrap px-4 py-2.5">{tr.dashboard.colRequestNo}</th>
                     <th className="whitespace-nowrap px-4 py-2.5">{tr.dashboard.colCustomer}</th>
                     <th className="whitespace-nowrap px-4 py-2.5">{tr.dashboard.colDevice}</th>
@@ -456,7 +477,7 @@ export function DashboardPage() {
                 </thead>
                 <tbody className="divide-y divide-border">
                   {pendingQuotations.map((item) => (
-                    <tr key={item.quotationId} className="hover:bg-muted/35">
+                    <tr key={item.quotationId} className="hover:bg-primary/[0.04]">
                       <td className="whitespace-nowrap px-4 py-2.5 font-mono text-xs font-semibold tabular-nums">
                         <Link
                           to={`/requests/${item.requestId}`}

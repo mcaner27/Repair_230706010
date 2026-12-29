@@ -1,6 +1,9 @@
+import { BadgeCheck, Hourglass, Wrench } from 'lucide-react';
+import { StatStrip } from '@/components/common/StatStrip';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useRequests } from '@/api/queries';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { PageTransition } from '@/components/common/PageTransition';
 import { EmptyState, ErrorState } from '@/components/common/StateBlocks';
 import { RequestsTable } from '@/components/requests/RequestsTable';
@@ -64,34 +67,15 @@ export function TechnicianJobsPage() {
 
   return (
     <PageTransition className="space-y-5">
-      <div>
-        <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-          {tr.technician.jobsTitle}
-        </h1>
-        <p className="mt-0.5 text-sm text-muted-foreground">{tr.technician.jobsSubtitle}</p>
-      </div>
+      <PageHeader title={tr.technician.jobsTitle} subtitle={tr.technician.jobsSubtitle} />
 
-      {/* Single ruled 3-column summary bar */}
-      <div className="grid divide-y divide-border rounded-[5px] border border-border bg-card sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        <div className="px-4 py-3.5">
-          <p className="text-xs text-muted-foreground">{tr.technician.statActionable}</p>
-          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-foreground">
-            {counts.actionable}
-          </p>
-        </div>
-        <div className="px-4 py-3.5">
-          <p className="text-xs text-muted-foreground">{tr.technician.statWaiting}</p>
-          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-foreground">
-            {counts.waiting}
-          </p>
-        </div>
-        <div className="px-4 py-3.5">
-          <p className="text-xs text-muted-foreground">{tr.technician.statFinished}</p>
-          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-muted-foreground">
-            {counts.finished}
-          </p>
-        </div>
-      </div>
+      <StatStrip
+        items={[
+          { label: tr.technician.statActionable, value: counts.actionable, icon: Wrench, color: '#0b6cac' },
+          { label: tr.technician.statWaiting, value: counts.waiting, icon: Hourglass, color: '#ea580c' },
+          { label: tr.technician.statFinished, value: counts.finished, icon: BadgeCheck, color: '#16a34a' },
+        ]}
+      />
 
       {/* Filter bar */}
       <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
@@ -128,7 +112,7 @@ export function TechnicianJobsPage() {
       </div>
 
       {requestsQuery.isLoading ? (
-        <div className="space-y-2 rounded-[5px] border border-border bg-card p-4" aria-busy="true">
+        <div className="space-y-2 rounded-[5px] border border-border bg-card shadow-[0_1px_3px_rgba(4,32,46,0.08)] p-4" aria-busy="true">
           <Skeleton className="h-8 w-full rounded-[3px]" />
           <Skeleton className="h-10 w-full rounded-[3px]" />
         </div>

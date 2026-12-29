@@ -147,8 +147,7 @@ export const tr = {
     TABLET: 'Tablet',
     DESKTOP: 'Masaüstü Bilgisayar',
     TV: 'Televizyon',
-    APPLIANCE: 'Beyaz Eşya',
-    OTHER: 'Diğer',
+    OTHER: 'Diğer Elektronik',
   } as Record<DeviceType, string>,
 
   nav: {

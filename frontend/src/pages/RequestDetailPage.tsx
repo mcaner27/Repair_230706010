@@ -1,6 +1,19 @@
+import {
+  ArrowRightCircle,
+  MonitorSmartphone,
+  PackageCheck,
+  SearchCheck,
+  User,
+  UserCheck,
+  Wrench,
+} from 'lucide-react';
+import { DeviceTypeIcon } from '@/components/common/DeviceTypeIcon';
+import { Initials } from '@/components/common/Initials';
+import { cn } from '@/lib/utils';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useRequestDetail } from '@/api/queries';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { PageTransition } from '@/components/common/PageTransition';
 import { RequestTimeline } from '@/components/common/RequestTimeline';
 import { ErrorState } from '@/components/common/StateBlocks';
@@ -80,32 +93,43 @@ export function RequestDetailPage() {
 
   return (
     <PageTransition className="space-y-5">
-      {/* Header */}
-      <div className="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1.5">
+      <PageHeader
+        top={
           <Link
             to={user ? getHomePathForRole(user.role) : '/'}
-            className="inline-block text-xs font-medium text-muted-foreground hover:text-foreground"
+            className="text-xs font-semibold text-white/75 hover:text-white"
           >
             ← {tr.requestDetail.backToList}
           </Link>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-mono text-2xl font-bold tracking-tight tabular-nums text-foreground">
-              {detail.requestNo}
-            </h1>
-            <StatusBadge status={detail.status} label={detail.statusLabel} size="md" />
-          </div>
-
-          <p className="text-xs text-muted-foreground">
-            {tr.statusDescriptions[detail.status]}
-          </p>
+        }
+        title={
+          <>
+            <span className="tabular-nums">{detail.requestNo}</span>
+            <StatusBadge status={detail.status} label={detail.statusLabel} size="lg" />
+          </>
+        }
+        subtitle={tr.statusDescriptions[detail.status]}
+        actions={
+          <span className="text-sm tabular-nums text-white/80">
+            {tr.common.createdAt}: {formatDateTime(detail.createdAt)}
+          </span>
+        }
+      >
+        {/* The timeline below names the steps; this bar only shows how far the request is. */}
+        <div aria-hidden="true" className="flex gap-1.5">
+          {detail.timeline.map((step) => (
+            <span
+              key={step.status}
+              className={cn(
+                'h-1.5 flex-1 rounded-full',
+                step.state === 'UPCOMING' && 'bg-white/20',
+                step.state === 'DONE' && 'bg-[#5bbcf5]',
+                step.state === 'CURRENT' && (step.status === 'CLOSED' ? 'bg-rose-400' : 'bg-white')
+              )}
+            />
+          ))}
         </div>
-
-        <div className="font-mono text-xs tabular-nums text-muted-foreground">
-          {tr.common.createdAt}: {formatDateTime(detail.createdAt)}
-        </div>
-      </div>
+      </PageHeader>
 
       {/* Main 2-column grid */}
       <div className="grid gap-5 lg:grid-cols-12">
@@ -114,12 +138,15 @@ export function RequestDetailPage() {
           {/* Device & Fault info */}
           <Card>
             <CardHeader className="border-b border-border py-3.5">
-              <CardTitle className="text-sm font-semibold">
+              <CardTitle className="flex items-center gap-2 text-base font-bold">
+                <MonitorSmartphone className="h-4 w-4 text-primary" aria-hidden="true" />
                 {tr.requestDetail.deviceInfoTitle}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 pt-4">
-              <dl className="grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
+              <div className="flex items-center gap-4">
+                <DeviceTypeIcon type={detail.device.deviceType} className="h-14 w-14 shrink-0 stroke-[1.25] text-primary" />
+                <dl className="grid flex-1 gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
                 <div>
                   <dt className="text-xs text-muted-foreground">
                     {tr.requestDetail.deviceTypeLabel}
@@ -146,7 +173,8 @@ export function RequestDetailPage() {
                     {detail.device.serialNumber}
                   </dd>
                 </div>
-              </dl>
+                </dl>
+              </div>
 
               <Separator />
 
@@ -164,7 +192,8 @@ export function RequestDetailPage() {
           {detail.diagnosis && (
             <Card>
               <CardHeader className="border-b border-border py-3.5">
-                <CardTitle className="text-sm font-semibold">
+                <CardTitle className="flex items-center gap-2 text-base font-bold">
+                  <SearchCheck className="h-4 w-4 text-primary" aria-hidden="true" />
                   {tr.requestDetail.diagnosisTitle}
                 </CardTitle>
               </CardHeader>
@@ -184,7 +213,8 @@ export function RequestDetailPage() {
           {detail.repair && (
             <Card>
               <CardHeader className="border-b border-border py-3.5">
-                <CardTitle className="text-sm font-semibold">
+                <CardTitle className="flex items-center gap-2 text-base font-bold">
+                  <Wrench className="h-4 w-4 text-primary" aria-hidden="true" />
                   {tr.requestDetail.repairTitle}
                 </CardTitle>
               </CardHeader>
@@ -229,7 +259,8 @@ export function RequestDetailPage() {
           {detail.delivery && (
             <Card>
               <CardHeader className="border-b border-border py-3.5">
-                <CardTitle className="text-sm font-semibold">
+                <CardTitle className="flex items-center gap-2 text-base font-bold">
+                  <PackageCheck className="h-4 w-4 text-primary" aria-hidden="true" />
                   {tr.requestDetail.deliveryTitle}
                 </CardTitle>
               </CardHeader>
@@ -266,7 +297,7 @@ export function RequestDetailPage() {
 
           {/* Timeline */}
           <div className="space-y-2">
-            <h2 className="text-sm font-semibold text-foreground">
+            <h2 className="text-base font-bold text-foreground">
               {tr.requestDetail.timelineTitle}
             </h2>
             <RequestTimeline steps={detail.timeline} />
@@ -279,7 +310,8 @@ export function RequestDetailPage() {
           {(canServiceAssign || canServiceDeliver) && (
             <Card>
               <CardHeader className="border-b border-border py-3.5">
-                <CardTitle className="text-sm font-semibold">
+                <CardTitle className="flex items-center gap-2 text-base font-bold">
+                  <ArrowRightCircle className="h-4 w-4 text-primary" aria-hidden="true" />
                   {tr.requestDetail.workflowActionTitle}
                 </CardTitle>
               </CardHeader>
@@ -342,7 +374,8 @@ export function RequestDetailPage() {
           {/* Assignment info */}
           <Card>
             <CardHeader className="border-b border-border py-3.5">
-              <CardTitle className="text-sm font-semibold">
+              <CardTitle className="flex items-center gap-2 text-base font-bold">
+                <UserCheck className="h-4 w-4 text-primary" aria-hidden="true" />
                 {tr.requestDetail.assignmentInfoTitle}
               </CardTitle>
             </CardHeader>
@@ -373,12 +406,16 @@ export function RequestDetailPage() {
           {/* Customer contact card */}
           <Card>
             <CardHeader className="border-b border-border py-3.5">
-              <CardTitle className="text-sm font-semibold">
+              <CardTitle className="flex items-center gap-2 text-base font-bold">
+                <User className="h-4 w-4 text-primary" aria-hidden="true" />
                 {tr.requestDetail.customerInfoTitle}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-1.5 pt-4 text-xs">
-              <p className="text-sm font-semibold text-foreground">{detail.customer.fullName}</p>
+              <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                <Initials name={detail.customer.fullName} />
+                {detail.customer.fullName}
+              </p>
               <p className="font-mono tabular-nums text-muted-foreground">
                 {formatPhone(detail.customer.phone)}
               </p>

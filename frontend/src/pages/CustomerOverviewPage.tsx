@@ -1,5 +1,8 @@
+import { BadgeCheck, FileText, Inbox, Wrench } from 'lucide-react';
+import { StatStrip } from '@/components/common/StatStrip';
 import { Link } from 'react-router-dom';
 import { useRequests } from '@/api/queries';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { PageTransition } from '@/components/common/PageTransition';
 import { EmptyState, ErrorState } from '@/components/common/StateBlocks';
 import { RequestsTable } from '@/components/requests/RequestsTable';
@@ -23,47 +26,33 @@ export function CustomerOverviewPage() {
   const completedCount = items.filter((r) => r.status === 'DELIVERED').length;
 
   const stats = [
-    { label: tr.customer.statTotal, value: totalCount },
-    { label: tr.customer.statActive, value: activeCount },
-    { label: tr.customer.statPendingQuote, value: pendingQuotes.length },
-    { label: tr.customer.statCompleted, value: completedCount },
+    { label: tr.customer.statTotal, value: totalCount, icon: Inbox, color: '#0b6cac', to: '/customer/requests' },
+    { label: tr.customer.statActive, value: activeCount, icon: Wrench, color: '#0d9488' },
+    { label: tr.customer.statPendingQuote, value: pendingQuotes.length, icon: FileText, color: '#ea580c' },
+    { label: tr.customer.statCompleted, value: completedCount, icon: BadgeCheck, color: '#16a34a' },
   ];
 
   return (
     <PageTransition className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-            {tr.customer.overviewTitle}
-          </h1>
-          <p className="mt-0.5 text-sm text-muted-foreground">
-            {tr.customer.overviewSubtitle(user?.fullName ?? '')}
-          </p>
-        </div>
-        <Button asChild>
-          <Link to="/customer/new">{tr.customer.newRequestCta}</Link>
-        </Button>
-      </div>
+      <PageHeader
+        title={tr.customer.overviewTitle}
+        subtitle={tr.customer.overviewSubtitle(user?.fullName ?? '')}
+        actions={
+          <Button asChild className="bg-white font-bold text-[#04202e] hover:bg-white/90">
+            <Link to="/customer/new">{tr.customer.newRequestCta}</Link>
+          </Button>
+        }
+      />
 
-      {/* Single ruled 4-column summary strip (no pastel icon cards) */}
       {requestsQuery.isLoading ? (
         <Skeleton className="h-20 w-full rounded-[5px]" />
       ) : (
-        <div className="grid divide-y divide-border rounded-[5px] border border-border bg-card sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-          {stats.map((stat) => (
-            <div key={stat.label} className="px-4 py-3.5">
-              <p className="text-xs text-muted-foreground">{stat.label}</p>
-              <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-foreground">
-                {stat.value}
-              </p>
-            </div>
-          ))}
-        </div>
+        <StatStrip items={stats} />
       )}
 
       {/* Actionable pending quotation bar */}
       {pendingQuotes.length > 0 && (
-        <div className="flex flex-col gap-3 rounded-[5px] border border-border bg-card px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-[5px] border border-l-4 border-border border-l-[#ea580c] bg-card px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-sm font-semibold text-foreground">
               {tr.customer.pendingQuoteBannerTitle}
@@ -97,7 +86,7 @@ export function CustomerOverviewPage() {
         </div>
 
         {requestsQuery.isLoading ? (
-          <div className="space-y-2 rounded-[5px] border border-border bg-card p-4" aria-busy="true">
+          <div className="space-y-2 rounded-[5px] border border-border bg-card shadow-[0_1px_3px_rgba(4,32,46,0.08)] p-4" aria-busy="true">
             <Skeleton className="h-8 w-full rounded-[3px]" />
             <Skeleton className="h-10 w-full rounded-[3px]" />
             <Skeleton className="h-10 w-full rounded-[3px]" />

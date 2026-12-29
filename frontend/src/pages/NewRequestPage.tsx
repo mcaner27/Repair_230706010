@@ -15,6 +15,7 @@ import {
 import { toast } from 'sonner';
 import { useCreateRequestMutation, useDevices } from '@/api/queries';
 import { DeviceTypeIcon } from '@/components/common/DeviceTypeIcon';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { PageTransition } from '@/components/common/PageTransition';
 import { ALL_DEVICE_TYPES } from '@/components/common/statusConfig';
 import { SuccessCheck } from '@/components/common/SuccessCheck';
@@ -38,7 +39,6 @@ const deviceTypeEnum = z.enum([
   'TABLET',
   'DESKTOP',
   'TV',
-  'APPLIANCE',
   'OTHER',
 ]);
 
@@ -318,15 +318,8 @@ export function NewRequestPage() {
   }
 
   return (
-    <PageTransition className="mx-auto max-w-3xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          {tr.customer.wizard.pageTitle}
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {tr.customer.wizard.pageSubtitle}
-        </p>
-      </div>
+    <PageTransition className="mx-auto max-w-4xl space-y-6">
+      <PageHeader title={tr.customer.wizard.pageTitle} subtitle={tr.customer.wizard.pageSubtitle} />
 
       {/* Stepper bar */}
       <nav aria-label={tr.customer.wizard.stepperAria}>

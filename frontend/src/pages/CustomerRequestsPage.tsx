@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useRequests } from '@/api/queries';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { PageTransition } from '@/components/common/PageTransition';
 import { EmptyState, ErrorState } from '@/components/common/StateBlocks';
 import { ALL_REQUEST_STATUSES } from '@/components/common/statusConfig';
@@ -41,19 +42,15 @@ export function CustomerRequestsPage() {
 
   return (
     <PageTransition className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-            {tr.customer.myRequestsTitle}
-          </h1>
-          <p className="mt-0.5 text-sm text-muted-foreground">
-            {tr.customer.myRequestsSubtitle}
-          </p>
-        </div>
-        <Button asChild>
-          <Link to="/customer/new">{tr.customer.newRequestCta}</Link>
-        </Button>
-      </div>
+      <PageHeader
+        title={tr.customer.myRequestsTitle}
+        subtitle={tr.customer.myRequestsSubtitle}
+        actions={
+          <Button asChild className="bg-white font-bold text-[#04202e] hover:bg-white/90">
+            <Link to="/customer/new">{tr.customer.newRequestCta}</Link>
+          </Button>
+        }
+      />
 
       {/* Compact Toolbar */}
       <div className="flex flex-col gap-2.5 sm:flex-row">
@@ -91,7 +88,7 @@ export function CustomerRequestsPage() {
       </div>
 
       {requestsQuery.isLoading ? (
-        <div className="space-y-2 rounded-[5px] border border-border bg-card p-4" aria-busy="true">
+        <div className="space-y-2 rounded-[5px] border border-border bg-card shadow-[0_1px_3px_rgba(4,32,46,0.08)] p-4" aria-busy="true">
           <Skeleton className="h-8 w-full rounded-[3px]" />
           <Skeleton className="h-10 w-full rounded-[3px]" />
           <Skeleton className="h-10 w-full rounded-[3px]" />

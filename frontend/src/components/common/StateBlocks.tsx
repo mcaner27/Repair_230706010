@@ -1,3 +1,4 @@
+import { Inbox } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -17,7 +18,8 @@ export function EmptyState({ title, description, action, className }: EmptyState
   return (
     <Card className={cn('border-dashed', className)}>
       <CardContent className="flex flex-col items-center justify-center py-10 px-5 text-center">
-        <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+        <Inbox className="mb-3 h-9 w-9 stroke-[1.25] text-primary" aria-hidden="true" />
+        <h3 className="text-base font-bold text-foreground">{title}</h3>
         {description && (
           <p className="mt-1 max-w-md text-xs text-muted-foreground">{description}</p>
         )}
@@ -58,7 +60,7 @@ export function ErrorState({
 export function LoadingListRows({ count = 4 }: { count?: number }) {
   return (
     <div
-      className="space-y-2 rounded-[5px] border border-border bg-card p-4"
+      className="space-y-2 rounded-[5px] border border-border bg-card shadow-[0_1px_3px_rgba(4,32,46,0.08)] p-4"
       aria-busy="true"
       aria-label={tr.common.loading}
     >

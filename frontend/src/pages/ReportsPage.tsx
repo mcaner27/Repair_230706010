@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { isApiClientError } from '@/api/errors';
 import { useRequestsReport } from '@/api/queries';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { PageTransition } from '@/components/common/PageTransition';
 import { EmptyState, ErrorState } from '@/components/common/StateBlocks';
 import { ALL_DEVICE_TYPES, ALL_REQUEST_STATUSES } from '@/components/common/statusConfig';
@@ -69,21 +70,12 @@ export function ReportsPage() {
 
   return (
     <PageTransition className="space-y-5">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-            {tr.reports.pageTitle}
-          </h1>
-          <p className="mt-0.5 text-sm text-muted-foreground">
-            {tr.reports.pageSubtitle}
-          </p>
-        </div>
-      </div>
+      <PageHeader title={tr.reports.pageTitle} subtitle={tr.reports.pageSubtitle} />
 
       {/* Filter Panel */}
       <section
         aria-label="Rapor filtreleri"
-        className="rounded-[5px] border border-border bg-card p-4 space-y-4"
+        className="rounded-[5px] border border-border bg-card shadow-[0_1px_3px_rgba(4,32,46,0.08)] p-4 space-y-4"
       >
         <div className="grid gap-4 sm:grid-cols-3">
           {/* From Date */}
@@ -239,7 +231,7 @@ export function ReportsPage() {
         </div>
 
         {reportQuery.isLoading ? (
-          <div className="space-y-2 rounded-[5px] border border-border bg-card p-4" aria-busy="true">
+          <div className="space-y-2 rounded-[5px] border border-border bg-card shadow-[0_1px_3px_rgba(4,32,46,0.08)] p-4" aria-busy="true">
             <Skeleton className="h-8 w-full rounded-[3px]" />
             <Skeleton className="h-10 w-full rounded-[3px]" />
             <Skeleton className="h-10 w-full rounded-[3px]" />

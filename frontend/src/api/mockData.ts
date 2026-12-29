@@ -72,7 +72,7 @@ export const INITIAL_DEVICES: MockDeviceRecord[] = [
   { id: 7, customerId: 7, deviceType: 'DESKTOP', brand: 'Casper', model: 'Nirvana M5', serialNumber: 'SN-CAS-NM5-0007' },
   { id: 8, customerId: 8, deviceType: 'PHONE', brand: 'Apple', model: 'iPhone 13', serialNumber: 'SN-APL-I13-0008' },
   { id: 9, customerId: 1, deviceType: 'LAPTOP', brand: 'Asus', model: 'VivoBook 15', serialNumber: 'SN-ASU-VB15-0009' },
-  { id: 10, customerId: 2, deviceType: 'APPLIANCE', brand: 'Arçelik', model: 'Çamaşır Makinesi 9kg', serialNumber: 'SN-ARC-WM9-0010' },
+  { id: 10, customerId: 2, deviceType: 'OTHER', brand: 'Sony', model: 'PlayStation 5', serialNumber: 'SN-SNY-PS5-0010' },
   { id: 11, customerId: 4, deviceType: 'PHONE', brand: 'Huawei', model: 'P30 Lite', serialNumber: 'SN-HUA-P30-0011' },
   { id: 12, customerId: 6, deviceType: 'TABLET', brand: 'Samsung', model: 'Galaxy Tab S8', serialNumber: 'SN-SAM-TS8-0012' },
 ];
@@ -306,13 +306,13 @@ export const INITIAL_REQUESTS: MockRequestRecord[] = [
     requestNo: 'SR-00010',
     status: 'DELIVERED',
     createdAt: '2026-11-21T09:00:00',
-    faultDescription: 'Çamaşır makinesi yıkama sonunda suyu tahliye etmiyor.',
+    faultDescription: 'Oyun konsolu açılıyor ama televizyona görüntü vermiyor.',
     customerId: 2,
     deviceId: 10,
     technicianId: 4,
     assignedById: 1,
     assignedAt: '2026-11-21T09:45:00',
-    diagnosis: 'Tahliye pompası tıkanmış ve pompa motoru aşınmış.',
+    diagnosis: 'HDMI girişinin pinleri kırılmış.',
     examinedAt: '2026-11-21T15:00:00',
     quotation: {
       id: 7,
@@ -329,7 +329,7 @@ export const INITIAL_REQUESTS: MockRequestRecord[] = [
       id: 3,
       startedAt: '2026-11-24T09:00:00',
       completedAt: '2026-11-25T12:00:00',
-      workPerformed: 'Tahliye pompası yenilendi, filtre yuvası temizlendi ve yıkama testi yapıldı.',
+      workPerformed: 'HDMI girişi değiştirildi, görüntü testi yapıldı.',
     },
     delivery: {
       id: 1,

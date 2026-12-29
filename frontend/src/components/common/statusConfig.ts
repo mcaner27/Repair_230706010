@@ -12,7 +12,6 @@ import {
   Tablet,
   Tv,
   UserCheck,
-  WashingMachine,
   Wrench,
   XCircle,
   type LucideIcon,
@@ -117,7 +116,6 @@ export const DEVICE_TYPE_ICONS: Record<DeviceType, LucideIcon> = {
   TABLET: Tablet,
   DESKTOP: Monitor,
   TV: Tv,
-  APPLIANCE: WashingMachine,
   OTHER: Package,
 };
 
@@ -127,7 +125,6 @@ export const ALL_DEVICE_TYPES: DeviceType[] = [
   'TABLET',
   'DESKTOP',
   'TV',
-  'APPLIANCE',
   'OTHER',
 ];
 

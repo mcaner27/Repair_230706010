@@ -811,7 +811,6 @@ export const mockApi = {
       'TABLET',
       'DESKTOP',
       'TV',
-      'APPLIANCE',
       'OTHER',
     ]);
     const validStatuses = new Set<RequestStatus>(ALL_STATUSES_ORDERED);

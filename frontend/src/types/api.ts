@@ -19,7 +19,6 @@ export type DeviceType =
   | 'TABLET'
   | 'DESKTOP'
   | 'TV'
-  | 'APPLIANCE'
   | 'OTHER';
 
 export type TimelineState = 'DONE' | 'CURRENT' | 'UPCOMING';

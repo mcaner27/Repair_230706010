@@ -5,7 +5,7 @@
 |---|---|
 | Ders | SE 342 – Yazılım Testi ve Doğrulama (Vize Projesi) |
 | Ekip | Bireysel – Mehmet Caner Kahraman |
-| Doküman sürümü | 1.2 (final aşaması; v1.0 → v1.1: FR-02, FR-05; v1.1 → v1.2: FR-09, FR-10 eklendi, web uygulaması kapsama alındı) |
+| Doküman sürümü | 1.3 (final aşaması; v1.0 → v1.1: FR-02, FR-05; v1.1 → v1.2: FR-09, FR-10 eklendi, web uygulaması kapsama alındı; v1.2 → v1.3: FR-09 AC3 ve NFR-01, statik inceleme SR-F03..SR-F05) |
 | Tarih | 2026-12-29 (v1.1: 2026-12-09) |
 | Jira projesi | REPAIR (URL için README'ye bakınız) |
 
@@ -77,14 +77,14 @@ Teknik Servis ve Tamir Takip Sistemi, müşterinin teknik servise getirdiği ar�
 
 | Kimlik | Gereksinim | Kabul kriterleri |
 |---|---|---|
-| **FR-09** | Sistem, servis görevlisi ve teknisyenin servis taleplerini açılış tarihi aralığı (başlangıç, bitiş), durum (bir veya daha fazla) ve cihaz türüne göre **birlikte** filtrelemesine izin vermelidir. Her ölçüt isteğe bağlıdır. | AC1: Birden fazla ölçüt verildiğinde yalnızca hepsini sağlayan talepler döner. AC2: Başlangıç ve bitiş günleri aralığa dahildir. AC3: Bitiş tarihi başlangıçtan önceyse veya bir değer geçersizse istek reddedilir ve hangi alanın hatalı olduğu bildirilir. AC4: Müşteri rolü rapora erişemez. |
+| **FR-09** | Sistem, servis görevlisi ve teknisyenin servis taleplerini açılış tarihi aralığı (başlangıç, bitiş), durum (bir veya daha fazla) ve cihaz türüne göre **birlikte** filtrelemesine izin vermelidir. Her ölçüt isteğe bağlıdır. | AC1: Birden fazla ölçüt verildiğinde yalnızca hepsini sağlayan talepler döner. AC2: Başlangıç ve bitiş günleri aralığa dahildir. AC3: Bitiş tarihi başlangıçtan önceyse veya bir değer geçersizse istek reddedilir ve hangi alanın hatalı olduğu bildirilir. Birden fazla cihaz türü verilmesi de geçersizdir; boş bırakılan ölçüt uygulanmaz. AC4: Müşteri rolü rapora erişemez. |
 | **FR-10** | Sistem, filtre sonucunda eşleşen taleplerin listesini (en yeni önce) ve kayıt sayısını göstermelidir. Eşleşme yoksa boş liste ve **0** gösterilir. Sonuç her istekte güncel veriden hesaplanır. | AC1: Gösterilen sayı listedeki kayıt sayısına eşittir. AC2: Eşleşme yoksa hata değil, boş liste ve 0 döner. AC3: Talebin durumu değiştikten sonra aynı filtre güncel sonucu verir. |
 
 ## 6. İşlevsel olmayan gereksinimler
 
 | Kimlik | Kategori | Gereksinim | Ölçüm / doğrulama |
 |---|---|---|---|
-| **NFR-01** | Performans | FR-08'deki iki listeleme sorgusunun her biri, Microsoft SQL Server 2019 veya üzeri (Express sürüm kabul edilir) üzerinde **10.000 servis talebi** içeren veri setinde **≤ 2 saniyede** tamamlanmalıdır. | Test verisi yüklenir, her sorgu `SET STATISTICS TIME ON` ile çalıştırılır, geçen süre kaydedilir. |
+| **NFR-01** | Performans | FR-08'deki iki listeleme sorgusunun ve FR-09'daki filtreli raporun her biri, Microsoft SQL Server 2019 veya üzeri (Express sürüm kabul edilir) üzerinde **10.000 servis talebi** içeren veri setinde **≤ 2 saniyede** tamamlanmalıdır. | Test verisi yüklenir, her sorgu `SET STATISTICS TIME ON` ile çalıştırılır, geçen süre kaydedilir. |
 | **NFR-02** | Veri bütünlüğü | Negatif test betiğindeki geçersiz işlemlerin (kabul edilmemiş teklifle onarım, ikinci teklif, ikinci karar, negatif ücret, onarım bitmeden teslim, teknisyen olmayan birine atama) **%100'ü** veritabanı kısıtları veya trigger'larca reddedilmeli; **0** geçersiz satır kalmalıdır. | Negatif test bloğu çalıştırılır, reddedilen ifadeler sayılır (beklenen: tümü) ve geçersiz satır olmadığı doğrulanır. |
 | **NFR-03** | Tekrarlanabilirlik | `schema.sql`, `seed.sql` ve `queries.sql`, bu sırayla **boş** bir SQL Server örneğinde çalıştırıldığında toplam **≤ 60 saniyede** **0 hata** ile tamamlanmalıdır. | Üç betik temiz bir örnekte SSMS / `sqlcmd` ile çalıştırılır; mesaj logu ve süre kaydedilir. |
 

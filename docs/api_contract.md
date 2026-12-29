@@ -1,6 +1,6 @@
 # API Kontratı – Teknik Servis ve Tamir Takip Sistemi
 
-Sürüm 1.1 · 2026-12-29 (1.1: 7.4 filtreli rapor eklendi, diğer endpoint'ler değişmedi) · Backend ve frontend için tek kaynak bu dosyadır.
+Sürüm 1.2 · 2026-12-29 (1.1: 7.4 filtreli rapor eklendi; 1.2: 7.4'te boş ve tekrarlanan parametreler açıklandı; diğer endpoint'ler değişmedi) · Backend ve frontend için tek kaynak bu dosyadır.
 
 - Temel adres: `http://localhost:8080/api`
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
@@ -531,14 +531,14 @@ Müşteri kararı bekleyen teklifler, en eski teklif önce.
 
 ### 7.4 `GET /reports/requests` (FR-09, FR-10) – yeni modül
 
-Talepleri birlikte uygulanan ölçütlerle filtreler. Bütün parametreler isteğe bağlıdır; verilenlerin **hepsini** sağlayan talepler döner. Parametre yoksa bütün talepler döner.
+Talepleri birlikte uygulanan ölçütlerle filtreler. Bütün parametreler isteğe bağlıdır; verilenlerin **hepsini** sağlayan talepler döner. Parametre yoksa veya boşsa (`status=`) o ölçüt uygulanmaz; hiçbiri yoksa bütün talepler döner.
 
 | Parametre | Açıklama |
 |---|---|
 | `from` | Açılış tarihi başlangıcı, `YYYY-MM-DD`, gün dahil |
 | `to` | Açılış tarihi bitişi, `YYYY-MM-DD`, gün dahil |
 | `status` | Durum kodu, tekrarlanabilir: `status=NEW&status=QUOTED` |
-| `deviceType` | Cihaz türü kodu (1.4), tek değer |
+| `deviceType` | Cihaz türü kodu (1.4), tek değer; ikinci bir değer `400` alır |
 
 Örnek: `GET /reports/requests?from=2026-12-01&to=2026-12-08&status=NEW&status=QUOTED&deviceType=PHONE` → `200`
 
@@ -578,4 +578,4 @@ Talepleri birlikte uygulanan ölçütlerle filtreler. Bütün parametreler iste�
 
 - `items` öğeleri `RequestSummary` nesnesidir (2.1), en yeni önce sıralıdır. `count` her zaman `items` uzunluğudur.
 - Eşleşme yoksa `200` ve `{ "count": 0, "items": [] }` döner. Frontend "0 kayıt" ve boş görünüm gösterir.
-- Hatalar `400 VALIDATION`: `to` tarihi `from` tarihinden önceyse `fields.to`; tarih, durum veya cihaz türü okunamıyorsa ilgili alan dolu gelir. Müşteri rolü `403` alır.
+- Hatalar `400 VALIDATION`: `to` tarihi `from` tarihinden önceyse `fields.to`; tarih, durum veya cihaz türü okunamıyorsa ya da birden fazla cihaz türü verilmişse ilgili alan dolu gelir. Müşteri rolü `403` alır.

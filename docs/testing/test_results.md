@@ -10,8 +10,9 @@ Test tasarımı ve beklenen sonuçlar: [test_cases.md](test_cases.md)
 |---|---|---|---|---|---|---|---|
 | 1 | Yeni modülden önce | `f90a5be` | 64 | 64 | 0 | 0 | [01_baseline_before_module.txt](results/01_baseline_before_module.txt) |
 | 2 | Yeni modülden sonra (regresyon + modül) | `265d5da` | 75 | 75 | 0 | 0 | [02_regression_after_module.txt](results/02_regression_after_module.txt) |
+| 3 | Statik incelemedeki düzeltmeden sonra | `c125dd5` | 79 | 79 | 0 | 0 | [03_after_static_review.txt](results/03_after_static_review.txt) |
 
-Komut: `backend` klasöründe `./mvnw test`. Ortam: Java 21, Spring Boot 3.5.16, SQL Server 2025 (`localhost`).
+Komut: `backend` klasöründe `./mvnw test`. Ortam: Java 21, Spring Boot 3.5.16, SQL Server 2025 (`localhost`). Üçüncü çalıştırmada birim (37) ve entegrasyon (42) testleri iki ayrı komutla aynı anda çalıştırıldı.
 Çalıştırmadan önce ve sonra örnek veri sayıldı: 8 müşteri, 12 cihaz, 12 talep; değişmedi.
 
 ## 2. Test case sonuçları
@@ -42,6 +43,14 @@ Komut: `backend` klasöründe `./mvnw test`. Ortam: Java 21, Spring Boot 3.5.16,
 | TC-22 | 403; 401; teknisyen 200 | – | PASS | `FilteredReportIntegrationTest.TC22` | – |
 | TC-23 | Modülden önceki 64 otomatik testin 64'ü aynı sonucu verdi (TC-01..TC-16 dahil) | – | PASS | `02_regression_after_module.txt` | – |
 
+Statik incelemeden sonra eklenen testler. "Önce" sütunu yeni testlerin düzeltilmemiş kodla sonucudur:
+
+| Test ID | Gerçek sonuç | Düzeltmeden önce | Düzeltmeden sonra | Kanıt (test) | Bulgu |
+|---|---|---|---|---|---|
+| TC-25 | Önce: `deviceType` iki kez verilince 200, ikinci değer yok sayıldı. Sonra: 400, `fields.deviceType` dolu | FAIL | PASS | `FilteredReportIntegrationTest.TC25` | SR-F03 |
+| TC-26 | Boş parametrelerle ve filtresiz istekte aynı `count` | PASS | PASS | `FilteredReportIntegrationTest.TC26` | SR-F05 |
+| TC-27 | 5 ölçümün en yavaşı. Önce: filtresiz 483 ms, filtreli 120 ms. Sonra: 797 ms, 203 ms (birim testleriyle aynı anda çalıştı) | PASS | PASS | `PerformanceIntegrationTest.TC27` | SR-F04 |
+
 ## 3. Bütün otomatik testler
 
 "n veri" yazan testler aynı kontrolü n farklı girdiyle çalıştırır; toplam sayıya her girdi ayrı test olarak girer.
@@ -56,6 +65,8 @@ Komut: `backend` klasöründe `./mvnw test`. Ortam: Java 21, Spring Boot 3.5.16,
 | `TC20_FR09_lastSupportedDateIsAccepted` | FR-09 | REPAIR-74 | PASS |
 | `TC21_FR10_reportFollowsStatusChange` | FR-10 | REPAIR-75 | PASS |
 | `TC22_FR09_reportIsForStaffOnly` | FR-09 | REPAIR-74 | PASS |
+| `TC25_FR09_secondDeviceTypeIsRejected` (2 veri) | FR-09 | REPAIR-74, REPAIR-82 | PASS |
+| `TC26_FR09_emptyParametersAreNotApplied` | FR-09 | REPAIR-74, REPAIR-82 | PASS |
 | **WorkflowIntegrationTest** | | | |
 | `FR01_duplicateSerialNumberIsRejected` | FR-01 | REPAIR-64 | PASS |
 | `FR02_assignedRequestCannotBeReassigned` | FR-02 | REPAIR-65 | PASS |
@@ -87,6 +98,7 @@ Komut: `backend` klasöründe `./mvnw test`. Ortam: Java 21, Spring Boot 3.5.16,
 | `TC15_AUTH_accessIsCheckedByIdentityOwnerAndRole` | Yetki | – | PASS |
 | **PerformanceIntegrationTest** | | | |
 | `TC16_NFR01_FR08_listsAnswerWithinTwoSeconds` | NFR-01, FR-08 | REPAIR-8, REPAIR-71 | PASS |
+| `TC27_NFR01_FR09_filteredReportAnswersWithinTwoSeconds` | NFR-01, FR-09 | REPAIR-74, REPAIR-82 | PASS |
 | **WorkflowServiceTest** | | | |
 | `BR01_repairWithoutQuotationIsRejected` | BR-01 | REPAIR-69 | PASS |
 | `BR04_FR06_otherTechnicianCannotComplete` | BR-04, FR-06 | REPAIR-65, REPAIR-67, REPAIR-69 | PASS |

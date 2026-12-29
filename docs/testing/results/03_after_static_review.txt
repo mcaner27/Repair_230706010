@@ -1,0 +1,28 @@
+Static review follow-up (REPAIR-82)
+
+== Before the fix (new tests, old code): FilteredReportIntegrationTest, PerformanceIntegrationTest ==
+[ERROR] Tests run: 14, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 7.319 s <<< FAILURE! -- in Filtered reporting module FR-09, FR-10 against SQL Server
+NFR-01 slowest of 5 runs: open-requests 424 ms, pending-quotations 173 ms
+NFR-01 slowest of 5 runs: report without filter 483 ms, with filters 120 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.85 s -- in NFR-01 response time with 10,000 requests
+[ERROR]   FilteredReportIntegrationTest.TC25_FR09_secondDeviceTypeIsRejected:111 Status expected:<400> but was:<200>
+[ERROR] Tests run: 16, Failures: 1, Errors: 0, Skipped: 0
+
+== After the fix (c125dd5): unit tests ==
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.186 s -- in Tracking contact comparison
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.167 s -- in Status timeline
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.283 s -- in WorkflowService with mocked repositories
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.156 s -- in Database error translation
+[INFO] Tests run: 37, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+== After the fix (c125dd5): integration tests ==
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.60 s -- in Business rules BR-01..BR-07 against SQL Server
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.695 s -- in Filtered reporting module FR-09, FR-10 against SQL Server
+NFR-01 slowest of 5 runs: open-requests 667 ms, pending-quotations 600 ms
+NFR-01 slowest of 5 runs: report without filter 797 ms, with filters 203 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.90 s -- in NFR-01 response time with 10,000 requests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.716 s -- in Lists, tracking, dashboard and access control against SQL Server
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.078 s -- in Workflow FR-01..FR-07 against SQL Server
+[INFO] Tests run: 42, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

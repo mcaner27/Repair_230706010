@@ -17,14 +17,14 @@ UC = `docs/design/use_case_diagram.drawio` içindeki use case; SD = `docs/design
 | FR-06 Kabulden sonra onarım | REPAIR-69; REPAIR-13, REPAIR-15 | UC "Perform Repair" `<<include>>` "Verify Quotation Is Accepted"; SD ACCEPTED dalı + reddedilen `opt` girişimi | `repair` tablosu: `fk_repair_accepted_quotation` (quotation_id, 'ACCEPTED'), `ck_repair_only_accepted`, `ck_repair_completion`; `trg_repair_guard`; `usp_start_repair`, `usp_complete_repair` | seed.sql SR-00007, SR-00009; NT-01, NT-02, NT-03, NT-04 | TC-06, TC-12; `FR06_*` |
 | FR-07 Cihaz teslimi | REPAIR-70; REPAIR-15 | UC "Deliver Device" | `delivery` (`uq_delivery_request`); `trg_delivery_guard`; `usp_deliver_device` | seed.sql SR-00010/00011; NT-09 | TC-10, TC-12 |
 | FR-08 Listelemeler | REPAIR-71; REPAIR-17 | UC "List Open Requests of a Technician", UC "List Quotations Awaiting Decision" | `queries.sql` Sorgu 1, Sorgu 2; `ix_request_technician_status`, `ix_quotation_pending` | Sorgu çalıştırma; `database/outputs/query_1_output.csv`, `query_2_output.csv` | TC-13, TC-16 |
-| FR-09 Filtreli rapor (yeni modül) | REPAIR-74 | UC "View Filtered Request Report" | `service_request`, `device`, `customer`, `quotation` (okuma; şema değişmedi) | Otomatik test | TC-17, TC-18, TC-20, TC-22 |
+| FR-09 Filtreli rapor (yeni modül) | REPAIR-74 | UC "View Filtered Request Report" | `service_request`, `device`, `customer`, `quotation` (okuma; şema değişmedi) | Otomatik test | TC-17, TC-18, TC-20, TC-22, TC-25, TC-26, TC-27 |
 | FR-10 Rapor sonucu ve kayıt sayısı (yeni modül) | REPAIR-75 | UC "View Filtered Request Report" | FR-09 ile aynı | Otomatik test | TC-17, TC-19, TC-21 |
 
 ## İşlevsel olmayan gereksinimler
 
 | Gereksinim | Jira | UML öğesi | Veritabanı nesneleri | Doğrulama yöntemi | Uygulama testi |
 |---|---|---|---|---|---|
-| NFR-01 Performans (10.000 talepte ≤ 2 sn) | REPAIR-8, REPAIR-17 | - | `ix_request_technician_status`, `ix_quotation_pending` indeksleri | `tests/performance_test.sql`: 10.012 talep, Sorgu 1 = 2.505 satır, çalışma süresi 0–1 ms (+~50 ms derleme), Sorgu 2 = 0 ms → hedef karşılandı (`outputs/05_performance_test_output.txt`, `evidence/database/performance_ssms_messages.png`) | TC-16 |
+| NFR-01 Performans (10.000 talepte ≤ 2 sn) | REPAIR-8, REPAIR-17 | - | `ix_request_technician_status`, `ix_quotation_pending` indeksleri | `tests/performance_test.sql`: 10.012 talep, Sorgu 1 = 2.505 satır, çalışma süresi 0–1 ms (+~50 ms derleme), Sorgu 2 = 0 ms → hedef karşılandı (`outputs/05_performance_test_output.txt`, `evidence/database/performance_ssms_messages.png`) | TC-16, TC-27 |
 | NFR-02 Veri bütünlüğü (%100 ret) | REPAIR-8, REPAIR-18 | SD reddedilen `opt` onarım girişimi | tüm CHECK / UNIQUE / FK kısıtları ve trigger'lar | `database/tests/negative_tests.sql` (12 test) → 12/12 PASS | TC-04..TC-11 (geçersiz işlem sonrası kayıt kontrolü) |
 | NFR-03 Tekrarlanabilirlik (0 hata, ≤ 60 sn) | REPAIR-8, REPAIR-18 | - | `schema.sql`, `seed.sql`, `queries.sql`, `run_all.bat` | `run_all.bat` ile temiz çalıştırma; loglar `database/outputs/` içinde | – |
 

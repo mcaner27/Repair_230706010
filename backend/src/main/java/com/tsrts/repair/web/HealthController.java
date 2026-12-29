@@ -19,6 +19,7 @@ public class HealthController {
         this.jdbc = jdbc;
     }
 
+    @PublicEndpoint
     @GetMapping("/api/health")
     public ResponseEntity<Health> health() {
         try {

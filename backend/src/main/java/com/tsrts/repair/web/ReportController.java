@@ -2,6 +2,7 @@ package com.tsrts.repair.web;
 
 import com.tsrts.repair.domain.DeviceType;
 import com.tsrts.repair.domain.RequestStatus;
+import com.tsrts.repair.service.ApiException;
 import com.tsrts.repair.service.ReportService;
 import com.tsrts.repair.web.dto.Responses.Dashboard;
 import com.tsrts.repair.web.dto.Responses.OpenRequestRow;
@@ -48,8 +49,13 @@ public class ReportController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
             @RequestParam(required = false) List<RequestStatus> status,
-            @RequestParam(required = false) DeviceType deviceType) {
-        return reports.filteredRequests(from, to, status, deviceType);
+            @RequestParam(required = false) List<DeviceType> deviceType) {
+        // Bound as a list: with a single value Spring would silently use the first one and drop the rest.
+        if (deviceType != null && deviceType.size() > 1) {
+            throw ApiException.validation("deviceType", "Yalnızca bir cihaz türü seçilebilir.");
+        }
+        return reports.filteredRequests(from, to, status,
+                deviceType == null || deviceType.isEmpty() ? null : deviceType.getFirst());
     }
 
     @AllowedRoles({SERVICE_EMPLOYEE, TECHNICIAN})

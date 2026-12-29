@@ -6,6 +6,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.Map;
 
@@ -101,6 +102,24 @@ class FilteredReportIntegrationTest extends IntegrationTestBase {
         fetch(CUSTOMER, customer, "/reports/requests").andExpect(status().isForbidden());
         mvc.perform(get("/api/reports/requests")).andExpect(status().isUnauthorized());
         fetch(UserRole.TECHNICIAN, technician, "/reports/requests").andExpect(status().isOk());
+    }
+
+    @ParameterizedTest(name = "TC25_FR09 {0}")
+    @ValueSource(strings = {"deviceType=PHONE&deviceType=LAPTOP", "deviceType=PHONE,LAPTOP"})
+    void TC25_FR09_secondDeviceTypeIsRejected(String query) throws Exception {
+        fetch(SERVICE_EMPLOYEE, serviceEmployee, "/reports/requests?" + query)
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fields.deviceType").isNotEmpty());
+    }
+
+    @Test
+    @DisplayName("TC-26 FR-09: empty parameters are not applied")
+    void TC26_FR09_emptyParametersAreNotApplied() throws Exception {
+        submitted();
+
+        assertThat(report("from=&to=&status=&deviceType=").get("count").asInt())
+                .isEqualTo(report("").get("count").asInt())
+                .isPositive();
     }
 
     private JsonNode report(String query) throws Exception {

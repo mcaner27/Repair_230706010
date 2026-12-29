@@ -1,5 +1,6 @@
 package com.tsrts.repair.integration;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.transaction.annotation.Transactional;
@@ -38,13 +39,30 @@ class PerformanceIntegrationTest extends IntegrationTestBase {
         assertThat(pendingQuotations).isLessThanOrEqualTo(LIMIT_MS);
     }
 
+    @Test
+    @DisplayName("TC-27 NFR-01: the filtered report answers within 2 seconds, even without a filter")
+    void TC27_NFR01_FR09_filteredReportAnswersWithinTwoSeconds() throws Exception {
+        send(CUSTOMER, customer, "/requests", newRequest("Load test")).andExpect(status().isCreated());
+        loadRequests();
+
+        long all = slowest("/reports/requests", 10_000);
+        long filtered = slowest("/reports/requests?status=QUOTED&deviceType=PHONE&to=9999-12-31", 0);
+
+        System.out.printf("NFR-01 slowest of %d runs: report without filter %d ms, with filters %d ms%n",
+                RUNS, all, filtered);
+        assertThat(all).isLessThanOrEqualTo(LIMIT_MS);
+        assertThat(filtered).isLessThanOrEqualTo(LIMIT_MS);
+    }
+
     private long slowest(String path, int minimumRows) throws Exception {
         long slowest = 0;
         for (int i = 0; i < RUNS; i++) {
             long start = System.nanoTime();
             var result = fetch(SERVICE_EMPLOYEE, serviceEmployee, path).andExpect(status().isOk());
             slowest = Math.max(slowest, (System.nanoTime() - start) / 1_000_000);
-            assertThat(body(result).size()).isGreaterThanOrEqualTo(minimumRows);
+            JsonNode body = body(result);
+            JsonNode rows = body.has("items") ? body.get("items") : body;
+            assertThat(rows.size()).isGreaterThanOrEqualTo(minimumRows);
         }
         return slowest;
     }

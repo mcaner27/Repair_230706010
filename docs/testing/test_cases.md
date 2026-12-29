@@ -53,3 +53,13 @@ TC-24, arayüz ve API ilk kez birlikte denenirken bulunan hatadan (REPAIR-85) so
 | Test ID | Gereksinim | Tür | Ön koşul | Test verisi | Adımlar | Beklenen sonuç |
 |---|---|---|---|---|---|---|
 | TC-24 | FR-01 | Entegrasyon (arayüz) | Müşteri (Ali Kara) giriş yapmış | Telefon, Samsung S24, arıza "Ekran kırık" | Yeni talep formunun üç adımı doldurulur, her adımda "İleri"ye basılır; sonra "Talebi Oluştur"a basılır | Üçüncü "İleri"den sonra özet ekranı açılır ve talep gönderilmez. Talep yalnızca "Talebi Oluştur"dan sonra, bir kez gönderilir |
+
+## D. Statik incelemeden sonra eklenen testler
+
+Yeni modülün statik incelemesindeki bulgular (SR-F03, SR-F04, SR-F05) için yazıldı ve düzeltmeden önce de çalıştırıldı ([static_review_module.md](static_review_module.md)).
+
+| Test ID | Gereksinim | Tür | Ön koşul | Test verisi | Adımlar | Beklenen sonuç |
+|---|---|---|---|---|---|---|
+| TC-25 | FR-09 | Geçersiz girdi | – | `deviceType` iki kez; `deviceType=PHONE,LAPTOP` | S filtreler | 400 `VALIDATION`, `fields.deviceType` dolu |
+| TC-26 | FR-09 | Sınır değer | En az bir talep | Dört parametre de boş: `from=&to=&status=&deviceType=` | S filtreler | 200; filtresiz raporla aynı `count` |
+| TC-27 | NFR-01, FR-09 | Performans | 10.000 talep | Filtresiz; `QUOTED` + telefon + bitiş tarihi | Her istek 5 kez ölçülür | En yavaş yanıt 2 saniyeyi aşmaz |

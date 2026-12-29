@@ -105,7 +105,7 @@ npm test
 
 - Proje: **REPAIR** – https://mcaner27.atlassian.net/jira/software/projects/REPAIR/boards/35
 - Vize: 6 epik, 8 hikaye (FR-01..FR-08), 18 görev, 40 alt görev, bir haftalık 4 sprint (11 Kasım – 9 Aralık 2026; takvim, öğretim elemanının önerisiyle dört haftalık bir proje olarak modellendi, kayıtlar 9 Aralık'ta girildi).
-- Final: 1 epik, 2 hikaye (FR-09, FR-10), 9 görev ve 2 hata kaydı (REPAIR-85, REPAIR-86), "Sprint 5 - Final".
+- Final: 1 epik, 2 hikaye (FR-09, FR-10), 9 görev ve 4 hata kaydı (REPAIR-85..88), "Sprint 5 - Final".
 - Her kayıt, gereksinim kimliklerini etiket olarak taşır. Ayrıntılar: [docs/jira/jira_project_plan.md](docs/jira/jira_project_plan.md)
 
 ## Veritabanı

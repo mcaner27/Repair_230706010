@@ -92,24 +92,26 @@ Her hikayenin açıklamasında gereksinim ifadesi, onu gerçekleştiren UML / DB
 
 ## Final aşaması kayıtları (29 Aralık 2026)
 
-Yukarıdaki tablolar vize teslimini (REPAIR-1..REPAIR-72) gösterir. Final için 1 epik, 2 hikaye ve 9 görev eklendi; entegrasyonda ve statik incelemede bulunan iki hata da kaydedildi. Kayıtlar (REPAIR-74..86) "Sprint 5 - Final" sprintindedir. Durumlar kayıtların açıldığı andaki durumdur; güncel durum Jira'dadır.
+Yukarıdaki tablolar vize teslimini (REPAIR-1..REPAIR-72) gösterir. Final için 1 epik, 2 hikaye ve 9 görev eklendi; çalışma sırasında bulunan dört hata da kaydedildi. Kayıtlar (REPAIR-74..88) "Sprint 5 - Final" sprintindedir. Durumlar 29 Aralık 2026, 17.25 itibarıyladır. Epik ve REPAIR-84, teslim yapılınca tamamlanacak; sprint açık bırakıldı.
 
 | Kayıt | Özet | Tür | Durum |
 |---|---|---|---|
 | REPAIR-73 | EP-7 Final: Uygulama, Filtreli Raporlama ve Dinamik Test | Epik | Devam ediyor |
-| REPAIR-74 | FR-09 Talepleri tarih, durum ve cihaz türüne göre birlikte filtreleme | Hikaye | Devam ediyor |
-| REPAIR-75 | FR-10 Rapor sonucu ve kayıt sayısı | Hikaye | Devam ediyor |
+| REPAIR-74 | FR-09 Talepleri tarih, durum ve cihaz türüne göre birlikte filtreleme | Hikaye | Tamamlandı |
+| REPAIR-75 | FR-10 Rapor sonucu ve kayıt sayısı | Hikaye | Tamamlandı |
 | REPAIR-76 | T-19 REST API (FR-01..FR-08) | Görev | Tamamlandı |
-| REPAIR-77 | T-20 Web arayüzü (FR-01..FR-08) | Görev | Devam ediyor |
+| REPAIR-77 | T-20 Web arayüzü (FR-01..FR-08) | Görev | Tamamlandı |
 | REPAIR-78 | T-21 Filtreli rapor endpoint'i | Görev | Tamamlandı |
-| REPAIR-79 | T-22 Raporlar sayfası | Görev | Yapılacak |
+| REPAIR-79 | T-22 Raporlar sayfası | Görev | Tamamlandı |
 | REPAIR-80 | T-23 Mevcut işlevlerin testleri, modülden önce | Görev | Tamamlandı |
 | REPAIR-81 | T-24 Modül testleri ve regresyon | Görev | Tamamlandı |
-| REPAIR-82 | T-25 Yeni modülün statik incelemesi | Görev | Yapılacak |
-| REPAIR-83 | T-26 Arayüz ve API entegrasyonu | Görev | Yapılacak |
-| REPAIR-84 | T-27 README, rapor, video ve teslim | Görev | Yapılacak |
+| REPAIR-82 | T-25 Yeni modülün statik incelemesi | Görev | Tamamlandı |
+| REPAIR-83 | T-26 Arayüz ve API entegrasyonu | Görev | Tamamlandı |
+| REPAIR-84 | T-27 README, rapor, video ve teslim | Görev | Devam ediyor |
 | REPAIR-85 | HATA-01 Yeni talep formu özet ekranını atlıyor (FR-01) | Hata (Görev türünde) | Tamamlandı |
-| REPAIR-86 | HATA-02 Filtreli rapor ikinci cihaz türünü yok sayıyor (FR-09, SR-F03) | Hata (Görev türünde) | Devam ediyor |
+| REPAIR-86 | HATA-02 Filtreli rapor ikinci cihaz türünü yok sayıyor (FR-09, SR-F03) | Hata (Görev türünde) | Tamamlandı |
+| REPAIR-87 | HATA-03 Yeni Talepler listesinde arıza açıklaması görünmüyor (FR-02) | Hata (Görev türünde) | Tamamlandı |
+| REPAIR-88 | HATA-04 Performans testi talep numaralarını tüketiyor (NFR-01) | Hata (Görev türünde) | Tamamlandı |
 
 ## Projenin Jira'da kurulumu (tekrarlanabilir adımlar)
 

@@ -51,7 +51,7 @@ Statik incelemeden sonra eklenen testler. "Önce" sütunu yeni testlerin düzelt
 |---|---|---|---|---|---|
 | TC-25 | Önce: `deviceType` iki kez verilince 200, ikinci değer yok sayıldı. Sonra: 400, `fields.deviceType` dolu | FAIL | PASS | `FilteredReportIntegrationTest.TC25` | SR-F03, REPAIR-86 |
 | TC-26 | Boş parametrelerle ve filtresiz istekte aynı `count` | PASS | PASS | `FilteredReportIntegrationTest.TC26` | SR-F05 |
-| TC-27 | 5 ölçümün en yavaşı. Önce: filtresiz 483 ms, filtreli 120 ms. Sonra: 797 ms, 203 ms (birim testleriyle aynı anda çalıştı) | PASS | PASS | `PerformanceIntegrationTest.TC27` | SR-F04 |
+| TC-27 | 5 ölçümün en yavaşı. Önce: filtresiz 483 ms, filtreli 120 ms. Sonra: 797 ms, 203 ms (birim testleriyle aynı anda çalıştı) | PASS | PASS | `PerformanceIntegrationTest.TC27` | SR-F04, REPAIR-88 |
 
 ## 3. Bütün otomatik testler
 
@@ -162,9 +162,9 @@ Ekran görüntüleri: [TC-14](results/TC-14_wrong_phone.jpg), [TC-17](results/TC
 
 ### Bulunan iki kusur
 
-**Arıza açıklaması listede yok (FR-02 AC4).** Gereksinim, inceleme listesinde talep no, cihaz ve arıza açıklaması istiyor. Yeni Talepler tablosunda bunun yerine her zaman boş kalan "Tutar" sütunu vardı. Sütun değiştirildi, TC-29 eklendi.
+**Arıza açıklaması listede yok (FR-02 AC4, REPAIR-87).** Gereksinim, inceleme listesinde talep no, cihaz ve arıza açıklaması istiyor. Yeni Talepler tablosunda bunun yerine her zaman boş kalan "Tutar" sütunu vardı. Sütun değiştirildi, TC-29 eklendi.
 
-**Performans testi talep numaralarını tüketiyor (TC-16, TC-27).** Bütün testler yeniden çalıştırılınca TC-27 başarısız oldu (78/79): `uq_request_no` ihlali, tekrarlanan değer `SR-00001`.
+**Performans testi talep numaralarını tüketiyor (TC-16, TC-27, REPAIR-88).** Bütün testler yeniden çalıştırılınca TC-27 başarısız oldu (78/79): `uq_request_no` ihlali, tekrarlanan değer `SR-00001`.
 
 - **Neden:** `request_no`, `request_id` değerinin son beş hanesidir. Her çalıştırma 20.000 kayıt ekleyip geri alıyordu, ancak SQL Server geri alınan IDENTITY değerlerini geri vermez. Sayaç 100.000'i geçince numaralar başa döndü.
 - **Düzeltme:** Performans testi artık sonunda sayacı en büyük `request_id` değerine alıyor. Sonraki tam çalıştırma 79/79 PASS ([04_after_requirement_check.txt](results/04_after_requirement_check.txt)).

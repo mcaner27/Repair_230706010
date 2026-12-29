@@ -6,6 +6,8 @@ Müşteri arızalı bir cihaz için servis talebi açar, servis görevlisi taleb
 
 Vizede hazırlanan veritabanı ve tasarım, finalde REST API'si ve web arayüzü olan bir uygulamaya dönüştürüldü. Finalin yeni modülü **filtreli raporlama**: talepler tarih aralığı, durum ve cihaz türüne göre birlikte filtrelenir (FR-09, FR-10).
 
+Tanıtım ve test videosu (2:42): https://youtu.be/pp_nVreUWjk
+
 ## Running the application
 
 Gerekenler: Windows, SQL Server 2019+ (2025 ile denendi), `sqlcmd`, Java 21, Node.js 20+. SQL Server'da TCP 1433 ve karma kimlik doğrulama (SQL Server and Windows Authentication) açık olmalı.

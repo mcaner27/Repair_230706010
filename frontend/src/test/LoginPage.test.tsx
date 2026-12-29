@@ -7,51 +7,61 @@ import { tr } from '@/i18n/tr';
 import { LoginPage } from '@/pages/LoginPage';
 import { renderWithProviders } from '@/test/testUtils';
 
-describe('LoginPage role selection', () => {
+const roleTab = (role: keyof typeof tr.roles) => screen.getByRole('button', { name: tr.roles[role] });
+
+describe('LoginPage', () => {
   beforeEach(() => {
     resetMockStore();
     setSessionUser(null);
   });
 
-  it('renders three role cards and loads matching users when a role is selected', async () => {
+  it('shows three roles and loads the matching users when a role is selected', async () => {
     const user = userEvent.setup();
     renderWithProviders(<LoginPage />, { initialEntries: ['/login'] });
 
-    const customerBtn = screen.getByRole('button', { name: new RegExp(tr.roles.CUSTOMER) });
-    const serviceBtn = screen.getByRole('button', { name: new RegExp(tr.roles.SERVICE_EMPLOYEE) });
-    const techBtn = screen.getByRole('button', { name: new RegExp(tr.roles.TECHNICIAN) });
+    expect(roleTab('CUSTOMER')).toHaveAttribute('aria-pressed', 'true');
+    expect(roleTab('SERVICE_EMPLOYEE')).toHaveAttribute('aria-pressed', 'false');
+    expect(roleTab('TECHNICIAN')).toHaveAttribute('aria-pressed', 'false');
+    expect(await screen.findByRole('option', { name: 'Ali Kara' })).toBeInTheDocument();
 
-    expect(customerBtn).toHaveAttribute('aria-pressed', 'false');
-    expect(serviceBtn).toHaveAttribute('aria-pressed', 'false');
-    expect(techBtn).toHaveAttribute('aria-pressed', 'false');
+    await user.click(roleTab('TECHNICIAN'));
+    expect(roleTab('TECHNICIAN')).toHaveAttribute('aria-pressed', 'true');
+    expect(roleTab('CUSTOMER')).toHaveAttribute('aria-pressed', 'false');
+    expect(await screen.findByRole('option', { name: 'Emre Yılmaz' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Zeynep Kaya' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Mert Aydın' })).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: 'Ali Kara' })).not.toBeInTheDocument();
 
-    await user.click(techBtn);
-    expect(techBtn).toHaveAttribute('aria-pressed', 'true');
-
-    expect(await screen.findByText('Emre Yılmaz')).toBeInTheDocument();
-    expect(screen.getByText('Zeynep Kaya')).toBeInTheDocument();
-    expect(screen.getByText('Mert Aydın')).toBeInTheDocument();
-
-    await user.click(serviceBtn);
-    expect(serviceBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(techBtn).toHaveAttribute('aria-pressed', 'false');
-
-    expect(await screen.findByText('Ayşe Demir')).toBeInTheDocument();
-    expect(screen.getByText('Burak Şahin')).toBeInTheDocument();
+    await user.click(roleTab('SERVICE_EMPLOYEE'));
+    expect(roleTab('TECHNICIAN')).toHaveAttribute('aria-pressed', 'false');
+    expect(await screen.findByRole('option', { name: 'Ayşe Demir' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Burak Şahin' })).toBeInTheDocument();
   });
 
-  it('stores the chosen user in session when clicked', async () => {
+  it('stores the chosen user in the session on submit', async () => {
     const user = userEvent.setup();
     renderWithProviders(<LoginPage />, { initialEntries: ['/login'] });
 
-    await user.click(screen.getByRole('button', { name: new RegExp(tr.roles.TECHNICIAN) }));
-    const emreButton = await screen.findByRole('button', { name: /Emre Yılmaz/ });
-    await user.click(emreButton);
+    await user.click(roleTab('TECHNICIAN'));
+    await screen.findByRole('option', { name: 'Emre Yılmaz' });
+    await user.selectOptions(screen.getByLabelText(tr.login.userLabel), 'Emre Yılmaz');
+    expect(getSessionUser()).toBeNull();
+    await user.click(screen.getByRole('button', { name: tr.login.submitButton }));
 
-    expect(getSessionUser()).toEqual({
-      id: 3,
-      fullName: 'Emre Yılmaz',
-      role: 'TECHNICIAN',
-    });
+    expect(getSessionUser()).toEqual({ id: 3, fullName: 'Emre Yılmaz', role: 'TECHNICIAN' });
+  });
+
+  it('asks for a user when none is selected, also after the role changes', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<LoginPage />, { initialEntries: ['/login'] });
+
+    await screen.findByRole('option', { name: 'Ali Kara' });
+    await user.selectOptions(screen.getByLabelText(tr.login.userLabel), 'Ali Kara');
+    await user.click(roleTab('TECHNICIAN'));
+    await screen.findByRole('option', { name: 'Emre Yılmaz' });
+    await user.click(screen.getByRole('button', { name: tr.login.submitButton }));
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Bir kullanıcı seçin.');
+    expect(getSessionUser()).toBeNull();
   });
 });

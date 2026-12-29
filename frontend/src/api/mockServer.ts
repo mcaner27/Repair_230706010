@@ -18,6 +18,7 @@ import type {
   DashboardResponse,
   DeliveryPayload,
   Device,
+  DeviceType,
   ExaminationPayload,
   HealthResponse,
   OpenRequestReportItem,
@@ -27,6 +28,8 @@ import type {
   RepairCompletionPayload,
   RequestDetail,
   RequestsQueryParams,
+  RequestsReportParams,
+  RequestsReportResponse,
   RequestStatus,
   RequestSummary,
   TechnicianSummary,
@@ -795,6 +798,79 @@ export const mockApi = {
           quotationDate: q.createdAt,
         };
       });
+  },
+
+  async getRequestsReport(params?: RequestsReportParams): Promise<RequestsReportResponse> {
+    await delay();
+    requireAuth(['SERVICE_EMPLOYEE', 'TECHNICIAN']);
+
+    const isoDateRegex = /^\d{4}-\d{2}-\d{2}$/;
+    const validDeviceTypes = new Set<DeviceType>([
+      'PHONE',
+      'LAPTOP',
+      'TABLET',
+      'DESKTOP',
+      'TV',
+      'APPLIANCE',
+      'OTHER',
+    ]);
+    const validStatuses = new Set<RequestStatus>(ALL_STATUSES_ORDERED);
+    const fields: Record<string, string> = {};
+
+    if (params?.from && !isoDateRegex.test(params.from)) {
+      fields.from = 'Başlangıç tarihi geçerli bir tarih olmalıdır (YYYY-AA-GG).';
+    }
+    if (params?.to && !isoDateRegex.test(params.to)) {
+      fields.to = 'Bitiş tarihi geçerli bir tarih olmalıdır (YYYY-AA-GG).';
+    }
+    if (
+      params?.from &&
+      params?.to &&
+      isoDateRegex.test(params.from) &&
+      isoDateRegex.test(params.to) &&
+      params.to < params.from
+    ) {
+      fields.to = 'Bitiş tarihi başlangıç tarihinden önce olamaz.';
+    }
+    if (params?.status?.some((s) => !validStatuses.has(s))) {
+      fields.status = 'Geçersiz talep durumu seçildi.';
+    }
+    if (params?.deviceType && !validDeviceTypes.has(params.deviceType)) {
+      fields.deviceType = 'Geçersiz cihaz türü seçildi.';
+    }
+
+    if (Object.keys(fields).length > 0) {
+      throw new ApiClientError(
+        {
+          code: 'VALIDATION',
+          message: 'Gönderilen bilgiler geçersiz.',
+          fields,
+        },
+        400
+      );
+    }
+
+    const filtered = requests
+      .filter((r) => {
+        const createdDate = r.createdAt.slice(0, 10);
+        if (params?.from && createdDate < params.from) return false;
+        if (params?.to && createdDate > params.to) return false;
+        if (params?.status && params.status.length > 0 && !params.status.includes(r.status)) {
+          return false;
+        }
+        if (params?.deviceType) {
+          const dev = devices.find((d) => d.id === r.deviceId);
+          if (!dev || dev.deviceType !== params.deviceType) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+      .map(toSummary);
+
+    return {
+      count: filtered.length,
+      items: filtered,
+    };
   },
 
   async getDashboard(): Promise<DashboardResponse> {

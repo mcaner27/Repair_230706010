@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Loader2, PackageCheck, UserCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { useDeliverDeviceMutation } from '@/api/queries';
 import { Button } from '@/components/ui/button';
@@ -83,15 +82,12 @@ export function DeliveryDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <PackageCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-            <span>{tr.service.deliverDialogTitle}</span>
-          </DialogTitle>
+          <DialogTitle>{tr.service.deliverDialogTitle}</DialogTitle>
           <DialogDescription>{tr.service.deliverDialogDesc(requestNo)}</DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 py-1" noValidate>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <Label htmlFor="delivery-received-by">{tr.service.receivedByLabel}</Label>
             <Input
               id="delivery-received-by"
@@ -105,7 +101,7 @@ export function DeliveryDialog({
             {errors.receivedByName && (
               <p
                 id="delivery-received-by-error"
-                className="text-xs font-medium text-rose-600 dark:text-rose-400"
+                className="text-xs font-medium text-destructive"
                 role="alert"
               >
                 {errors.receivedByName.message}
@@ -117,10 +113,9 @@ export function DeliveryDialog({
             <button
               type="button"
               onClick={() => setValue('receivedByName', customerName, { shouldValidate: true })}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-muted/60 px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-teal-500/50 hover:bg-teal-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="rounded-[4px] border border-border bg-muted/50 px-2.5 py-1 text-xs font-medium text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <UserCheck className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
-              <span>{tr.service.customerSelfChip(customerName)}</span>
+              {tr.service.customerSelfChip(customerName)}
             </button>
           )}
 
@@ -133,11 +128,8 @@ export function DeliveryDialog({
             >
               {tr.common.cancel}
             </Button>
-            <Button type="submit" variant="accent" disabled={deliverMutation.isPending}>
-              {deliverMutation.isPending && (
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              )}
-              <span>{tr.service.deliverConfirmBtn}</span>
+            <Button type="submit" disabled={deliverMutation.isPending}>
+              {deliverMutation.isPending ? tr.common.saving : tr.service.deliverConfirmBtn}
             </Button>
           </DialogFooter>
         </form>

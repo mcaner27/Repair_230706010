@@ -222,6 +222,18 @@ export interface PendingQuotationReportItem {
   quotationDate: string;
 }
 
+export interface RequestsReportParams {
+  from?: string;
+  to?: string;
+  status?: RequestStatus[];
+  deviceType?: DeviceType;
+}
+
+export interface RequestsReportResponse {
+  count: number;
+  items: RequestSummary[];
+}
+
 export interface DashboardTotals {
   totalRequests: number;
   openRequests: number;

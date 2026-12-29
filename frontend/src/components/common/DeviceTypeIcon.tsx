@@ -14,7 +14,7 @@ export function DeviceTypeIcon({ type, className, showLabel = false }: DeviceTyp
   if (showLabel) {
     return (
       <span className={cn('inline-flex items-center gap-1.5 text-sm', className)}>
-        <Icon className="h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400" aria-hidden="true" />
+        <Icon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         <span>{tr.deviceTypes[type]}</span>
       </span>
     );

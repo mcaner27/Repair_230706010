@@ -17,6 +17,8 @@ import type {
   RepairCompletionPayload,
   RequestDetail,
   RequestsQueryParams,
+  RequestsReportParams,
+  RequestsReportResponse,
   RequestSummary,
   TechnicianSummary,
   TrackRequestPayload,
@@ -182,6 +184,20 @@ export const httpApi = {
 
   getPendingQuotationsReport: () =>
     httpRequest<PendingQuotationReportItem[]>('/reports/pending-quotations'),
+
+  getRequestsReport: (params?: RequestsReportParams) => {
+    const query = new URLSearchParams();
+    if (params?.from) query.set('from', params.from);
+    if (params?.to) query.set('to', params.to);
+    if (params?.status?.length) {
+      for (const s of params.status) {
+        query.append('status', s);
+      }
+    }
+    if (params?.deviceType) query.set('deviceType', params.deviceType);
+    const qs = query.toString();
+    return httpRequest<RequestsReportResponse>(`/reports/requests${qs ? `?${qs}` : ''}`);
+  },
 
   getDashboard: () => httpRequest<DashboardResponse>('/dashboard'),
 };

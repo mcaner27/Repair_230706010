@@ -10,6 +10,7 @@ import type {
   QuotationPayload,
   RepairCompletionPayload,
   RequestsQueryParams,
+  RequestsReportParams,
   TrackRequestPayload,
   UserRole,
 } from '@/types/api';
@@ -23,6 +24,7 @@ export const queryKeys = {
   dashboard: ['dashboard'] as const,
   openRequestsReport: (technicianId: number) => ['reports', 'open-requests', technicianId] as const,
   pendingQuotationsReport: ['reports', 'pending-quotations'] as const,
+  requestsReport: (params?: RequestsReportParams) => ['reports', 'requests', params ?? {}] as const,
 };
 
 export function useUsers(role: UserRole | null) {
@@ -93,6 +95,15 @@ export function usePendingQuotationsReport(enabled = true) {
     queryKey: queryKeys.pendingQuotationsReport,
     queryFn: () => api.getPendingQuotationsReport(),
     enabled,
+  });
+}
+
+export function useRequestsReport(params?: RequestsReportParams, enabled = true) {
+  return useQuery({
+    queryKey: queryKeys.requestsReport(params),
+    queryFn: () => api.getRequestsReport(params),
+    enabled,
+    retry: false,
   });
 }
 

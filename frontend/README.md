@@ -63,20 +63,21 @@ Bu modda tüm istekler `http://localhost:8080/api/...` adresine gider; oturum a�
 
 ```text
 frontend/
+├── public/
+│   └── images/         # Yerel atölye fotoğrafları (<300 KB) ve CREDITS.md
 ├── src/
 │   ├── api/            # HTTP istemcisi, mock sunucu, hata yönetimi ve React Query hook'ları
 │   ├── components/
-│   │   ├── common/     # Durum rozeti, zaman çizelgesi, cihaz ikonu, animasyon ve durum blokları
-│   │   ├── dashboard/  # Count-up sayaç bileşeni
+│   │   ├── common/     # Durum rozeti, zaman çizelgesi, cihaz ikonu ve durum blokları
 │   │   ├── layout/     # Sidebar + üst bar + mobil alt menü, herkese açık başlık, rota koruması
-│   │   ├── requests/   # Talep özet kartı ve teklif onay/ret kartı
+│   │   ├── requests/   # Sıkı satırlı talep tablosu ve teklif onay/ret kartı
 │   │   ├── service/    # Teknisyen atama ve teslimat pencereleri
 │   │   ├── technician/ # Teşhis, canlı toplamlı teklif ve onarım formları
-│   │   └── ui/         # shadcn/ui + Radix tabanlı erişilebilir bileşenler
+│   │   └── ui/         # Radix tabanlı erişilebilir bileşenler
 │   ├── context/        # Tema (açık/koyu) ve oturum (rol + kullanıcı) yönetimi
 │   ├── i18n/tr.ts      # Tüm kullanıcı arayüzü Türkçe metinleri
 │   ├── lib/            # Türkçe tarih/para biçimlendiricileri ve sınıf yardımcıları
-│   ├── pages/          # Sayfa bileşenleri (Takip, Giriş, Müşteri, Servis Görevlisi, Teknisyen, Dashboard, 404)
+│   ├── pages/          # Takip, Giriş, Müşteri, Servis Görevlisi, Teknisyen, Dashboard, Raporlar (/reports), 404
 │   ├── test/           # Vitest kurulumu ve bileşen testleri
 │   └── types/api.ts    # API kontratı TypeScript tipleri
 └── .env.example

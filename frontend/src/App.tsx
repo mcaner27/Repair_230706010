@@ -16,6 +16,7 @@ import { DeliveriesPage } from '@/pages/DeliveriesPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { NewRequestsQueuePage } from '@/pages/NewRequestsQueuePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { ReportsPage } from '@/pages/ReportsPage';
 import { RequestDetailPage } from '@/pages/RequestDetailPage';
 import { AllRequestsPage } from '@/pages/AllRequestsPage';
 import { TechnicianJobsPage } from '@/pages/TechnicianJobsPage';
@@ -48,6 +49,7 @@ function getDocumentTitle(pathname: string): string {
   if (pathname === '/service/requests') return `${tr.service.allRequestsTitle} | ${base}`;
   if (pathname === '/technician/requests') return `${tr.technician.jobsTitle} | ${base}`;
   if (pathname === '/dashboard') return `${tr.dashboard.pageTitle} | ${base}`;
+  if (pathname === '/reports') return `${tr.reports.pageTitle} | ${base}`;
   if (pathname.startsWith('/requests/')) return `${tr.requestDetail.timelineTitle} | ${base}`;
   return `${tr.notFound.title} | ${base}`;
 }
@@ -127,12 +129,20 @@ function AnimatedRoutes() {
           }
         />
 
-        {/* Shared staff dashboard */}
+        {/* Shared staff dashboard & reports */}
         <Route
           path="/dashboard"
           element={
             <ProtectedRoute allowedRoles={['SERVICE_EMPLOYEE', 'TECHNICIAN']}>
               <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/reports"
+          element={
+            <ProtectedRoute allowedRoles={['SERVICE_EMPLOYEE', 'TECHNICIAN']}>
+              <ReportsPage />
             </ProtectedRoute>
           }
         />

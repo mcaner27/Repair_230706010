@@ -1,7 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Loader2, Stethoscope } from 'lucide-react';
 import { toast } from 'sonner';
 import { useRecordExaminationMutation } from '@/api/queries';
 import { Button } from '@/components/ui/button';
@@ -53,20 +52,17 @@ export function ExaminationForm({ requestId, onSuccess }: ExaminationFormProps) 
   };
 
   return (
-    <Card className="border-amber-500/40 ring-1 ring-amber-500/15">
-      <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <Stethoscope className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
-          <span>{tr.technician.examinationTitle}</span>
-        </CardTitle>
-        <CardDescription>{tr.technician.examinationDesc}</CardDescription>
+    <Card>
+      <CardHeader className="border-b border-border py-3.5">
+        <CardTitle className="text-sm font-semibold">{tr.technician.examinationTitle}</CardTitle>
+        <CardDescription className="text-xs">{tr.technician.examinationDesc}</CardDescription>
       </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-          <div className="space-y-2">
+      <CardContent className="pt-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-3.5" noValidate>
+          <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <Label htmlFor="tech-diagnosis">{tr.technician.diagnosisLabel}</Label>
-              <span className="text-xs tabular-nums text-muted-foreground">
+              <span className="font-mono text-xs tabular-nums text-muted-foreground">
                 {diagnosisValue.length} / 1000
               </span>
             </div>
@@ -79,15 +75,14 @@ export function ExaminationForm({ requestId, onSuccess }: ExaminationFormProps) 
               {...register('diagnosis')}
             />
             {errors.diagnosis && (
-              <p className="text-xs font-medium text-rose-600 dark:text-rose-400" role="alert">
+              <p className="text-xs font-medium text-destructive" role="alert">
                 {errors.diagnosis.message}
               </p>
             )}
           </div>
 
-          <Button type="submit" variant="accent" className="w-full" disabled={mutation.isPending}>
-            {mutation.isPending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-            <span>{tr.technician.diagnosisSubmitBtn}</span>
+          <Button type="submit" className="w-full" disabled={mutation.isPending}>
+            {mutation.isPending ? tr.common.saving : tr.technician.diagnosisSubmitBtn}
           </Button>
         </form>
       </CardContent>

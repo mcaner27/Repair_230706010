@@ -1,45 +1,43 @@
 import { useState } from 'react';
-import { Inbox, UserCheck } from 'lucide-react';
 import { useRequests } from '@/api/queries';
-import { AnimatedList, AnimatedListItem } from '@/components/common/AnimatedList';
 import { PageTransition } from '@/components/common/PageTransition';
-import { EmptyState, ErrorState, LoadingListRows } from '@/components/common/StateBlocks';
-import { RequestSummaryCard } from '@/components/requests/RequestSummaryCard';
+import { EmptyState, ErrorState } from '@/components/common/StateBlocks';
+import { RequestsTable } from '@/components/requests/RequestsTable';
 import { AssignTechnicianDialog } from '@/components/service/AssignTechnicianDialog';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 import { tr } from '@/i18n/tr';
 import type { RequestSummary } from '@/types/api';
 
 export function NewRequestsQueuePage() {
   const [target, setTarget] = useState<RequestSummary | null>(null);
 
-  // FR-02: NEW requests ordered oldest-first
   const requestsQuery = useRequests({ status: ['NEW'], sort: 'oldest' });
   const items = requestsQuery.data ?? [];
 
   return (
-    <PageTransition className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <PageTransition className="space-y-5">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              {tr.service.newRequestsTitle}
-            </h1>
-            {!requestsQuery.isLoading && (
-              <Badge variant="default" className="tabular-nums">
-                {tr.common.requestCount(items.length)}
-              </Badge>
-            )}
-          </div>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+            {tr.service.newRequestsTitle}
+          </h1>
+          <p className="mt-0.5 text-sm text-muted-foreground">
             {tr.service.newRequestsSubtitle}
           </p>
         </div>
+        {!requestsQuery.isLoading && (
+          <span className="rounded-[4px] border border-border bg-card px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums">
+            {tr.common.requestCount(items.length)}
+          </span>
+        )}
       </div>
 
       {requestsQuery.isLoading ? (
-        <LoadingListRows count={3} />
+        <div className="space-y-2 rounded-[5px] border border-border bg-card p-4" aria-busy="true">
+          <Skeleton className="h-8 w-full rounded-[3px]" />
+          <Skeleton className="h-10 w-full rounded-[3px]" />
+        </div>
       ) : requestsQuery.isError ? (
         <ErrorState
           message={requestsQuery.error.message}
@@ -47,33 +45,25 @@ export function NewRequestsQueuePage() {
         />
       ) : items.length === 0 ? (
         <EmptyState
-          icon={<Inbox className="h-6 w-6" aria-hidden="true" />}
           title={tr.service.emptyNewRequestsTitle}
           description={tr.service.emptyNewRequestsDesc}
         />
       ) : (
-        <AnimatedList className="space-y-3">
-          {items.map((req) => (
-            <AnimatedListItem key={req.id} hoverLift>
-              <RequestSummaryCard
-                request={req}
-                showCustomer
-                showTechnician={false}
-                actionSlot={
-                  <Button
-                    type="button"
-                    variant="accent"
-                    size="sm"
-                    onClick={() => setTarget(req)}
-                  >
-                    <UserCheck className="h-4 w-4" aria-hidden="true" />
-                    <span>{tr.service.assignTechnicianBtn}</span>
-                  </Button>
-                }
-              />
-            </AnimatedListItem>
-          ))}
-        </AnimatedList>
+        <RequestsTable
+          items={items}
+          showCustomer
+          showTechnician={false}
+          showFault
+          renderAction={(req) => (
+            <Button
+              type="button"
+              size="sm"
+              onClick={() => setTarget(req)}
+            >
+              {tr.service.assignTechnicianBtn}
+            </Button>
+          )}
+        />
       )}
 
       <AssignTechnicianDialog

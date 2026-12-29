@@ -11,17 +11,17 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <Button
       type="button"
-      variant="ghost"
-      size="icon"
+      variant="outline"
+      size="sm"
       onClick={toggleTheme}
       aria-label={tr.common.toggleTheme}
       title={isDark ? tr.common.lightMode : tr.common.darkMode}
-      className={cn('rounded-xl', className)}
+      className={cn('h-8 w-8 p-0', className)}
     >
       {isDark ? (
-        <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
+        <Sun className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
       ) : (
-        <Moon className="h-4 w-4 text-slate-600" aria-hidden="true" />
+        <Moon className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
       )}
     </Button>
   );

@@ -1,7 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { CheckCircle2, Loader2, Play, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCompleteRepairMutation, useStartRepairMutation } from '@/api/queries';
 import { Button } from '@/components/ui/button';
@@ -40,28 +39,19 @@ export function StartRepairCard({
   };
 
   return (
-    <Card className="border-teal-500/45 ring-1 ring-teal-500/15">
-      <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <Wrench className="h-4 w-4 text-teal-600 dark:text-teal-400" aria-hidden="true" />
-          <span>{tr.technician.startRepairTitle}</span>
-        </CardTitle>
-        <CardDescription>{tr.technician.startRepairDesc}</CardDescription>
+    <Card>
+      <CardHeader className="border-b border-border py-3.5">
+        <CardTitle className="text-sm font-semibold">{tr.technician.startRepairTitle}</CardTitle>
+        <CardDescription className="text-xs">{tr.technician.startRepairDesc}</CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="pt-4">
         <Button
           type="button"
-          variant="accent"
           className="w-full"
           onClick={() => void handleStart()}
           disabled={startMutation.isPending}
         >
-          {startMutation.isPending ? (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-          ) : (
-            <Play className="h-4 w-4" aria-hidden="true" />
-          )}
-          <span>{tr.technician.startRepairBtn}</span>
+          {startMutation.isPending ? tr.common.saving : tr.technician.startRepairBtn}
         </Button>
       </CardContent>
     </Card>
@@ -102,20 +92,17 @@ export function CompleteRepairForm({
   };
 
   return (
-    <Card className="border-sky-500/45 ring-1 ring-sky-500/15">
-      <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <CheckCircle2 className="h-4 w-4 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-          <span>{tr.technician.completeRepairTitle}</span>
-        </CardTitle>
-        <CardDescription>{tr.technician.completeRepairDesc}</CardDescription>
+    <Card>
+      <CardHeader className="border-b border-border py-3.5">
+        <CardTitle className="text-sm font-semibold">{tr.technician.completeRepairTitle}</CardTitle>
+        <CardDescription className="text-xs">{tr.technician.completeRepairDesc}</CardDescription>
       </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-          <div className="space-y-2">
+      <CardContent className="pt-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-3.5" noValidate>
+          <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <Label htmlFor="tech-work-performed">{tr.technician.workPerformedLabel}</Label>
-              <span className="text-xs tabular-nums text-muted-foreground">
+              <span className="font-mono text-xs tabular-nums text-muted-foreground">
                 {workValue.length} / 1000
               </span>
             </div>
@@ -128,7 +115,7 @@ export function CompleteRepairForm({
               {...register('workPerformed')}
             />
             {errors.workPerformed && (
-              <p className="text-xs font-medium text-rose-600 dark:text-rose-400" role="alert">
+              <p className="text-xs font-medium text-destructive" role="alert">
                 {errors.workPerformed.message}
               </p>
             )}
@@ -136,14 +123,10 @@ export function CompleteRepairForm({
 
           <Button
             type="submit"
-            variant="accent"
             className="w-full"
             disabled={completeMutation.isPending}
           >
-            {completeMutation.isPending && (
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            )}
-            <span>{tr.technician.completeRepairBtn}</span>
+            {completeMutation.isPending ? tr.common.saving : tr.technician.completeRepairBtn}
           </Button>
         </form>
       </CardContent>

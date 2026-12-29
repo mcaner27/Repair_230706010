@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calendar, CheckCircle2, Clock, FileText, Loader2, XCircle } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useDecideQuotationMutation } from '@/api/queries';
 import { DecisionBadge } from '@/components/common/DecisionBadge';
@@ -59,66 +59,57 @@ export function QuotationCard({
 
   return (
     <>
-      <Card
-        className={cn(
-          canDecide && quotation.decision === 'PENDING'
-            ? 'border-teal-500/50 ring-1 ring-teal-500/20'
-            : ''
-        )}
-      >
-        <CardHeader className="pb-4">
+      <Card>
+        <CardHeader className="border-b border-border py-3.5">
           <div className="flex items-center justify-between gap-2">
-            <CardTitle className="flex items-center gap-2 text-base">
-              <FileText className="h-4 w-4 text-teal-600 dark:text-teal-400" aria-hidden="true" />
-              <span>{tr.requestDetail.quotationTitle}</span>
+            <CardTitle className="text-sm font-semibold">
+              {tr.requestDetail.quotationTitle}
             </CardTitle>
             <DecisionBadge decision={quotation.decision} />
           </div>
         </CardHeader>
 
-        <CardContent className="space-y-4">
-          <dl className="space-y-2.5 text-sm">
+        <CardContent className="space-y-4 pt-4">
+          <dl className="space-y-2 text-sm">
             <div className="flex items-center justify-between">
               <dt className="text-muted-foreground">{tr.requestDetail.labourCost}</dt>
-              <dd className="font-medium tabular-nums">{formatCurrency(quotation.labourCost)}</dd>
+              <dd className="font-mono text-xs font-medium tabular-nums">
+                {formatCurrency(quotation.labourCost)}
+              </dd>
             </div>
             <div className="flex items-center justify-between">
               <dt className="text-muted-foreground">{tr.requestDetail.partsCost}</dt>
-              <dd className="font-medium tabular-nums">{formatCurrency(quotation.partsCost)}</dd>
+              <dd className="font-mono text-xs font-medium tabular-nums">
+                {formatCurrency(quotation.partsCost)}
+              </dd>
             </div>
 
             <Separator className="my-2" />
 
             <div className="flex items-center justify-between">
               <dt className="font-semibold text-foreground">{tr.requestDetail.totalAmount}</dt>
-              <dd className="text-lg font-bold text-primary tabular-nums dark:text-teal-300">
+              <dd className="font-mono text-base font-bold tabular-nums text-foreground">
                 {formatCurrency(quotation.totalAmount)}
               </dd>
             </div>
           </dl>
 
-          <div className="grid grid-cols-2 gap-3 rounded-xl bg-muted/60 p-3.5 text-xs">
-            <div className="space-y-1">
-              <span className="flex items-center gap-1 text-muted-foreground">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                {tr.requestDetail.estimatedDays}
-              </span>
-              <p className="font-semibold text-foreground tabular-nums">
+          <div className="grid grid-cols-2 divide-x divide-border rounded-[4px] border border-border bg-muted/40 text-xs">
+            <div className="p-2.5 space-y-0.5">
+              <span className="text-muted-foreground">{tr.requestDetail.estimatedDays}</span>
+              <p className="font-mono font-semibold tabular-nums text-foreground">
                 {quotation.estimatedDays} {tr.common.daysUnit}
               </p>
             </div>
-            <div className="space-y-1">
-              <span className="flex items-center gap-1 text-muted-foreground">
-                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                {tr.requestDetail.validUntil}
-              </span>
-              <p className="font-semibold text-foreground tabular-nums">
+            <div className="p-2.5 space-y-0.5">
+              <span className="text-muted-foreground">{tr.requestDetail.validUntil}</span>
+              <p className="font-mono font-semibold tabular-nums text-foreground">
                 {formatDate(quotation.validUntil)}
               </p>
             </div>
           </div>
 
-          <div className="space-y-1 text-xs text-muted-foreground tabular-nums">
+          <div className="space-y-0.5 font-mono text-[11px] tabular-nums text-muted-foreground">
             <p>
               {tr.requestDetail.quotationDate}: {formatDateTime(quotation.createdAt)}
             </p>
@@ -130,25 +121,22 @@ export function QuotationCard({
           </div>
 
           {canDecide && quotation.decision === 'PENDING' && (
-            <div className="grid gap-2.5 pt-2 sm:grid-cols-2">
+            <div className="grid gap-2 border-t border-border pt-3 sm:grid-cols-2">
               <Button
                 type="button"
-                variant="accent"
                 onClick={() => setConfirmMode('ACCEPTED')}
                 disabled={decideMutation.isPending}
               >
-                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                <span>{tr.requestDetail.acceptQuotationBtn}</span>
+                {tr.requestDetail.acceptQuotationBtn}
               </Button>
               <Button
                 type="button"
                 variant="outline"
-                className="border-rose-300 text-rose-700 hover:bg-rose-50 hover:text-rose-800 dark:border-rose-900 dark:text-rose-300 dark:hover:bg-rose-950/60"
+                className="border-destructive/40 text-destructive hover:bg-destructive/10"
                 onClick={() => setConfirmMode('REJECTED')}
                 disabled={decideMutation.isPending}
               >
-                <XCircle className="h-4 w-4" aria-hidden="true" />
-                <span>{tr.requestDetail.rejectQuotationBtn}</span>
+                {tr.requestDetail.rejectQuotationBtn}
               </Button>
             </div>
           )}
@@ -190,7 +178,7 @@ export function QuotationCard({
               className={cn(
                 confirmMode === 'REJECTED'
                   ? buttonVariants({ variant: 'destructive' })
-                  : buttonVariants({ variant: 'accent' })
+                  : buttonVariants({ variant: 'default' })
               )}
             >
               {decideMutation.isPending && (

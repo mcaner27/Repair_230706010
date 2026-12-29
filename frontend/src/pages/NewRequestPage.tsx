@@ -335,24 +335,20 @@ export function NewRequestPage() {
             const isCompleted = idx < step;
             const isCurrent = idx === step;
             return (
-              <li key={label} className="space-y-1.5">
+                  <li key={label} className="space-y-1.5">
                 <div
                   className={cn(
-                    'h-1.5 rounded-full transition-colors duration-200',
-                    isCompleted || isCurrent
-                      ? 'bg-teal-600 dark:bg-teal-400'
-                      : 'bg-muted'
+                    'h-1 rounded-[2px] transition-colors duration-150',
+                    isCompleted || isCurrent ? 'bg-primary' : 'bg-muted'
                   )}
                 />
                 <div className="flex items-center gap-1.5 text-xs">
                   <span
                     className={cn(
-                      'flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold',
-                      isCompleted
-                        ? 'bg-teal-600 text-white dark:bg-teal-400 dark:text-slate-950'
-                        : isCurrent
-                          ? 'bg-primary text-primary-foreground'
-                          : 'bg-muted text-muted-foreground'
+                      'flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] font-mono text-[11px] font-semibold',
+                      isCompleted || isCurrent
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-muted text-muted-foreground'
                     )}
                   >
                     {isCompleted ? <Check className="h-3 w-3" aria-hidden="true" /> : idx + 1}
@@ -433,21 +429,21 @@ export function NewRequestPage() {
                                 clearErrors('deviceType');
                               }}
                               className={cn(
-                                'flex flex-col items-center justify-center gap-2.5 rounded-2xl border p-4 text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                                'flex flex-col items-center justify-center gap-2 rounded-[5px] border p-3.5 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                                 isSelected
-                                  ? 'border-teal-600 bg-teal-500/10 text-teal-800 ring-2 ring-teal-500/20 dark:border-teal-400 dark:text-teal-200'
-                                  : 'border-border bg-background text-foreground hover:border-slate-300 hover:bg-muted/50 dark:hover:border-slate-700'
+                                  ? 'border-primary bg-primary/[0.07] text-foreground ring-1 ring-primary'
+                                  : 'border-border bg-background text-foreground hover:bg-muted/50'
                               )}
                             >
                               <span
                                 className={cn(
-                                  'flex h-11 w-11 items-center justify-center rounded-xl',
+                                  'flex h-9 w-9 items-center justify-center rounded-[4px]',
                                   isSelected
-                                    ? 'bg-teal-600 text-white dark:bg-teal-400 dark:text-slate-950'
+                                    ? 'bg-primary text-primary-foreground'
                                     : 'bg-muted text-muted-foreground'
                                 )}
                               >
-                                <DeviceTypeIcon type={type} className="h-5 w-5" />
+                                <DeviceTypeIcon type={type} className="h-4 w-4" />
                               </span>
                               <span className="text-xs font-semibold leading-tight">
                                 {tr.deviceTypes[type]}
@@ -487,14 +483,14 @@ export function NewRequestPage() {
                                   clearErrors('savedDeviceId');
                                 }}
                                 className={cn(
-                                  'flex items-start gap-3 rounded-2xl border p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                                  'flex items-start gap-3 rounded-[5px] border p-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                                   isSelected
-                                    ? 'border-teal-600 bg-teal-500/10 ring-2 ring-teal-500/20 dark:border-teal-400'
+                                    ? 'border-primary bg-primary/[0.07] ring-1 ring-primary'
                                     : 'border-border bg-background hover:bg-muted/50'
                                 )}
                               >
-                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-teal-600 dark:text-teal-400">
-                                  <DeviceTypeIcon type={device.deviceType} className="h-5 w-5" />
+                                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] bg-muted text-foreground">
+                                  <DeviceTypeIcon type={device.deviceType} className="h-4 w-4" />
                                 </span>
                                 <div className="min-w-0">
                                   <p className="truncate text-sm font-semibold text-foreground">

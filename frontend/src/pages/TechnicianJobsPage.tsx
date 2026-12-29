@@ -1,17 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Search, Sparkles, Wrench } from 'lucide-react';
 import { useRequests } from '@/api/queries';
-import { AnimatedList, AnimatedListItem, HoverLiftCard } from '@/components/common/AnimatedList';
 import { PageTransition } from '@/components/common/PageTransition';
-import { EmptyState, ErrorState, LoadingListRows } from '@/components/common/StateBlocks';
-import { RequestSummaryCard } from '@/components/requests/RequestSummaryCard';
-import { Badge } from '@/components/ui/badge';
+import { EmptyState, ErrorState } from '@/components/common/StateBlocks';
+import { RequestsTable } from '@/components/requests/RequestsTable';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Skeleton } from '@/components/ui/skeleton';
 import { tr } from '@/i18n/tr';
+import { cn } from '@/lib/utils';
 import type { RequestStatus } from '@/types/api';
 
 const ACTIONABLE_STATUSES = new Set<RequestStatus>([
@@ -21,7 +18,7 @@ const ACTIONABLE_STATUSES = new Set<RequestStatus>([
   'IN_REPAIR',
 ]);
 
-type JobTab = 'actionable' | 'all' | 'waiting' | 'finished';
+type JobTab = 'all' | 'actionable' | 'waiting' | 'finished';
 
 export function TechnicianJobsPage() {
   const [tab, setTab] = useState<JobTab>('all');
@@ -58,87 +55,83 @@ export function TechnicianJobsPage() {
     });
   }, [items, tab, search]);
 
+  const tabs: Array<{ key: JobTab; label: string }> = [
+    { key: 'all', label: tr.technician.tabAll(counts.total) },
+    { key: 'actionable', label: tr.technician.tabActionable(counts.actionable) },
+    { key: 'waiting', label: tr.technician.tabWaiting(counts.waiting) },
+    { key: 'finished', label: tr.technician.tabFinished(counts.finished) },
+  ];
+
   return (
-    <PageTransition className="space-y-6">
+    <PageTransition className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+        <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
           {tr.technician.jobsTitle}
         </h1>
-        <p className="mt-1 text-sm text-muted-foreground">{tr.technician.jobsSubtitle}</p>
+        <p className="mt-0.5 text-sm text-muted-foreground">{tr.technician.jobsSubtitle}</p>
       </div>
 
-      {/* Quick technician workload strip */}
-      <div className="grid gap-4 sm:grid-cols-3">
-        <HoverLiftCard>
-          <Card>
-            <CardContent className="p-5">
-              <p className="text-xs font-medium text-muted-foreground">
-                {tr.technician.statActionable}
-              </p>
-              <p className="mt-1.5 text-2xl font-bold tabular-nums text-teal-600 dark:text-teal-400">
-                {counts.actionable}
-              </p>
-            </CardContent>
-          </Card>
-        </HoverLiftCard>
-        <HoverLiftCard>
-          <Card>
-            <CardContent className="p-5">
-              <p className="text-xs font-medium text-muted-foreground">
-                {tr.technician.statWaiting}
-              </p>
-              <p className="mt-1.5 text-2xl font-bold tabular-nums text-foreground">
-                {counts.waiting}
-              </p>
-            </CardContent>
-          </Card>
-        </HoverLiftCard>
-        <HoverLiftCard>
-          <Card>
-            <CardContent className="p-5">
-              <p className="text-xs font-medium text-muted-foreground">
-                {tr.technician.statFinished}
-              </p>
-              <p className="mt-1.5 text-2xl font-bold tabular-nums text-muted-foreground">
-                {counts.finished}
-              </p>
-            </CardContent>
-          </Card>
-        </HoverLiftCard>
-      </div>
-
-      {/* Filter tabs + search */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <Tabs value={tab} onValueChange={(v) => setTab(v as JobTab)}>
-          <TabsList className="flex-wrap h-auto">
-            <TabsTrigger value="all">{tr.technician.tabAll(counts.total)}</TabsTrigger>
-            <TabsTrigger value="actionable">
-              {tr.technician.tabActionable(counts.actionable)}
-            </TabsTrigger>
-            <TabsTrigger value="waiting">{tr.technician.tabWaiting(counts.waiting)}</TabsTrigger>
-            <TabsTrigger value="finished">
-              {tr.technician.tabFinished(counts.finished)}
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-
-        <div className="relative w-full lg:w-72">
-          <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-            aria-hidden="true"
-          />
-          <Input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={tr.common.searchPlaceholder}
-            aria-label={tr.common.searchPlaceholder}
-            className="pl-10"
-          />
+      {/* Single ruled 3-column summary bar */}
+      <div className="grid divide-y divide-border rounded-[5px] border border-border bg-card sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="px-4 py-3.5">
+          <p className="text-xs text-muted-foreground">{tr.technician.statActionable}</p>
+          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-foreground">
+            {counts.actionable}
+          </p>
+        </div>
+        <div className="px-4 py-3.5">
+          <p className="text-xs text-muted-foreground">{tr.technician.statWaiting}</p>
+          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-foreground">
+            {counts.waiting}
+          </p>
+        </div>
+        <div className="px-4 py-3.5">
+          <p className="text-xs text-muted-foreground">{tr.technician.statFinished}</p>
+          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-muted-foreground">
+            {counts.finished}
+          </p>
         </div>
       </div>
 
+      {/* Filter bar */}
+      <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={tr.technician.jobsTitle}>
+          {tabs.map((t) => {
+            const active = tab === t.key;
+            return (
+              <button
+                key={t.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setTab(t.key)}
+                className={cn(
+                  'rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-colors',
+                  active
+                    ? 'border-primary bg-primary text-primary-foreground'
+                    : 'border-border bg-card text-foreground hover:bg-muted'
+                )}
+              >
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <Input
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder={tr.common.searchPlaceholder}
+          aria-label={tr.common.searchPlaceholder}
+          className="h-9 lg:w-72"
+        />
+      </div>
+
       {requestsQuery.isLoading ? (
-        <LoadingListRows count={4} />
+        <div className="space-y-2 rounded-[5px] border border-border bg-card p-4" aria-busy="true">
+          <Skeleton className="h-8 w-full rounded-[3px]" />
+          <Skeleton className="h-10 w-full rounded-[3px]" />
+        </div>
       ) : requestsQuery.isError ? (
         <ErrorState
           message={requestsQuery.error.message}
@@ -146,7 +139,6 @@ export function TechnicianJobsPage() {
         />
       ) : filtered.length === 0 ? (
         <EmptyState
-          icon={<Wrench className="h-6 w-6" aria-hidden="true" />}
           title={tr.technician.emptyJobsTitle}
           description={
             tab !== 'all' || search.trim()
@@ -158,6 +150,7 @@ export function TechnicianJobsPage() {
               <Button
                 type="button"
                 variant="outline"
+                size="sm"
                 onClick={() => {
                   setTab('all');
                   setSearch('');
@@ -169,38 +162,19 @@ export function TechnicianJobsPage() {
           }
         />
       ) : (
-        <AnimatedList className="space-y-3">
-          {filtered.map((req) => {
+        <RequestsTable
+          items={filtered}
+          showCustomer
+          showTechnician={false}
+          renderAction={(req) => {
             const nextActionText = tr.technician.nextActionBadge[req.status];
-            return (
-              <AnimatedListItem key={req.id} hoverLift>
-                <RequestSummaryCard
-                  request={req}
-                  showCustomer
-                  showTechnician={false}
-                  highlightBadge={
-                    nextActionText ? (
-                      <Badge variant="accent">
-                        <Sparkles className="h-3 w-3" aria-hidden="true" />
-                        <span>{nextActionText}</span>
-                      </Badge>
-                    ) : undefined
-                  }
-                  actionSlot={
-                    nextActionText ? (
-                      <Button asChild variant="accent" size="sm">
-                        <Link to={`/requests/${req.id}`}>
-                          <span>{nextActionText}</span>
-                          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                        </Link>
-                      </Button>
-                    ) : undefined
-                  }
-                />
-              </AnimatedListItem>
-            );
-          })}
-        </AnimatedList>
+            return nextActionText ? (
+              <Button asChild size="sm">
+                <Link to={`/requests/${req.id}`}>{nextActionText}</Link>
+              </Button>
+            ) : null;
+          }}
+        />
       )}
     </PageTransition>
   );

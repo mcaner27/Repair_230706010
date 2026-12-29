@@ -1,23 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import {
-  ArrowLeft,
-  Calendar,
-  Mail,
-  PackageCheck,
-  Phone,
-  Stethoscope,
-  User as UserIcon,
-  UserCheck,
-  Wrench,
-} from 'lucide-react';
 import { useRequestDetail } from '@/api/queries';
-import { DeviceTypeIcon } from '@/components/common/DeviceTypeIcon';
 import { PageTransition } from '@/components/common/PageTransition';
 import { RequestTimeline } from '@/components/common/RequestTimeline';
 import { ErrorState } from '@/components/common/StateBlocks';
 import { StatusBadge } from '@/components/common/StatusBadge';
-import { SuccessCheck } from '@/components/common/SuccessCheck';
 import { QuotationCard } from '@/components/requests/QuotationCard';
 import { AssignTechnicianDialog } from '@/components/service/AssignTechnicianDialog';
 import { DeliveryDialog } from '@/components/service/DeliveryDialog';
@@ -40,34 +27,22 @@ export function RequestDetailPage() {
   const requestId = Number(id);
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [recentSuccess, setRecentSuccess] = useState(false);
   const [assignOpen, setAssignOpen] = useState(false);
   const [deliverOpen, setDeliverOpen] = useState(false);
 
   const detailQuery = useRequestDetail(requestId);
 
-  const triggerSuccessPulse = () => {
-    setRecentSuccess(true);
-    window.setTimeout(() => setRecentSuccess(false), 2600);
-  };
-
   if (detailQuery.isLoading) {
     return (
-      <PageTransition className="space-y-6">
-        <Skeleton className="h-9 w-36" />
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-8">
-            <Card className="p-6 space-y-4">
-              <Skeleton className="h-7 w-48" />
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-48 w-full" />
-            </Card>
+      <PageTransition className="space-y-5">
+        <Skeleton className="h-8 w-36 rounded-[4px]" />
+        <div className="grid gap-5 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-8">
+            <Skeleton className="h-44 w-full rounded-[5px]" />
+            <Skeleton className="h-56 w-full rounded-[5px]" />
           </div>
-          <div className="space-y-6 lg:col-span-4">
-            <Card className="p-6 space-y-4">
-              <Skeleton className="h-6 w-36" />
-              <Skeleton className="h-24 w-full" />
-            </Card>
+          <div className="space-y-5 lg:col-span-4">
+            <Skeleton className="h-44 w-full rounded-[5px]" />
           </div>
         </div>
       </PageTransition>
@@ -77,9 +52,8 @@ export function RequestDetailPage() {
   if (detailQuery.isError || !detailQuery.data) {
     return (
       <PageTransition className="mx-auto max-w-xl py-10 space-y-4">
-        <Button type="button" variant="ghost" size="sm" onClick={() => navigate(-1)}>
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>{tr.requestDetail.backToList}</span>
+        <Button type="button" variant="outline" size="sm" onClick={() => navigate(-1)}>
+          ← {tr.requestDetail.backToList}
         </Button>
         <ErrorState
           title={tr.requestDetail.notFoundTitle}
@@ -105,59 +79,46 @@ export function RequestDetailPage() {
     user?.role === 'TECHNICIAN' && detail.technician?.id === user.id;
 
   return (
-    <PageTransition className="space-y-6">
-      {/* Top breadcrumb & summary bar */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-2">
-          <Button
-            asChild
-            variant="ghost"
-            size="sm"
-            className="-ml-2 text-muted-foreground"
+    <PageTransition className="space-y-5">
+      {/* Header */}
+      <div className="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1.5">
+          <Link
+            to={user ? getHomePathForRole(user.role) : '/'}
+            className="inline-block text-xs font-medium text-muted-foreground hover:text-foreground"
           >
-            <Link to={user ? getHomePathForRole(user.role) : '/'}>
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>{tr.requestDetail.backToList}</span>
-            </Link>
-          </Button>
+            ← {tr.requestDetail.backToList}
+          </Link>
 
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight text-foreground tabular-nums sm:text-3xl">
+            <h1 className="font-mono text-2xl font-bold tracking-tight tabular-nums text-foreground">
               {detail.requestNo}
             </h1>
-            <StatusBadge status={detail.status} label={detail.statusLabel} size="lg" />
-            {recentSuccess && <SuccessCheck size="sm" />}
+            <StatusBadge status={detail.status} label={detail.statusLabel} size="md" />
           </div>
 
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             {tr.statusDescriptions[detail.status]}
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-2 self-start rounded-xl border border-border bg-card px-3.5 py-2 text-xs text-muted-foreground tabular-nums">
-          <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>
-            {tr.common.createdAt}: {formatDateTime(detail.createdAt)}
-          </span>
+        <div className="font-mono text-xs tabular-nums text-muted-foreground">
+          {tr.common.createdAt}: {formatDateTime(detail.createdAt)}
         </div>
       </div>
 
       {/* Main 2-column grid */}
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid gap-5 lg:grid-cols-12">
         {/* Left column */}
-        <div className="space-y-6 lg:col-span-8">
+        <div className="space-y-5 lg:col-span-8">
           {/* Device & Fault info */}
           <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center gap-2">
-                <DeviceTypeIcon
-                  type={detail.device.deviceType}
-                  className="h-4 w-4 text-teal-600 dark:text-teal-400"
-                />
-                <span>{tr.requestDetail.deviceInfoTitle}</span>
+            <CardHeader className="border-b border-border py-3.5">
+              <CardTitle className="text-sm font-semibold">
+                {tr.requestDetail.deviceInfoTitle}
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 pt-4">
               <dl className="grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
                 <div>
                   <dt className="text-xs text-muted-foreground">
@@ -193,28 +154,26 @@ export function RequestDetailPage() {
                 <p className="text-xs font-medium text-muted-foreground">
                   {tr.requestDetail.faultTitle}
                 </p>
-                <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-foreground">
+                <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-foreground">
                   {detail.faultDescription}
                 </p>
               </div>
             </CardContent>
           </Card>
 
-          {/* Diagnosis / Repair / Delivery records when available */}
           {detail.diagnosis && (
             <Card>
-              <CardHeader className="pb-3">
-                <CardTitle className="flex items-center gap-2">
-                  <Stethoscope className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
-                  <span>{tr.requestDetail.diagnosisTitle}</span>
+              <CardHeader className="border-b border-border py-3.5">
+                <CardTitle className="text-sm font-semibold">
+                  {tr.requestDetail.diagnosisTitle}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-2">
+              <CardContent className="space-y-2 pt-4">
                 <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground">
                   {detail.diagnosis}
                 </p>
                 {detail.examinedAt && (
-                  <p className="text-xs text-muted-foreground tabular-nums">
+                  <p className="font-mono text-xs tabular-nums text-muted-foreground">
                     {tr.requestDetail.examinedAt}: {formatDateTime(detail.examinedAt)}
                   </p>
                 )}
@@ -224,19 +183,18 @@ export function RequestDetailPage() {
 
           {detail.repair && (
             <Card>
-              <CardHeader className="pb-3">
-                <CardTitle className="flex items-center gap-2">
-                  <Wrench className="h-4 w-4 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-                  <span>{tr.requestDetail.repairTitle}</span>
+              <CardHeader className="border-b border-border py-3.5">
+                <CardTitle className="text-sm font-semibold">
+                  {tr.requestDetail.repairTitle}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3 text-sm">
+              <CardContent className="space-y-3 pt-4 text-sm">
                 <dl className="grid gap-3 sm:grid-cols-2">
                   <div>
                     <dt className="text-xs text-muted-foreground">
                       {tr.requestDetail.repairStartedAt}
                     </dt>
-                    <dd className="mt-0.5 font-medium tabular-nums">
+                    <dd className="mt-0.5 font-mono text-xs font-medium tabular-nums">
                       {formatDateTime(detail.repair.startedAt)}
                     </dd>
                   </div>
@@ -244,7 +202,7 @@ export function RequestDetailPage() {
                     <dt className="text-xs text-muted-foreground">
                       {tr.requestDetail.repairCompletedAt}
                     </dt>
-                    <dd className="mt-0.5 font-medium tabular-nums">
+                    <dd className="mt-0.5 font-mono text-xs font-medium tabular-nums">
                       {detail.repair.completedAt
                         ? formatDateTime(detail.repair.completedAt)
                         : tr.requestDetail.repairInProgress}
@@ -269,14 +227,13 @@ export function RequestDetailPage() {
           )}
 
           {detail.delivery && (
-            <Card className="border-green-500/30">
-              <CardHeader className="pb-3">
-                <CardTitle className="flex items-center gap-2">
-                  <PackageCheck className="h-4 w-4 text-green-600 dark:text-green-400" aria-hidden="true" />
-                  <span>{tr.requestDetail.deliveryTitle}</span>
+            <Card>
+              <CardHeader className="border-b border-border py-3.5">
+                <CardTitle className="text-sm font-semibold">
+                  {tr.requestDetail.deliveryTitle}
                 </CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="pt-4">
                 <dl className="grid gap-4 text-sm sm:grid-cols-3">
                   <div>
                     <dt className="text-xs text-muted-foreground">
@@ -298,7 +255,7 @@ export function RequestDetailPage() {
                     <dt className="text-xs text-muted-foreground">
                       {tr.requestDetail.deliveredAt}
                     </dt>
-                    <dd className="mt-0.5 font-medium tabular-nums text-foreground">
+                    <dd className="mt-0.5 font-mono text-xs font-medium tabular-nums text-foreground">
                       {formatDateTime(detail.delivery.deliveredAt)}
                     </dd>
                   </div>
@@ -307,55 +264,51 @@ export function RequestDetailPage() {
             </Card>
           )}
 
-          {/* Animated Timeline */}
-          <Card>
-            <CardHeader>
-              <CardTitle>{tr.requestDetail.timelineTitle}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <RequestTimeline steps={detail.timeline} />
-            </CardContent>
-          </Card>
+          {/* Timeline */}
+          <div className="space-y-2">
+            <h2 className="text-sm font-semibold text-foreground">
+              {tr.requestDetail.timelineTitle}
+            </h2>
+            <RequestTimeline steps={detail.timeline} />
+          </div>
         </div>
 
         {/* Right column */}
-        <div className="space-y-6 lg:col-span-4">
+        <div className="space-y-5 lg:col-span-4">
           {/* Service employee workflow actions */}
           {(canServiceAssign || canServiceDeliver) && (
-            <Card className="border-teal-500/45 ring-1 ring-teal-500/15">
-              <CardHeader className="pb-3">
-                <CardTitle className="text-base">{tr.requestDetail.workflowActionTitle}</CardTitle>
+            <Card>
+              <CardHeader className="border-b border-border py-3.5">
+                <CardTitle className="text-sm font-semibold">
+                  {tr.requestDetail.workflowActionTitle}
+                </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3">
+              <CardContent className="space-y-3 pt-4">
                 {canServiceAssign && (
                   <>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       {tr.requestDetail.serviceAssignHint}
                     </p>
                     <Button
                       type="button"
-                      variant="accent"
                       className="w-full"
                       onClick={() => setAssignOpen(true)}
                     >
-                      <UserCheck className="h-4 w-4" aria-hidden="true" />
-                      <span>{tr.service.assignTechnicianBtn}</span>
+                      {tr.service.assignTechnicianBtn}
                     </Button>
                   </>
                 )}
                 {canServiceDeliver && (
                   <>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       {tr.requestDetail.serviceDeliverHint}
                     </p>
                     <Button
                       type="button"
-                      variant="accent"
                       className="w-full"
                       onClick={() => setDeliverOpen(true)}
                     >
-                      <PackageCheck className="h-4 w-4" aria-hidden="true" />
-                      <span>{tr.service.deliverBtn}</span>
+                      {tr.service.deliverBtn}
                     </Button>
                   </>
                 )}
@@ -363,36 +316,37 @@ export function RequestDetailPage() {
             </Card>
           )}
 
-          {/* Technician workflow forms (FR-03, FR-04, FR-06) */}
+          {/* Technician workflow forms */}
           {isAssignedTechnician && detail.status === 'ASSIGNED' && (
-            <ExaminationForm requestId={detail.id} onSuccess={triggerSuccessPulse} />
+            <ExaminationForm requestId={detail.id} />
           )}
           {isAssignedTechnician && detail.status === 'UNDER_INSPECTION' && (
-            <QuotationForm requestId={detail.id} onSuccess={triggerSuccessPulse} />
+            <QuotationForm requestId={detail.id} />
           )}
           {isAssignedTechnician && detail.status === 'APPROVED' && (
-            <StartRepairCard requestId={detail.id} onSuccess={triggerSuccessPulse} />
+            <StartRepairCard requestId={detail.id} />
           )}
           {isAssignedTechnician && detail.status === 'IN_REPAIR' && (
-            <CompleteRepairForm requestId={detail.id} onSuccess={triggerSuccessPulse} />
+            <CompleteRepairForm requestId={detail.id} />
           )}
 
-          {/* Quotation card (with Accept / Reject confirmation dialog for owner customer) */}
+          {/* Quotation card */}
           {detail.quotation && (
             <QuotationCard
               requestId={detail.id}
               quotation={detail.quotation}
               canDecide={canCustomerDecide}
-              onDecided={triggerSuccessPulse}
             />
           )}
 
-          {/* Assignment & Technician info */}
+          {/* Assignment info */}
           <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base">{tr.requestDetail.assignmentInfoTitle}</CardTitle>
+            <CardHeader className="border-b border-border py-3.5">
+              <CardTitle className="text-sm font-semibold">
+                {tr.requestDetail.assignmentInfoTitle}
+              </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3 text-sm">
+            <CardContent className="space-y-2.5 pt-4 text-xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-muted-foreground">{tr.requestDetail.assignedTechnician}</span>
                 <span className="font-medium text-foreground">
@@ -408,7 +362,7 @@ export function RequestDetailPage() {
               {detail.assignedAt && (
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-muted-foreground">{tr.requestDetail.assignedAt}</span>
-                  <span className="tabular-nums text-foreground">
+                  <span className="font-mono tabular-nums text-foreground">
                     {formatDateTime(detail.assignedAt)}
                   </span>
                 </div>
@@ -418,34 +372,31 @@ export function RequestDetailPage() {
 
           {/* Customer contact card */}
           <Card>
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <UserIcon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-                <span>{tr.requestDetail.customerInfoTitle}</span>
+            <CardHeader className="border-b border-border py-3.5">
+              <CardTitle className="text-sm font-semibold">
+                {tr.requestDetail.customerInfoTitle}
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2.5 text-sm">
-              <p className="font-semibold text-foreground">{detail.customer.fullName}</p>
-              <p className="flex items-center gap-2 text-muted-foreground tabular-nums">
-                <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>{formatPhone(detail.customer.phone)}</span>
+            <CardContent className="space-y-1.5 pt-4 text-xs">
+              <p className="text-sm font-semibold text-foreground">{detail.customer.fullName}</p>
+              <p className="font-mono tabular-nums text-muted-foreground">
+                {formatPhone(detail.customer.phone)}
               </p>
               {detail.customer.email && (
-                <p className="flex items-center gap-2 text-muted-foreground">
-                  <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{detail.customer.email}</span>
+                <p className="truncate font-mono text-muted-foreground">
+                  {detail.customer.email}
                 </p>
               )}
             </CardContent>
           </Card>
         </div>
       </div>
+
       <AssignTechnicianDialog
         open={assignOpen}
         onOpenChange={setAssignOpen}
         requestId={detail.id}
         requestNo={detail.requestNo}
-        onAssigned={triggerSuccessPulse}
       />
 
       <DeliveryDialog
@@ -454,7 +405,6 @@ export function RequestDetailPage() {
         requestId={detail.id}
         requestNo={detail.requestNo}
         customerName={detail.customer.fullName}
-        onDelivered={triggerSuccessPulse}
       />
     </PageTransition>
   );

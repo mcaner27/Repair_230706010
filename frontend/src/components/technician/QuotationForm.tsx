@@ -1,7 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Calculator, FileText, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useCreateQuotationMutation } from '@/api/queries';
 import { Button } from '@/components/ui/button';
@@ -114,19 +113,16 @@ export function QuotationForm({
   const pending = mutation.isPending || isSubmitting;
 
   return (
-    <Card className="border-orange-500/40 ring-1 ring-orange-500/15">
-      <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <FileText className="h-4 w-4 text-orange-600 dark:text-orange-400" aria-hidden="true" />
-          <span>{tr.technician.quotationTitle}</span>
-        </CardTitle>
-        <CardDescription>{tr.technician.quotationDesc}</CardDescription>
+    <Card>
+      <CardHeader className="border-b border-border py-3.5">
+        <CardTitle className="text-sm font-semibold">{tr.technician.quotationTitle}</CardTitle>
+        <CardDescription className="text-xs">{tr.technician.quotationDesc}</CardDescription>
       </CardHeader>
 
-      <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
+      <CardContent className="pt-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-3.5" noValidate>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
               <Label htmlFor="quote-labour">{tr.technician.labourCostLabel}</Label>
               <Input
                 id="quote-labour"
@@ -134,17 +130,18 @@ export function QuotationForm({
                 min={0}
                 step="0.01"
                 inputMode="decimal"
+                className="font-mono"
                 aria-invalid={Boolean(errors.labourCost)}
                 {...register('labourCost')}
               />
               {errors.labourCost && (
-                <p className="text-xs font-medium text-rose-600 dark:text-rose-400" role="alert">
+                <p className="text-xs font-medium text-destructive" role="alert">
                   {errors.labourCost.message}
                 </p>
               )}
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <Label htmlFor="quote-parts">{tr.technician.partsCostLabel}</Label>
               <Input
                 id="quote-parts"
@@ -152,11 +149,12 @@ export function QuotationForm({
                 min={0}
                 step="0.01"
                 inputMode="decimal"
+                className="font-mono"
                 aria-invalid={Boolean(errors.partsCost)}
                 {...register('partsCost')}
               />
               {errors.partsCost && (
-                <p className="text-xs font-medium text-rose-600 dark:text-rose-400" role="alert">
+                <p className="text-xs font-medium text-destructive" role="alert">
                   {errors.partsCost.message}
                 </p>
               )}
@@ -164,21 +162,20 @@ export function QuotationForm({
           </div>
 
           {/* Live Total Calculation Box */}
-          <div className="flex items-center justify-between rounded-xl border border-teal-500/30 bg-teal-500/8 px-4 py-3">
-            <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-              <Calculator className="h-4 w-4 text-teal-600 dark:text-teal-400" aria-hidden="true" />
-              <span>{tr.technician.totalAmountLabel}</span>
-            </div>
+          <div className="flex items-center justify-between rounded-[4px] border border-border bg-muted/50 px-3.5 py-2.5">
+            <span className="text-xs font-medium text-foreground">
+              {tr.technician.totalAmountLabel}
+            </span>
             <span
               data-testid="quotation-live-total"
-              className="text-lg font-bold tabular-nums text-primary dark:text-teal-300"
+              className="font-mono text-base font-bold tabular-nums text-foreground"
             >
               {formatCurrency(liveTotal)}
             </span>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
               <Label htmlFor="quote-days">{tr.technician.estimatedDaysLabel}</Label>
               <Input
                 id="quote-days"
@@ -186,36 +183,37 @@ export function QuotationForm({
                 min={1}
                 step={1}
                 inputMode="numeric"
+                className="font-mono"
                 aria-invalid={Boolean(errors.estimatedDays)}
                 {...register('estimatedDays')}
               />
               {errors.estimatedDays && (
-                <p className="text-xs font-medium text-rose-600 dark:text-rose-400" role="alert">
+                <p className="text-xs font-medium text-destructive" role="alert">
                   {errors.estimatedDays.message}
                 </p>
               )}
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <Label htmlFor="quote-valid-until">{tr.technician.validUntilLabel}</Label>
               <Input
                 id="quote-valid-until"
                 type="date"
                 min={todayIso}
+                className="font-mono text-xs"
                 aria-invalid={Boolean(errors.validUntil)}
                 {...register('validUntil')}
               />
               {errors.validUntil && (
-                <p className="text-xs font-medium text-rose-600 dark:text-rose-400" role="alert">
+                <p className="text-xs font-medium text-destructive" role="alert">
                   {errors.validUntil.message}
                 </p>
               )}
             </div>
           </div>
 
-          <Button type="submit" variant="accent" className="w-full" disabled={pending}>
-            {pending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-            <span>{tr.technician.quotationSubmitBtn}</span>
+          <Button type="submit" className="w-full" disabled={pending}>
+            {pending ? tr.common.saving : tr.technician.quotationSubmitBtn}
           </Button>
         </form>
       </CardContent>

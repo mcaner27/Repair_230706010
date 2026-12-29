@@ -206,7 +206,7 @@ Dokümanlar ve sunum Türkçedir. SQL kodu, tablo/sütun adları, durum değerle
 
 ## LLM kullanımı ve doğrulama
 
-Finalde backend, otomatik testler, statik inceleme ve belgeler Claude Code ile yazıldı. Arayüzün ilk sürümünü, panelleri ve Raporlar sayfasını Antigravity (Gemini) geliştirdi; ana sayfanın ve giriş sayfasının son tasarımını, renkleri ve arayüz düzeltmelerini Claude Code yaptı. Doğrulama: 79 backend testi gerçek SQL Server üzerinde, 22 arayüz testi ve 6 tarayıcı testi çalıştırıldı; her FR'nin kabul kriterleri ekranlarla karşılaştırıldı. Bu kontrollerin bulduğu dört kusur düzeltildi (REPAIR-85, REPAIR-86 ve [test_results.md](docs/testing/test_results.md) bölüm 6'daki iki kusur).
+Finalde backend, otomatik testler, statik inceleme ve belgeler Claude Code ile yazıldı. Arayüzün ilk sürümünü, panelleri ve Raporlar sayfasını Antigravity (Gemini) geliştirdi; ana sayfanın ve giriş sayfasının son tasarımını, renkleri ve arayüz düzeltmelerini Claude Code yaptı. Doğrulama: 80 backend testi gerçek SQL Server üzerinde, 22 arayüz testi ve 6 tarayıcı testi çalıştırıldı; her FR'nin kabul kriterleri ekranlarla karşılaştırıldı. Bu kontrollerin bulduğu dört kusur düzeltildi (REPAIR-85, REPAIR-86 ve [test_results.md](docs/testing/test_results.md) bölüm 6'daki iki kusur).
 
 Vizede:
 

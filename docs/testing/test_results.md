@@ -11,6 +11,8 @@ Test tasarımı ve beklenen sonuçlar: [test_cases.md](test_cases.md)
 | 1 | Yeni modülden önce | `f90a5be` | 64 | 64 | 0 | 0 | [01_baseline_before_module.txt](results/01_baseline_before_module.txt) |
 | 2 | Yeni modülden sonra (regresyon + modül) | `265d5da` | 75 | 75 | 0 | 0 | [02_regression_after_module.txt](results/02_regression_after_module.txt) |
 | 3 | Statik incelemedeki düzeltmeden sonra | `c125dd5` | 79 | 79 | 0 | 0 | [03_after_static_review.txt](results/03_after_static_review.txt) |
+| 4 | Gereksinim kontrolünden sonra: ilk deneme 78/79, düzeltmeden sonra | `21b7fe5` | 79 | 79 | 0 | 0 | [04_after_requirement_check.txt](results/04_after_requirement_check.txt) |
+| 5 | Son sürüm | `c7f0623` | 80 | 80 | 0 | 0 | [05_final_run.txt](results/05_final_run.txt) |
 
 Komut: `backend` klasöründe `./mvnw test`. Ortam: Java 21, Spring Boot 3.5.16, SQL Server 2025 (`localhost`). Üçüncü çalıştırmada birim (37) ve entegrasyon (42) testleri iki ayrı komutla aynı anda çalıştırıldı.
 Çalıştırmadan önce ve sonra örnek veri sayıldı: 8 müşteri, 12 cihaz, 12 talep; değişmedi.
@@ -154,7 +156,9 @@ Test kendi talebini ve cihazını sonunda siler; örnek veri 12 talep olarak kal
 | TC-33 | 1 kayıt (SR-00010), 0 kayıt, bitiş alanında hata | PASS | aynı dosya |
 | TC-34 | Hata ekranı ve ardından liste göründü | PASS | aynı dosya |
 
-TC-31 ve TC-33 ilk çalıştırmada testteki yanlış öğe seçimi yüzünden başarısız oldu. Uygulama değil, test düzeltildi. Son durum: arayüz 22/22, tarayıcı 6/6, backend 80/80 PASS (son eklenen kontrol: `APPLIANCE` cihaz türü 400 ile reddedilir).
+TC-31 ve TC-33 ilk çalıştırmada testteki yanlış öğe seçimi yüzünden başarısız oldu. Uygulama değil, test düzeltildi. Son durum: arayüz 22/22, tarayıcı 6/6, backend 80/80 PASS ([05_final_run.txt](results/05_final_run.txt); son eklenen kontrol: `APPLIANCE` cihaz türü 400 ile reddedilir).
+
+Ekran görüntüleri: [TC-14](results/TC-14_wrong_phone.jpg), [TC-17](results/TC-17_combined_filters.jpg), [TC-19](results/TC-19_no_match.jpg), [TC-20](results/TC-20_reversed_dates.jpg), TC-28 [teklif](results/TC-28_quotation_sent.jpg) ve [teslim](results/TC-28_delivered.jpg).
 
 ### Bulunan iki kusur
 

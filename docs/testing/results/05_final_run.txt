@@ -1,0 +1,29 @@
+Final run on commit c7f0623, 29.12.2026
+
+Backend (mvnw test)
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.09 s -- in Business rules BR-01..BR-07 against SQL Server
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.212 s -- in Filtered reporting module FR-09, FR-10 against SQL Server
+NFR-01 slowest of 5 runs: open-requests 284 ms, pending-quotations 155 ms
+NFR-01 slowest of 5 runs: report without filter 313 ms, with filters 156 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.69 s -- in NFR-01 response time with 10,000 requests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.082 s -- in Lists, tracking, dashboard and access control against SQL Server
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.801 s -- in Workflow FR-01..FR-07 against SQL Server
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.277 s -- in Tracking contact comparison
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.094 s -- in Status timeline
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.842 s -- in WorkflowService with mocked repositories
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in Database error translation
+[INFO] Tests run: 80, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+Frontend (vitest run)
+ Test Files  7 passed (7)
+      Tests  22 passed (22)
+
+Browser (playwright test)
+  ok 1 tests\main-flow.spec.js:9:1 › TC-28 FR-01..FR-07: a request goes from submission to delivery (11.0s)
+  ok 2 tests\requirements.spec.js:13:1 › TC-30 FR-02, FR-08: the screens list exactly what the API returns (913ms)
+  ok 3 tests\requirements.spec.js:54:1 › TC-31 FR-01, FR-05, FR-07, FR-09: required fields and roles are checked on the screens (2.2s)
+  ok 4 tests\requirements.spec.js:101:1 › TC-32 FR-05, BR-02: a rejected quotation closes the request for good (965ms)
+  ok 5 tests\requirements.spec.js:133:1 › TC-33 FR-09, FR-10: the report page combines the filters and counts the rows (802ms)
+  ok 6 tests\requirements.spec.js:159:1 › TC-34 T-20: a failed request shows an error and can be repeated (2.0s)
+  6 passed (19.8s)

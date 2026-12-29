@@ -47,7 +47,7 @@ Statik incelemeden sonra eklenen testler. "Önce" sütunu yeni testlerin düzelt
 
 | Test ID | Gerçek sonuç | Düzeltmeden önce | Düzeltmeden sonra | Kanıt (test) | Bulgu |
 |---|---|---|---|---|---|
-| TC-25 | Önce: `deviceType` iki kez verilince 200, ikinci değer yok sayıldı. Sonra: 400, `fields.deviceType` dolu | FAIL | PASS | `FilteredReportIntegrationTest.TC25` | SR-F03 |
+| TC-25 | Önce: `deviceType` iki kez verilince 200, ikinci değer yok sayıldı. Sonra: 400, `fields.deviceType` dolu | FAIL | PASS | `FilteredReportIntegrationTest.TC25` | SR-F03, REPAIR-86 |
 | TC-26 | Boş parametrelerle ve filtresiz istekte aynı `count` | PASS | PASS | `FilteredReportIntegrationTest.TC26` | SR-F05 |
 | TC-27 | 5 ölçümün en yavaşı. Önce: filtresiz 483 ms, filtreli 120 ms. Sonra: 797 ms, 203 ms (birim testleriyle aynı anda çalıştı) | PASS | PASS | `PerformanceIntegrationTest.TC27` | SR-F04 |
 

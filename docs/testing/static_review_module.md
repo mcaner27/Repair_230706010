@@ -33,6 +33,7 @@ Kontrol listesine dayalı teknik inceleme. Kod, gereksinim ve API kontratı çal
 
 ### SR-F03: İkinci cihaz türü yok sayılıyor
 
+- **Jira:** REPAIR-86
 - **Neden:** `deviceType` tek değer olarak tanımlıydı. Spring, aynı parametre iki kez gelince ilk değeri alıp diğerini atıyor.
 - **Etki:** `deviceType=PHONE&deviceType=LAPTOP` isteği yalnızca telefonları döndürüyor. Kullanıcı eksik listeyi ve yanlış kayıt sayısını doğru sanabilir.
 - **Düzeltme:** Parametre liste olarak okunuyor, birden fazla değer 400 `VALIDATION` alıyor (`c125dd5`). FR-09 AC3 ve kontrat 7.4 netleştirildi.

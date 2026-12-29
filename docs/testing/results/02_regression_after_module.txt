@@ -1,0 +1,97 @@
+Command: ./mvnw test
+Commit: 265d5da (after the new module)
+Date: 2026-12-29
+
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.65 s -- in Business rules BR-01..BR-07 against SQL Server
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.771 s -- in Filtered reporting module FR-09, FR-10 against SQL Server
+NFR-01 slowest of 5 runs: open-requests 389 ms, pending-quotations 223 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.382 s -- in NFR-01 response time with 10,000 requests
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.628 s -- in Lists, tracking, dashboard and access control against SQL Server
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.455 s -- in Workflow FR-01..FR-07 against SQL Server
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.518 s -- in Tracking contact comparison
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.213 s -- in Status timeline
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.400 s -- in WorkflowService with mocked repositories
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in Database error translation
+[INFO] Tests run: 75, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  41.498 s
+[INFO] Finished at: 2026-12-29T13:33:12+03:00
+
+Regression check: 64 of 64 baseline tests were run again with the same result.
+
+Test cases:
+PASS  NEW   FilteredReportIntegrationTest.TC17_FR09_FR10_allCriteriaAreAppliedTogether  0.365 s
+PASS  NEW   FilteredReportIntegrationTest.TC18_FR09_dateRangeBoundaries  0.178 s
+PASS  NEW   FilteredReportIntegrationTest.TC19_FR10_noMatchReturnsEmptyListAndZero  0.162 s
+PASS  NEW   FilteredReportIntegrationTest.TC20_FR09_invalidFilterIsRejected(String, String)[1]  0.120 s
+PASS  NEW   FilteredReportIntegrationTest.TC20_FR09_invalidFilterIsRejected(String, String)[2]  0.105 s
+PASS  NEW   FilteredReportIntegrationTest.TC20_FR09_invalidFilterIsRejected(String, String)[3]  0.098 s
+PASS  NEW   FilteredReportIntegrationTest.TC20_FR09_invalidFilterIsRejected(String, String)[4]  0.105 s
+PASS  NEW   FilteredReportIntegrationTest.TC20_FR09_invalidFilterIsRejected(String, String)[5]  0.111 s
+PASS  NEW   FilteredReportIntegrationTest.TC20_FR09_lastSupportedDateIsAccepted  0.139 s
+PASS  NEW   FilteredReportIntegrationTest.TC21_FR10_reportFollowsStatusChange  0.166 s
+PASS  NEW   FilteredReportIntegrationTest.TC22_FR09_reportIsForStaffOnly  0.151 s
+PASS  REGR  WorkflowIntegrationTest.FR01_duplicateSerialNumberIsRejected  0.362 s
+PASS  REGR  WorkflowIntegrationTest.FR02_assignedRequestCannotBeReassigned  0.306 s
+PASS  REGR  WorkflowIntegrationTest.FR02_reviewListShowsOnlyNewRequestsOldestFirst  0.165 s
+PASS  REGR  WorkflowIntegrationTest.FR03_otherTechnicianCannotRecordExamination  0.287 s
+PASS  REGR  WorkflowIntegrationTest.FR05_otherCustomerCannotDecide  0.446 s
+PASS  REGR  WorkflowIntegrationTest.FR06_otherTechnicianCannotCompleteRepair  0.538 s
+PASS  REGR  WorkflowIntegrationTest.TC01_FR01_newRequestIsStoredAsNew  0.167 s
+PASS  REGR  WorkflowIntegrationTest.TC02_FR01_blankFaultDescriptionIsRejected  0.340 s
+PASS  REGR  WorkflowIntegrationTest.TC03_FR01_faultDescriptionLengthBoundary  0.080 s
+PASS  REGR  WorkflowIntegrationTest.TC05_FR04_quotationBoundaries  0.415 s
+PASS  REGR  WorkflowIntegrationTest.TC12_FR01toFR07_completeWorkflowEndsDelivered  0.327 s
+PASS  REGR  BusinessRuleIntegrationTest.BR02_requestCannotBeClosedWithoutRejection  0.161 s
+PASS  REGR  BusinessRuleIntegrationTest.BR03_secondRepairIsRejected  1.306 s
+PASS  REGR  BusinessRuleIntegrationTest.BR04_otherTechnicianCannotQuoteOrRepair  0.321 s
+PASS  REGR  BusinessRuleIntegrationTest.TC04_BR04_serviceEmployeeCannotBeAssignedAsTechnician  0.158 s
+PASS  REGR  BusinessRuleIntegrationTest.TC06_BR01_repairCannotStartWithoutAcceptedQuotation  0.225 s
+PASS  REGR  BusinessRuleIntegrationTest.TC07_BR02_rejectedQuotationClosesRequestWithoutRepair  0.324 s
+PASS  REGR  BusinessRuleIntegrationTest.TC08_BR03_secondQuotationIsRejected  0.210 s
+PASS  REGR  BusinessRuleIntegrationTest.TC09_BR05_secondDecisionIsRejected  0.224 s
+PASS  REGR  BusinessRuleIntegrationTest.TC10_BR06_deviceCannotBeDeliveredBeforeRepairIsCompleted  0.263 s
+PASS  REGR  BusinessRuleIntegrationTest.TC11_BR07_statusCannotBeSkipped  0.165 s
+PASS  REGR  QueryIntegrationTest.DASH_newRequestIsCounted  0.322 s
+PASS  REGR  QueryIntegrationTest.LIST_scopeDependsOnRole  0.338 s
+PASS  REGR  QueryIntegrationTest.TC13_FR08_listsShowOnlyOpenRequestsAndPendingQuotations  0.539 s
+PASS  REGR  QueryIntegrationTest.TC14_TRACK_requestIsShownOnlyWithMatchingContact  0.240 s
+PASS  REGR  QueryIntegrationTest.TC15_AUTH_accessIsCheckedByIdentityOwnerAndRole  0.169 s
+PASS  REGR  PerformanceIntegrationTest.TC16_NFR01_FR08_listsAnswerWithinTwoSeconds  5.372 s
+PASS  REGR  WorkflowServiceTest.BR01_repairWithoutQuotationIsRejected  0.015 s
+PASS  REGR  WorkflowServiceTest.BR04_FR06_otherTechnicianCannotComplete  2.253 s
+PASS  REGR  WorkflowServiceTest.FR01_deviceIsRequiredExactlyOnce  0.013 s
+PASS  REGR  WorkflowServiceTest.FR01_foreignDeviceIsForbidden  0.007 s
+PASS  REGR  WorkflowServiceTest.FR02_assignmentCallsProcedureThenReloads  0.055 s
+PASS  REGR  WorkflowServiceTest.FR02_unknownRequestOrTechnicianIsNotFound  0.023 s
+PASS  REGR  WorkflowServiceTest.FR05_onlyOwnerCanDecide  0.014 s
+PASS  REGR  WorkflowServiceTest.FR06_repairMustBeStartedBeforeCompletion  0.008 s
+PASS  REGR  TimelineTest.BR02_rejectedRequestEndsWithClosed  0.203 s
+PASS  REGR  TimelineTest.BR07_newRequestShowsUpcomingSteps  0.006 s
+PASS  REGR  ContactMatcherTest.TRACK_contactFormats(String, boolean)[1]  0.006 s
+PASS  REGR  ContactMatcherTest.TRACK_contactFormats(String, boolean)[2]  0.005 s
+PASS  REGR  ContactMatcherTest.TRACK_contactFormats(String, boolean)[3]  0.006 s
+PASS  REGR  ContactMatcherTest.TRACK_contactFormats(String, boolean)[4]  0.003 s
+PASS  REGR  ContactMatcherTest.TRACK_contactFormats(String, boolean)[5]  0.003 s
+PASS  REGR  ContactMatcherTest.TRACK_contactFormats(String, boolean)[6]  0.002 s
+PASS  REGR  ContactMatcherTest.TRACK_contactFormats(String, boolean)[7]  0.004 s
+PASS  REGR  ContactMatcherTest.TRACK_contactFormats(String, boolean)[8]  0.004 s
+PASS  REGR  ContactMatcherTest.TRACK_contactFormats(String, boolean)[9]  0.003 s
+PASS  REGR  ContactMatcherTest.TRACK_customerWithoutEmail(String, boolean)[1]  0.410 s
+PASS  REGR  ContactMatcherTest.TRACK_customerWithoutEmail(String, boolean)[2]  0.006 s
+PASS  REGR  ContactMatcherTest.TRACK_customerWithoutEmail(String, boolean)[3]  0.004 s
+PASS  REGR  SqlErrorTranslatorTest.BR_constraintErrorsAreRecognisedByName(int, String, String)[1]  0.007 s
+PASS  REGR  SqlErrorTranslatorTest.BR_constraintErrorsAreRecognisedByName(int, String, String)[2]  0.001 s
+PASS  REGR  SqlErrorTranslatorTest.BR_constraintErrorsAreRecognisedByName(int, String, String)[3]  0.000 s
+PASS  REGR  SqlErrorTranslatorTest.BR_constraintErrorsAreRecognisedByName(int, String, String)[4]  0.001 s
+PASS  REGR  SqlErrorTranslatorTest.BR_constraintErrorsAreRecognisedByName(int, String, String)[5]  0.001 s
+PASS  REGR  SqlErrorTranslatorTest.BR_triggerErrorsKeepTheirRule(int, String, int)[1]  0.008 s
+PASS  REGR  SqlErrorTranslatorTest.BR_triggerErrorsKeepTheirRule(int, String, int)[2]  0.001 s
+PASS  REGR  SqlErrorTranslatorTest.BR_triggerErrorsKeepTheirRule(int, String, int)[3]  0.000 s
+PASS  REGR  SqlErrorTranslatorTest.BR_triggerErrorsKeepTheirRule(int, String, int)[4]  0.000 s
+PASS  REGR  SqlErrorTranslatorTest.BR_triggerErrorsKeepTheirRule(int, String, int)[5]  0.001 s
+PASS  REGR  SqlErrorTranslatorTest.BR_triggerErrorsKeepTheirRule(int, String, int)[6]  0.001 s
+PASS  REGR  SqlErrorTranslatorTest.BR_triggerErrorsKeepTheirRule(int, String, int)[7]  0.000 s
+PASS  REGR  SqlErrorTranslatorTest.BR_triggerErrorsKeepTheirRule(int, String, int)[8]  0.001 s
+PASS  REGR  SqlErrorTranslatorTest.BR_triggerErrorsKeepTheirRule(int, String, int)[9]  0.001 s
+PASS  REGR  SqlErrorTranslatorTest.SQL_unknownErrorsAreNotTranslated  0.010 s

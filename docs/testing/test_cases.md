@@ -69,3 +69,16 @@ Yeni modülün statik incelemesindeki bulgular (SR-F03, SR-F04, SR-F05) için ya
 | Test ID | Gereksinim | Tür | Ön koşul | Test verisi | Adımlar | Beklenen sonuç |
 |---|---|---|---|---|---|---|
 | TC-28 | FR-01..FR-07, BR-01 | Uçtan uca | Backend ve arayüz çalışıyor, sahte veri kapalı | Yeni telefon, benzersiz seri no; teklif 500,50 + 1000 TL | Tarayıcıda: talep → atama → teşhis → teklif → kabul → onarım → teslim → takip sayfası | Her adımdan sonra API'deki durum doğru; özet onaylanmadan talep gönderilmez; kabulden önce "Onarımı Başlat" düğmesi yok; takipte "Teslim Edildi" |
+
+## F. Gereksinimlerin ekranda kontrolü
+
+Yeni arayüz bittikten sonra her FR'nin kabul kriterleri ekranlarla tek tek karşılaştırıldı. TC-29 bu karşılaştırmada bulunan eksik için yazıldı ve düzeltmeden önce de çalıştırıldı. TC-30..TC-34, backend testlerinin görmediği ekran davranışlarını gerçek API ile dener.
+
+| Test ID | Gereksinim | Tür | Ön koşul | Test verisi | Adımlar | Beklenen sonuç |
+|---|---|---|---|---|---|---|
+| TC-29 | FR-02 AC4 | Normal (arayüz) | S giriş yapmış | İki `NEW` talep | Yeni Talepler açılır | Talep no, cihaz ve arıza açıklaması görünür; en eski talep üsttedir |
+| TC-30 | FR-02, FR-08 | Entegrasyon (tarayıcı) | Örnek veri | – | Yeni Talepler, atama penceresi ve Genel Bakış açılır | Satırlar ve sıraları API yanıtıyla aynı; atamada yalnızca teknisyenler var; iki listede müşteri, cihaz, tutar ve teklif tarihi sütunları var |
+| TC-31 | FR-01 AC2, FR-05 AC4, FR-07 AC2, FR-09 AC4 | Negatif (tarayıcı) | Örnek veri | Boşluktan oluşan açıklama ve teslim alan adı | Formlar gönderilir; müşteri rapor adresini açar; müşteri teklifi görüntüler | Hata alanın altında çıkar ve API'ye istek gitmez; müşteri raporu göremez; teklifin beş alanı görünür |
+| TC-32 | FR-05, BR-01, BR-02, BR-05 | Uçtan uca, negatif | Talep `QUOTED` | Karar: ret | M teklifi ekrandan reddeder; sonra API'den kabul ve onarım denenir | Durum `CLOSED`, karar zamanı dolu; kabul 409 `BR-05`, onarım 409 `BR-01` |
+| TC-33 | FR-09, FR-10 | Normal + sınır değer (tarayıcı) | Örnek veri | 20-30 Kasım 2026 + `DELIVERED` + beyaz eşya; 1 Ocak 1990; ters tarih aralığı | T raporu filtreler | 1 kayıt (SR-00010); 0 kayıt; bitiş alanı hatalı işaretlenir. Kayıt sayısı satır sayısına eşittir |
+| TC-34 | T-20 | Hata durumu (tarayıcı) | – | Kesilen istek | Liste açılır, sonra "Tekrar Dene"ye basılır | Önce hata, sonra liste görünür |

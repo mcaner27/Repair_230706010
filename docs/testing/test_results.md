@@ -141,9 +141,32 @@ jsdom bu davranışı taklit etmediğinden TC-24, düğmenin yeniden kullanılma
 |---|---|---|---|---|
 | TC-28 | Talep `NEW` durumundan `DELIVERED` durumuna geldi; özet onayından önce istek gönderilmedi; takip sayfası teslimi gösterdi (19,2 sn) | PASS | Arayüzün ilk sürümü (`d2916ce`), Chromium | `e2e/tests/main-flow.spec.js` |
 
-Test kendi talebini ve cihazını sonunda siler; örnek veri 12 talep olarak kaldı.
+Test kendi talebini ve cihazını sonunda siler; örnek veri 12 talep olarak kaldı. Test, yenilenen arayüzde de geçti (5,2 sn).
 
-## 6. Kapsam sınırları
+## 6. Gereksinimlerin ekranda kontrolü
+
+| Test ID | Gerçek sonuç | Sonuç | Kanıt (test) |
+|---|---|---|---|
+| TC-29 | Önce: arıza açıklaması listede yoktu. Sonra: talep no, cihaz ve arıza açıklaması görünüyor | Önce FAIL, sonra PASS | `frontend/src/test/NewRequestsQueue.test.tsx` |
+| TC-30 | Satırlar ve sıraları API ile aynı; atamada üç teknisyen; sütunlar tam | PASS | `e2e/tests/requirements.spec.js` |
+| TC-31 | Üç kontrolde de API'ye istek gitmedi; teklifin beş alanı göründü | PASS | aynı dosya |
+| TC-32 | `CLOSED`; kabul 409 `BR-05`, onarım 409 `BR-01` | PASS | aynı dosya |
+| TC-33 | 1 kayıt (SR-00010), 0 kayıt, bitiş alanında hata | PASS | aynı dosya |
+| TC-34 | Hata ekranı ve ardından liste göründü | PASS | aynı dosya |
+
+TC-31 ve TC-33 ilk çalıştırmada testteki yanlış öğe seçimi yüzünden başarısız oldu. Uygulama değil, test düzeltildi. Son durum: arayüz 22/22, tarayıcı 6/6, backend 79/79 PASS.
+
+### Bulunan iki kusur
+
+**Arıza açıklaması listede yok (FR-02 AC4).** Gereksinim, inceleme listesinde talep no, cihaz ve arıza açıklaması istiyor. Yeni Talepler tablosunda bunun yerine her zaman boş kalan "Tutar" sütunu vardı. Sütun değiştirildi, TC-29 eklendi.
+
+**Performans testi talep numaralarını tüketiyor (TC-16, TC-27).** Bütün testler yeniden çalıştırılınca TC-27 başarısız oldu (78/79): `uq_request_no` ihlali, tekrarlanan değer `SR-00001`.
+
+- **Neden:** `request_no`, `request_id` değerinin son beş hanesidir. Her çalıştırma 20.000 kayıt ekleyip geri alıyordu, ancak SQL Server geri alınan IDENTITY değerlerini geri vermez. Sayaç 100.000'i geçince numaralar başa döndü.
+- **Düzeltme:** Performans testi artık sonunda sayacı en büyük `request_id` değerine alıyor. Sonraki tam çalıştırma 79/79 PASS ([04_after_requirement_check.txt](results/04_after_requirement_check.txt)).
+- **Kalan sınır:** Şema en fazla 99.999 talep numarası üretebilir. Sonraki talep yinelenen numara almaz, `UNIQUE` kısıtı yüzünden reddedilir. Vize şeması değiştirilmediği için bu sınır bırakıldı.
+
+## 7. Kapsam sınırları
 
 - Entegrasyon testleri HTTP katmanını MockMvc ile çağırır; ağ gecikmesi ve tarayıcı bu ölçümde yoktur.
 - BR-02 ve BR-07'nin doğrudan durum değişikliği testleri SQL ile yapılır, çünkü API durum seçmeye izin vermez.

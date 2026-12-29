@@ -1,38 +1,17 @@
-const { execFileSync } = require('node:child_process');
 const { test, expect } = require('@playwright/test');
+const { API, as, loginAs: signIn, deleteRequestsOfDevice } = require('../helpers');
 
-const API = 'http://localhost:8080/api';
-const SERVICE_EMPLOYEE = { 'X-User-Role': 'SERVICE_EMPLOYEE', 'X-User-Id': '1' };
+const SERVICE_EMPLOYEE = as('SERVICE_EMPLOYEE', 1);
 const serial = `SN-E2E-${Date.now()}`;
 
-/** The API never deletes records, so the test removes its own request and device with SQL. */
-test.afterAll(() => {
-  const requests = `SELECT r.request_id FROM service_request r JOIN device d ON d.device_id = r.device_id
-                    WHERE d.serial_number = '${serial}'`;
-  const quotations = `SELECT quotation_id FROM quotation WHERE request_id IN (${requests})`;
-  const sql = `SET NOCOUNT ON; SET XACT_ABORT ON; BEGIN TRAN;
-    DELETE FROM delivery WHERE request_id IN (${requests});
-    DELETE FROM repair WHERE quotation_id IN (${quotations});
-    DELETE FROM quotation WHERE request_id IN (${requests});
-    DELETE FROM service_request WHERE request_id IN (${requests});
-    DELETE FROM device WHERE serial_number = '${serial}';
-    COMMIT;`;
-  execFileSync('sqlcmd', ['-S', 'localhost', '-E', '-C', '-I', '-b', '-d', 'TechnicalServiceDB', '-Q', sql]);
-});
+test.afterAll(() => deleteRequestsOfDevice(serial));
 
 test('TC-28 FR-01..FR-07: a request goes from submission to delivery', async ({ page, request }) => {
   const button = (name) => page.getByRole('button', { name });
   let id;
   let requestNo;
 
-  const loginAs = async (role, name) => {
-    await page.goto('/login');
-    await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
-    await page.goto('/login');
-    await button(role).first().click();
-    await button(name).click();
-    await page.waitForURL((url) => !url.pathname.includes('login'));
-  };
+  const loginAs = (role, name) => signIn(page, role, name);
   const openRequest = async () => {
     await page.goto(`/requests/${id}`);
     await expect(page.getByText(requestNo).first()).toBeVisible();
@@ -49,7 +28,7 @@ test('TC-28 FR-01..FR-07: a request goes from submission to delivery', async ({ 
     page.on('request', (r) => {
       if (r.method() === 'POST' && r.url() === `${API}/requests`) submissions.push(r);
     });
-    await loginAs(/Müşteri/, /Ali Kara/);
+    await loginAs(/Müşteri/, 'Ali Kara');
     await page.goto('/customer/new');
     await page.getByRole('radio', { name: /Telefon/ }).click();
     await button('İleri').click();
@@ -72,7 +51,7 @@ test('TC-28 FR-01..FR-07: a request goes from submission to delivery', async ({ 
   });
 
   await test.step('FR-02 service employee assigns a technician', async () => {
-    await loginAs(/Servis Görevlisi/, /Ayşe Demir/);
+    await loginAs(/Servis Görevlisi/, 'Ayşe Demir');
     await openRequest();
     await button('Teknisyen Ata').first().click();
     await page.getByRole('radio', { name: /Emre Yılmaz/ }).click();
@@ -81,7 +60,7 @@ test('TC-28 FR-01..FR-07: a request goes from submission to delivery', async ({ 
   });
 
   await test.step('FR-03 technician records the diagnosis', async () => {
-    await loginAs(/Teknisyen/, /Emre Yılmaz/);
+    await loginAs(/Teknisyen/, 'Emre Yılmaz');
     await openRequest();
     await page.fill('#tech-diagnosis', 'Ekran arızalı');
     await button('Teşhisi Kaydet').click();
@@ -99,7 +78,7 @@ test('TC-28 FR-01..FR-07: a request goes from submission to delivery', async ({ 
   });
 
   await test.step('FR-05 customer accepts the quotation', async () => {
-    await loginAs(/Müşteri/, /Ali Kara/);
+    await loginAs(/Müşteri/, 'Ali Kara');
     await openRequest();
     await expect(page.getByText(/1\.500,50/).first()).toBeVisible();
     await button('Teklifi Kabul Et').click();
@@ -108,7 +87,7 @@ test('TC-28 FR-01..FR-07: a request goes from submission to delivery', async ({ 
   });
 
   await test.step('FR-06 technician repairs the device', async () => {
-    await loginAs(/Teknisyen/, /Emre Yılmaz/);
+    await loginAs(/Teknisyen/, 'Emre Yılmaz');
     await openRequest();
     await button('Onarımı Başlat').click();
     await expectStatus('IN_REPAIR');
@@ -118,7 +97,7 @@ test('TC-28 FR-01..FR-07: a request goes from submission to delivery', async ({ 
   });
 
   await test.step('FR-07 service employee delivers the device', async () => {
-    await loginAs(/Servis Görevlisi/, /Ayşe Demir/);
+    await loginAs(/Servis Görevlisi/, 'Ayşe Demir');
     await openRequest();
     await button('Teslim Et').first().click();
     await page.fill('#delivery-received-by', 'Ali Kara');

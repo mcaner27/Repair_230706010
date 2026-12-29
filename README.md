@@ -70,7 +70,7 @@ Adres: http://localhost:5173
 6. **Ayşe Demir** teslim bekleyenler listesinden cihazı teslim eder.
 7. Çıkış yapıp takip sayfasında talep numarası ve `0532 111 00 01` ile bütün adımları görün.
 
-Filtreli rapor, Swagger UI'da veya komutla denenebilir:
+Filtreli rapor, servis görevlisi ve teknisyen menüsündeki **Raporlar** sayfasındadır. API'den de denenebilir:
 
 ```powershell
 curl.exe -H "X-User-Role: TECHNICIAN" -H "X-User-Id: 3" "http://localhost:8080/api/reports/requests?status=NEW&status=QUOTED&deviceType=PHONE"
@@ -206,7 +206,7 @@ Dokümanlar ve sunum Türkçedir. SQL kodu, tablo/sütun adları, durum değerle
 
 ## LLM kullanımı ve doğrulama
 
-Finalde backend, otomatik testler, statik inceleme ve belgeler Claude Code ile, arayüz Antigravity (Gemini) ile yazıldı. Arayüzdeki REPAIR-85 düzeltmesini Claude Code yaptı. Doğrulama: 79 backend testi gerçek SQL Server üzerinde çalıştırıldı, ana akış tarayıcıda denendi. Bu kontroller iki kod hatası buldu ve ikisi de düzeltildi (REPAIR-85, REPAIR-86).
+Finalde backend, otomatik testler, statik inceleme ve belgeler Claude Code ile yazıldı. Arayüzün ilk sürümünü, panelleri ve Raporlar sayfasını Antigravity (Gemini) geliştirdi; ana sayfanın ve giriş sayfasının son tasarımını, renkleri ve arayüz düzeltmelerini Claude Code yaptı. Doğrulama: 79 backend testi gerçek SQL Server üzerinde, 22 arayüz testi ve 6 tarayıcı testi çalıştırıldı; her FR'nin kabul kriterleri ekranlarla karşılaştırıldı. Bu kontrollerin bulduğu dört kusur düzeltildi (REPAIR-85, REPAIR-86 ve [test_results.md](docs/testing/test_results.md) bölüm 6'daki iki kusur).
 
 Vizede:
 
